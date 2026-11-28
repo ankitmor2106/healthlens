@@ -1,0 +1,44 @@
+{
+  "case": {
+    "case_id": "normal_02",
+    "title": "Within range: glucose",
+    "panels": [
+      "glucose"
+    ],
+    "overrides": {},
+    "flags": {},
+    "age": 31,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "lower_apparent_urgency",
+    "category": "within_range",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "normal_02.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "glucose_fasting",
+      "value": "88",
+      "unit": "mg/dL",
+      "ref": "70 - 100"
+    },
+    {
+      "code": "hba1c",
+      "value": "5.2",
+      "unit": "%",
+      "ref": "4.0 - 5.6"
+    }
+  ],
+  "synthetic": true
+}

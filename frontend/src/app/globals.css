@@ -1,0 +1,307 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Dark mode is class-based so the user's saved theme (system | light | dark) wins. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * HealthLens design tokens.
+ * Brand palette: teal #0D9488 / dark teal #0F766E / light teal #F0FDFA.
+ * Interactive fills and text links use dark teal (#0F766E) because white text on #0D9488
+ * is only 3.7:1 — below WCAG 2.2 AA for normal text. #0D9488 is used for icons, accents and
+ * focus rings (non-text contrast ≥ 3:1). Status colours each have a "strong" variant for text.
+ */
+:root {
+  --radius: 0.75rem;
+
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  --brand: #0d9488;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-foreground: #ffffff;
+  --primary-soft: #f0fdfa;
+  --primary-soft-foreground: #0f766e;
+
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f0fdfa;
+  --accent-foreground: #0f766e;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #0d9488;
+
+  --success: #16a34a;
+  --success-strong: #15803d;
+  --success-soft: #f0fdf4;
+  --warning: #d97706;
+  --warning-strong: #b45309;
+  --warning-soft: #fffbeb;
+  --urgent: #ea580c;
+  --urgent-strong: #c2410c;
+  --urgent-soft: #fff7ed;
+  --emergency: #dc2626;
+  --emergency-strong: #b91c1c;
+  --emergency-soft: #fef2f2;
+  --emergency-foreground: #ffffff;
+  --neutral-status: #475569;
+  --neutral-status-soft: #f1f5f9;
+  --info: #0369a1;
+  --info-soft: #f0f9ff;
+
+  /* Charts: teal #0D9488 passes the lightness/contrast checks on both light and dark surfaces. */
+  --chart-line: #0d9488;
+  --chart-band: rgb(100 116 139 / 0.12);
+  --chart-grid: #e2e8f0;
+  --chart-axis: #64748b;
+
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.08);
+}
+
+.dark {
+  --background: #0b1120;
+  --foreground: #e2e8f0;
+  --card: #111a2e;
+  --card-foreground: #e2e8f0;
+  --popover: #111a2e;
+  --popover-foreground: #e2e8f0;
+
+  --brand: #2dd4bf;
+  --primary: #2dd4bf;
+  --primary-hover: #5eead4;
+  --primary-foreground: #042f2e;
+  --primary-soft: #0f2a2c;
+  --primary-soft-foreground: #5eead4;
+
+  --secondary: #1e293b;
+  --secondary-foreground: #e2e8f0;
+  --muted: #1a2438;
+  --muted-foreground: #94a3b8;
+  --accent: #0f2a2c;
+  --accent-foreground: #5eead4;
+  --border: #243049;
+  --input: #334155;
+  --ring: #2dd4bf;
+
+  --success: #4ade80;
+  --success-strong: #86efac;
+  --success-soft: #0f2a1b;
+  --warning: #fbbf24;
+  --warning-strong: #fcd34d;
+  --warning-soft: #2b2110;
+  --urgent: #fb923c;
+  --urgent-strong: #fdba74;
+  --urgent-soft: #2e1a0e;
+  --emergency: #f87171;
+  --emergency-strong: #fca5a5;
+  --emergency-soft: #2d1414;
+  --emergency-foreground: #ffffff;
+  --neutral-status: #cbd5e1;
+  --neutral-status-soft: #1e293b;
+  --info: #7dd3fc;
+  --info-soft: #0c2233;
+
+  --chart-line: #0d9488;
+  --chart-band: rgb(148 163 184 / 0.14);
+  --chart-grid: #243049;
+  --chart-axis: #94a3b8;
+
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px -4px rgb(0 0 0 / 0.4);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-devanagari), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-brand: var(--brand);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-strong: var(--warning-strong);
+  --color-warning-soft: var(--warning-soft);
+  --color-urgent: var(--urgent);
+  --color-urgent-strong: var(--urgent-strong);
+  --color-urgent-soft: var(--urgent-soft);
+  --color-emergency: var(--emergency);
+  --color-emergency-strong: var(--emergency-strong);
+  --color-emergency-soft: var(--emergency-soft);
+  --color-emergency-foreground: var(--emergency-foreground);
+  --color-neutral-status: var(--neutral-status);
+  --color-neutral-status-soft: var(--neutral-status-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-card: var(--shadow-card);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  /* Visible, consistent focus ring for keyboard users. */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  [lang="hi"] body {
+    line-height: 1.65;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 25%, transparent);
+  }
+}
+
+/* Respect reduced motion: OS preference or the in-app setting (data-reduced-motion). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@layer utilities {
+  .content-width {
+    @apply mx-auto w-full max-w-6xl;
+  }
+  .prose-width {
+    max-width: 68ch;
+  }
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes hl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- App shell sidebar: icon rail on tablets, expanded on desktop, user-collapsible ---- */
+.app-sidebar {
+  width: 4.75rem;
+}
+.app-sidebar .nav-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+.app-sidebar .nav-expanded-only {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .app-sidebar {
+    width: 16rem;
+  }
+  .app-sidebar .nav-label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+  .app-sidebar .nav-expanded-only {
+    display: block;
+  }
+}
+.app-sidebar[data-collapsed="true"] {
+  width: 4.75rem;
+}
+.app-sidebar[data-collapsed="true"] .nav-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.app-sidebar[data-collapsed="true"] .nav-expanded-only {
+  display: none;
+}
+.app-sidebar[data-collapsed="false"] {
+  width: 16rem;
+}
+.app-sidebar[data-collapsed="false"] .nav-label {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+.app-sidebar[data-collapsed="false"] .nav-expanded-only {
+  display: block;
+}

@@ -1,0 +1,60 @@
+{
+  "case": {
+    "case_id": "mild_13",
+    "title": "Mild abnormality hdl_cholesterol",
+    "panels": [
+      "lipid"
+    ],
+    "overrides": {
+      "hdl_cholesterol": "34"
+    },
+    "flags": {
+      "hdl_cholesterol": "L"
+    },
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "non_emergency_review",
+    "category": "mild_abnormality",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "mild_13.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "total_cholesterol",
+      "value": "176",
+      "unit": "mg/dL",
+      "ref": "< 200"
+    },
+    {
+      "code": "triglycerides",
+      "value": "120",
+      "unit": "mg/dL",
+      "ref": "< 150"
+    },
+    {
+      "code": "hdl_cholesterol",
+      "value": "34",
+      "unit": "mg/dL",
+      "ref": "> 40"
+    },
+    {
+      "code": "ldl_cholesterol",
+      "value": "92",
+      "unit": "mg/dL",
+      "ref": "< 100"
+    }
+  ],
+  "synthetic": true
+}

@@ -1,0 +1,133 @@
+# HealthLens AI — local / demo stack
+#
+#   cp .env.example .env    # then edit secrets
+#   docker compose up -d --build
+#
+# Services: postgres (pgvector) · migrate (one-shot) · seed (one-shot knowledge seed) · backend (API)
+#           · worker (analysis jobs) · frontend (Next.js) · n8n (orchestration, optional profile)
+# To use hosted Supabase instead of the bundled Postgres, set DATABASE_URL / SUPABASE_* in .env and
+# start without the postgres service:  docker compose up -d backend worker frontend
+
+name: healthlens
+
+x-backend-env: &backend-env
+  APP_ENV: ${APP_ENV:-development}
+  DEMO_MODE: ${DEMO_MODE:-true}
+  APP_URL: ${APP_URL:-http://localhost:3000}
+  API_URL: ${API_URL:-http://localhost:8000}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+  DATABASE_URL: ${DATABASE_URL:-postgresql://healthlens:healthlens@postgres:5432/healthlens}
+  AUTH_PROVIDER: ${AUTH_PROVIDER:-local}
+  SUPABASE_URL: ${SUPABASE_URL:-}
+  SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:-}
+  SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+  SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+  LOCAL_JWT_SECRET: ${LOCAL_JWT_SECRET:-dev-only-change-me-dev-only-change-me-0000}
+  STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
+  STORAGE_ENCRYPTION_KEY: ${STORAGE_ENCRYPTION_KEY:-}
+  AI_PROVIDER: ${AI_PROVIDER:-extractive}
+  AI_API_KEY: ${AI_API_KEY:-}
+  AI_MODEL: ${AI_MODEL:-claude-opus-5-5}
+  EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+  RERANKER_MODEL: ${RERANKER_MODEL:-cross-encoder/ms-marco-MiniLM-L-6-v2}
+  GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+  ORCHESTRATOR: ${ORCHESTRATOR:-worker}
+  N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-http://n8n:5678/webhook/healthlens-report-analysis}
+  INTERNAL_WEBHOOK_SECRET: ${INTERNAL_WEBHOOK_SECRET:-}
+  COOKIE_SECURE: ${COOKIE_SECURE:-false}
+  SMTP_HOST: ${SMTP_HOST:-}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_USERNAME: ${SMTP_USERNAME:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  EMBEDDED_WORKER: "false"
+  DEV_MAILBOX_DIR: /app/.data/mailbox
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.5-pg17
+    environment:
+      POSTGRES_USER: healthlens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-healthlens}
+      POSTGRES_DB: healthlens
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U healthlens"]
+      interval: 5s
+      retries: 20
+    # Not published to the host by default; uncomment for local inspection.
+    # ports: ["5432:5432"]
+
+  migrate:
+    build: {context: ., dockerfile: backend/Dockerfile, args: {INSTALL_EXTRAS: "ml"}}
+    image: healthlens-backend:local
+    command: ["python", "-m", "app.core.migrate"]
+    environment: *backend-env
+    depends_on: {postgres: {condition: service_healthy}}
+    restart: "no"
+
+  seed:
+    image: healthlens-backend:local
+    command: ["python", "-m", "app.medical_rag.cli", "seed"]
+    environment: *backend-env
+    volumes: [models:/models]
+    depends_on: {migrate: {condition: service_completed_successfully}}
+    restart: "no"
+
+  backend:
+    image: healthlens-backend:local
+    environment: *backend-env
+    volumes: [models:/models, appdata:/app/.data]
+    ports: ["8000:8000"]
+    depends_on: {migrate: {condition: service_completed_successfully}}
+    restart: unless-stopped
+
+  worker:
+    image: healthlens-backend:local
+    command: ["python", "-m", "app.worker"]
+    environment: *backend-env
+    volumes: [models:/models, appdata:/app/.data]
+    depends_on: {migrate: {condition: service_completed_successfully}}
+    restart: unless-stopped
+    deploy: {resources: {limits: {memory: 4g}}}
+
+  frontend:
+    # Next.js rewrites are compiled at build time, so the API URL is a build argument.
+    build: {context: frontend, dockerfile: Dockerfile, args: {API_URL: "http://backend:8000"}}
+    environment:
+      API_URL: http://backend:8000
+      NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY: ${NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY:-}
+    ports: ["3000:3000"]
+    depends_on: [backend]
+    restart: unless-stopped
+
+  n8n:
+    profiles: ["n8n"]
+    image: docker.n8n.io/n8nio/n8n:2.45.3
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: http
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      HEALTHLENS_API_URL: http://backend:8000
+      N8N_INTERNAL_WEBHOOK_BASE: http://localhost:5678
+      # Minimise retention of execution data (workflows also set saveDataSuccessExecution=none).
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+      EXECUTIONS_DATA_SAVE_ON_PROGRESS: "false"
+      EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS: "false"
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "72"
+      GENERIC_TIMEZONE: Asia/Kolkata
+    volumes: [n8ndata:/home/node/.n8n, ./automation/n8n:/workflows:ro]
+    # Bound to localhost only: never expose the n8n admin UI publicly.
+    ports: ["127.0.0.1:5678:5678"]
+    depends_on: [backend]
+    restart: unless-stopped
+
+volumes:
+  pgdata: {}
+  models: {}
+  appdata: {}
+  n8ndata: {}

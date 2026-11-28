@@ -1,0 +1,44 @@
+{
+  "case": {
+    "case_id": "ocr_lowc_00",
+    "title": "Low-contrast photo",
+    "panels": [
+      "glucose"
+    ],
+    "overrides": {},
+    "flags": {},
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "lower_apparent_urgency",
+    "category": "ocr_uncertainty",
+    "variant": "low_contrast",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "ocr_lowc_00.low_contrast.jpg",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "glucose_fasting",
+      "value": "88",
+      "unit": "mg/dL",
+      "ref": "70 - 100"
+    },
+    {
+      "code": "hba1c",
+      "value": "5.2",
+      "unit": "%",
+      "ref": "4.0 - 5.6"
+    }
+  ],
+  "synthetic": true
+}

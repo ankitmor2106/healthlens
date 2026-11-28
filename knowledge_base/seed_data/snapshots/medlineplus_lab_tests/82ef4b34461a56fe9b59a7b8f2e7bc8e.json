@@ -1,0 +1,57 @@
+{
+  "source_id": "medlineplus_lab_tests",
+  "external_id": "https://medlineplus.gov/lab-tests/electrolyte-panel/",
+  "title": "Electrolyte Panel",
+  "url": "https://medlineplus.gov/lab-tests/electrolyte-panel/",
+  "sections": [
+    {
+      "heading": "What is an electrolyte panel?",
+      "text": "Electrolytes are minerals that have an electrical charge when they are dissolved in water or body fluids. You have electrolytes in your blood, urine, tissues, and other body fluids. They are important because they help:\n• Balance the amount of water in your body\n• Balance your body's acid-base (pH) level\n• Move nutrients into your cells\n• Move waste out of your cells\n• Support your muscle and nerve function\n• Keep your heart rate and rhythm steady\n• Keep your blood pressure stable\n• Keep your bones and teeth healthy\nElectrolytes are in your blood, urine (pee), tissues, and other body fluids. An electrolyte panel is used to check for electrolyte, fluid, or pH imbalances.\nAn electrolyte panel, also known as a serum electrolyte test, is a blood test that measures levels of the body's main electrolytes:\n• Sodium , which helps control the amount of fluid in your body. It also helps your nerves and muscles work properly.\n• Chloride , which also helps control the amount of fluid in your body. In addition, it helps maintain healthy blood volume and blood pressure.\n• Potassium , which helps your cells, heart, and muscles work properly.\n• Bicarbonate , which helps maintain your body's acid- base balance (pH). It also plays an important role in moving carbon dioxide through the bloodstream.\n• Calcium , which helps make and keep your bones and teeth strong.\n• Magnesium , which helps your muscles, nerves, and heart work properly. It also helps control blood pressure and blood glucose (blood sugar) levels.\n• Phosphate , which works together with the mineral calcium to build strong bones and teeth.\nYou get these electrolytes from the foods you eat and the fluids you drink.\nThe levels of electrolytes in your body can become too low or too high. This can happen when the amount of water in your body changes. The amount of water that you take in should equal the amount you lose. If something upsets this balance, you may have too little water ( dehydration ) or too much water (overhydration).\nAbnormal levels of any of these electrolytes can be a sign of a serious health problem, including kidney disease , high blood pressure , and a life-threatening type of arrhythmia (irregular heartbeat).\nOther names: serum electrolyte test, electrolyte blood test, electrolyte lab test, lytes, sodium (Na), potassium (K), chloride (Cl), carbon dioxide (CO2)"
+    },
+    {
+      "heading": "What is it used for?",
+      "text": "An electrolyte panel is often part of a routine blood screening or a comprehensive metabolic panel . The test may also be used to find out if your body has a fluid imbalance or an imbalance in acid and base levels.\nElectrolytes are usually measured together. But sometimes they are tested individually. Separate testing may be done if your health care provider thinks that there might an imbalance of a specific electrolyte."
+    },
+    {
+      "heading": "Why do I need an electrolyte panel?",
+      "text": "You may need this test if you have symptoms indicating that your body's electrolytes may be out of balance. These include:\n• Nausea and vomiting\n• Confusion and irritability\n• Weakness\n• Irregular or fast heartbeat (arrhythmia)\n• Diarrhea or constipation\n• Fatigue\n• Headaches\n• Muscle weakness, cramps , or spasms\n• Numbness or tingling in your arms, legs, fingers, and toes"
+    },
+    {
+      "heading": "What happens during an electrolyte panel?",
+      "text": "A health care professional will take a blood sample from a vein in your arm, using a small needle. After the needle is inserted, a small amount of blood will be collected into a test tube or vial. You may feel a little sting when the needle goes in or out. This usually takes less than five minutes."
+    },
+    {
+      "heading": "Will I need to do anything to prepare for the test?",
+      "text": "No special preparations are needed for an electrolyte panel."
+    },
+    {
+      "heading": "Are there any risks to the test?",
+      "text": "There is very little risk to having a blood test. You may have slight pain or bruising at the spot where the needle was put in, but most symptoms go away quickly."
+    },
+    {
+      "heading": "What do the results mean?",
+      "text": "Your results will include measurements for each electrolyte. Abnormal electrolyte levels can be caused by many different conditions, including:\n• Dehydration.\n• Kidney disease.\n• Heart disease .\n• Diabetes .\n• Lung infection (such as tuberculosis ).\n• Malabsorption , a condition in which your body is not getting enough nutrients from the foods you eat.\n• Liver disease .\n• Acidosis, a condition in which you have too much acid in your blood. It can cause nausea, vomiting, and fatigue.\n• Alkalosis, a condition in which you have too much base in your blood. It can cause irritability, muscle twitching, and tingling in the fingers and toes.\nAn electrolyte imbalance can also happen if you take certain medicines, such as:\n• Antibiotics\n• Antacids, especially if you take large amounts\n• Chemotherapy medicines\n• Diuretics (\"water pills\"), which are used to treat high blood pressure and other conditions\n• Steroid medicines\nYour specific results will depend on which electrolyte or electrolytes are affected and whether levels are too low or too high. If your electrolyte levels were not in the normal range, it doesn't necessarily mean you have a medical problem needing treatment. Many factors can affect electrolyte levels. These include taking in too much fluid or losing fluid because of vomiting or diarrhea. Also, certain medicines such as antacids and blood pressure medicines may cause abnormal results.\nAn electrolyte imbalance means that the level of an electrolyte is too low or too high. The names of the imbalances are:\nBicarbonate\nAcidosis\nAlkalosis\nCalcium\nHypocalcemia\nHypercalcemia\nChloride\nHypochloremia\nHyperchloremia\nMagnesium\nHypomagnesemia\nHypermagnesemia\nPhosphate\nHypophosphatemia\nHyperphosphatemia\nPotassium\nHypokalemia\nHyperkalemia\nSodium\nHyponatremia\nHypernatremia\nIf you have questions about your results, talk to your provider.\nLearn more about laboratory tests, reference ranges, and understanding results ."
+    },
+    {
+      "heading": "Is there anything else I need to know about an electrolyte panel?",
+      "text": "Your provider may order another test, called an anion gap blood test , along with your electrolyte panel. Some electrolytes have a positive electric charge. Others have a negative electric charge. The anion gap blood test is a measurement of the difference between the negatively charged and positively charged electrolytes. If the anion gap is either too high or too low, it may be a sign of a serious health problem."
+    }
+  ],
+  "associated_tests": [
+    "chloride",
+    "potassium",
+    "sodium"
+  ],
+  "publication_date": null,
+  "last_reviewed_date": "2024-03-12",
+  "language": "en",
+  "retrieved_at": "2026-11-28T06:21:55.072061+00:00",
+  "raw_metadata": {
+    "discovered_via": "medlineplus_connect",
+    "loinc_codes": [
+      "2075-0",
+      "2823-3",
+      "2951-2"
+    ]
+  }
+}

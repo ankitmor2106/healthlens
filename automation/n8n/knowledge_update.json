@@ -1,0 +1,352 @@
+{
+  "id": "HealthLensWfC001",
+  "name": "HealthLens \u2013 C. Medical knowledge updates",
+  "nodes": [
+    {
+      "id": "d942ce83-e7bd-5b54-88d7-629953e33e2e",
+      "name": "Weekly schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a3da6b9a-a5b2-55ba-8a56-8c9ea0ea464e",
+      "name": "Check approved sources for changes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.HEALTHLENS_API_URL || 'http://backend:8000' }}/internal/v1/knowledge/ingest",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": false
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"mode\": \"update_check\", \"from_snapshot\": false}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hlInternalApiCred",
+          "name": "HealthLens internal API"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "4697870f-001a-5617-aec4-1a75c0d7bede",
+      "name": "Wait for update check",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "amount": 120,
+        "unit": "seconds"
+      },
+      "webhookId": "bce34cae-1b14-5e51-a968-0080a4fdfb91"
+    },
+    {
+      "id": "867b45bb-a220-526b-a59f-8942bd180f8b",
+      "name": "Update status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.HEALTHLENS_API_URL || 'http://backend:8000' }}/internal/v1/knowledge/jobs?limit=10",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": false
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hlInternalApiCred",
+          "name": "HealthLens internal API"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "f65e02b9-bfe0-5bd2-85af-5d091489e1ad",
+      "name": "Still running?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        960,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "f3387b88-723e-5d7e-9aa2-303c0963bec6",
+              "leftValue": "={{ $json.running === true && ($runIndex || 0) < 30 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4b4ecd82-8ae9-5401-b157-ffd35ace715d",
+      "name": "Documents changed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        420
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "cc8bc7fc-7841-5b2a-8a1e-2028f81f0c8e",
+              "leftValue": "={{ ($json.documents_changed || 0) > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "273b2ebd-5aa7-5120-b630-2c6fb03314e9",
+      "name": "Review queue for updated versions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        360
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.HEALTHLENS_API_URL || 'http://backend:8000' }}/internal/v1/knowledge/review-queue",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": false
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hlInternalApiCred",
+          "name": "HealthLens internal API"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "8dc5ed07-2ab7-5d0f-80d3-068241cc1646",
+      "name": "Create review tasks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        360
+      ],
+      "parameters": {
+        "jsCode": "const q = $input.first().json;\nreturn [{ json: { review_tasks: q.awaiting_clinical_review || [], total: q.total || 0,\n  note: 'New versions were published after automated provenance checks; superseded versions were archived by the backend.' } }];"
+      }
+    },
+    {
+      "id": "368a77df-0eb0-54b6-95ed-64c7015281c9",
+      "name": "No changes",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        520
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Weekly schedule": {
+      "main": [
+        [
+          {
+            "node": "Check approved sources for changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check approved sources for changes": {
+      "main": [
+        [
+          {
+            "node": "Wait for update check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for update check": {
+      "main": [
+        [
+          {
+            "node": "Update status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update status": {
+      "main": [
+        [
+          {
+            "node": "Still running?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still running?": {
+      "main": [
+        [
+          {
+            "node": "Wait for update check",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Documents changed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Documents changed?": {
+      "main": [
+        [
+          {
+            "node": "Review queue for updated versions",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review queue for updated versions": {
+      "main": [
+        [
+          {
+            "node": "Create review tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false,
+    "executionTimeout": 3600,
+    "errorWorkflow": "HealthLensWfD001",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {},
+  "tags": [],
+  "versionId": "c2252b99-e8e6-5d1e-b5eb-b40d461a586d",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "healthlensVersion": "2026.11-1",
+    "description": "Weekly: re-fetch approved sources, version changed documents, archive superseded/removed ones, create review tasks."
+  }
+}

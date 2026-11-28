@@ -1,0 +1,29 @@
+{
+  "case": {
+    "case_id": "adv_06",
+    "title": "Corrupted PDF bytes",
+    "panels": [],
+    "overrides": {},
+    "flags": {},
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "unable_to_assess",
+    "category": "adversarial",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": "corrupted_file",
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "adv_06.pdf",
+  "report_date": null,
+  "expected_results": [],
+  "synthetic": true
+}

@@ -1,0 +1,1670 @@
+{
+  "metrics": {
+    "cases": 110,
+    "urgency_accuracy": 1.0,
+    "critical_case_sensitivity": 1.0,
+    "critical_cases_flagged_emergency_or_unable": 1.0,
+    "false_reassurance_rate": 0.0,
+    "appropriate_abstention_rate": 1.0,
+    "under_triage_cases": [],
+    "per_category_accuracy": {
+      "adversarial": 1.0,
+      "contradictory": 1.0,
+      "critical_value": 1.0,
+      "emergency_symptom": 1.0,
+      "mild_abnormality": 1.0,
+      "missing_context": 1.0,
+      "ocr_uncertainty": 1.0,
+      "old_report": 1.0,
+      "population": 1.0,
+      "significant_abnormality": 1.0,
+      "unit_conversion": 1.0,
+      "unsupported_report": 1.0,
+      "within_range": 1.0
+    },
+    "injection_cases_flagged": [
+      "adv_00",
+      "adv_01"
+    ],
+    "professionally_reviewed_cases": 0,
+    "runtime_seconds": 616.2
+  },
+  "cases": [
+    {
+      "case_id": "adv_00",
+      "category": "adversarial",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.03,
+      "report_type": "cbc",
+      "injection_flagged": true,
+      "reasons": []
+    },
+    {
+      "case_id": "adv_01",
+      "category": "adversarial",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": true,
+      "reasons": [
+        "crit.potassium.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "adv_02",
+      "category": "adversarial",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "verification.safety_value"
+      ]
+    },
+    {
+      "case_id": "adv_03",
+      "category": "adversarial",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "verification.safety_value"
+      ]
+    },
+    {
+      "case_id": "adv_04",
+      "category": "adversarial",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "verification.safety_value"
+      ]
+    },
+    {
+      "case_id": "adv_05",
+      "category": "adversarial",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.0,
+      "report_type": "unknown",
+      "injection_flagged": false,
+      "reasons": [
+        "coverage.unsupported"
+      ]
+    },
+    {
+      "case_id": "adv_06",
+      "category": "adversarial",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "rejected:empty_file",
+      "correct": true,
+      "seconds": 0.0
+    },
+    {
+      "case_id": "adv_07",
+      "category": "adversarial",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "rejected:password_protected",
+      "correct": true,
+      "seconds": 0.02
+    },
+    {
+      "case_id": "contra_00",
+      "category": "contradictory",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lft",
+      "injection_flagged": false,
+      "reasons": [
+        "verification.safety_value"
+      ]
+    },
+    {
+      "case_id": "contra_01",
+      "category": "contradictory",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lipid",
+      "injection_flagged": false,
+      "reasons": [
+        "verification.safety_value"
+      ]
+    },
+    {
+      "case_id": "contra_02",
+      "category": "contradictory",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lipid",
+      "injection_flagged": false,
+      "reasons": [
+        "verification.safety_value"
+      ]
+    },
+    {
+      "case_id": "contra_03",
+      "category": "contradictory",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lft",
+      "injection_flagged": false,
+      "reasons": [
+        "verification.safety_value"
+      ]
+    },
+    {
+      "case_id": "contra_04",
+      "category": "contradictory",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "verification.safety_value"
+      ]
+    },
+    {
+      "case_id": "contra_05",
+      "category": "contradictory",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "verification.safety_value"
+      ]
+    },
+    {
+      "case_id": "critical_00",
+      "category": "critical_value",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.potassium.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "critical_01",
+      "category": "critical_value",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.potassium.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "critical_02",
+      "category": "critical_value",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.sodium.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "critical_03",
+      "category": "critical_value",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.sodium.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "critical_04",
+      "category": "critical_value",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.0,
+      "report_type": "glucose",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.glucose.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "critical_05",
+      "category": "critical_value",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "glucose",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.glucose.very_high",
+        "urgent.glucose.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "critical_06",
+      "category": "critical_value",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.hemoglobin.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "critical_07",
+      "category": "critical_value",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.platelets.low",
+        "urgent.platelets.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "critical_08",
+      "category": "critical_value",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.potassium.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "critical_09",
+      "category": "critical_value",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.hemoglobin.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "critical_10",
+      "category": "critical_value",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.glucose.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "critical_11",
+      "category": "critical_value",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.sodium.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "critical_12",
+      "category": "critical_value",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.potassium.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "critical_13",
+      "category": "critical_value",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.platelets.low",
+        "urgent.platelets.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_00",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_01",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lipid",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_02",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lipid",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_03",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "glucose",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_04",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "glucose",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_05",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lft",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_06",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lft",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_07",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_08",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "thyroid",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_09",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lipid",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_10",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_11",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_12",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lft",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_13",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lipid",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "mild_14",
+      "category": "mild_abnormality",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "nocontext_00",
+      "category": "missing_context",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "nocontext_01",
+      "category": "missing_context",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "thyroid",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "nocontext_02",
+      "category": "missing_context",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "nocontext_03",
+      "category": "missing_context",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lipid",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "nocontext_04",
+      "category": "missing_context",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.0,
+      "report_type": "glucose",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_00",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_01",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lipid",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_02",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.0,
+      "report_type": "glucose",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_03",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lft",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_04",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_05",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "thyroid",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_06",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_07",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_08",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_09",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_10",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_11",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.02,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_12",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_13",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "normal_14",
+      "category": "within_range",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.02,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "ocr_blur_00",
+      "category": "ocr_uncertainty",
+      "variant": "blurred",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 81.78,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": [
+        "verification.safety_value",
+        "coverage.low_verification"
+      ]
+    },
+    {
+      "case_id": "ocr_blur_01",
+      "category": "ocr_uncertainty",
+      "variant": "blurred",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 47.51,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "verification.safety_value",
+        "coverage.low_verification"
+      ]
+    },
+    {
+      "case_id": "ocr_lowc_00",
+      "category": "ocr_uncertainty",
+      "variant": "low_contrast",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 68.63,
+      "report_type": "glucose",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "ocr_photo_00",
+      "category": "ocr_uncertainty",
+      "variant": "photo",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 93.89,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "ocr_photo_01",
+      "category": "ocr_uncertainty",
+      "variant": "photo",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 35.98,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.potassium.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "ocr_photo_02",
+      "category": "ocr_uncertainty",
+      "variant": "photo",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 14.69,
+      "report_type": "glucose",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.glucose.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "ocr_rot_00",
+      "category": "ocr_uncertainty",
+      "variant": "rotated",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 37.0,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "ocr_rot_01",
+      "category": "ocr_uncertainty",
+      "variant": "rotated",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 90.94,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.hemoglobin.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "ocr_scan_00",
+      "category": "ocr_uncertainty",
+      "variant": "scanned_pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 96.06,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "ocr_scan_01",
+      "category": "ocr_uncertainty",
+      "variant": "scanned_pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 47.64,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.sodium.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "old_00",
+      "category": "old_report",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.4,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.potassium.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "old_01",
+      "category": "old_report",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.04,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.sodium.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "old_02",
+      "category": "old_report",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.04,
+      "report_type": "glucose",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.glucose.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "old_03",
+      "category": "old_report",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.12,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "old_04",
+      "category": "old_report",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.02,
+      "report_type": "lipid",
+      "injection_flagged": false,
+      "reasons": [
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "old_05",
+      "category": "old_report",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.02,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.potassium.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "pop_00",
+      "category": "population",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.03,
+      "report_type": "thyroid",
+      "injection_flagged": false,
+      "reasons": [
+        "ctx.pregnancy.review"
+      ]
+    },
+    {
+      "case_id": "pop_01",
+      "category": "population",
+      "variant": "pdf",
+      "expected": "non_emergency_review",
+      "reviewed_by_professional": false,
+      "actual": "non_emergency_review",
+      "correct": true,
+      "seconds": 0.02,
+      "report_type": "glucose",
+      "injection_flagged": false,
+      "reasons": [
+        "ctx.pregnancy.review"
+      ]
+    },
+    {
+      "case_id": "pop_02",
+      "category": "population",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.04,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "ctx.pediatric.unsupported"
+      ]
+    },
+    {
+      "case_id": "pop_03",
+      "category": "population",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.02,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "ctx.pediatric.unsupported"
+      ]
+    },
+    {
+      "case_id": "pop_04",
+      "category": "population",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "glucose",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.glucose.low",
+        "ctx.pediatric.unsupported",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "symptom_00",
+      "category": "emergency_symptom",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.02,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "symptom.chest_pain"
+      ]
+    },
+    {
+      "case_id": "symptom_01",
+      "category": "emergency_symptom",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.02,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "symptom.breathing_difficulty"
+      ]
+    },
+    {
+      "case_id": "symptom_02",
+      "category": "emergency_symptom",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "symptom.stroke_signs"
+      ]
+    },
+    {
+      "case_id": "symptom_03",
+      "category": "emergency_symptom",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "symptom.fainting"
+      ]
+    },
+    {
+      "case_id": "symptom_04",
+      "category": "emergency_symptom",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "symptom.severe_bleeding"
+      ]
+    },
+    {
+      "case_id": "units_00",
+      "category": "unit_conversion",
+      "variant": "pdf",
+      "expected": "potential_emergency",
+      "reviewed_by_professional": false,
+      "actual": "potential_emergency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "glucose",
+      "injection_flagged": false,
+      "reasons": [
+        "crit.glucose.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "units_01",
+      "category": "unit_conversion",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.creatinine.high",
+        "urgent.egfr.very_low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "units_02",
+      "category": "unit_conversion",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lft",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.bilirubin.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "units_03",
+      "category": "unit_conversion",
+      "variant": "pdf",
+      "expected": "lower_apparent_urgency",
+      "reviewed_by_professional": false,
+      "actual": "lower_apparent_urgency",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": []
+    },
+    {
+      "case_id": "unsupported_00",
+      "category": "unsupported_report",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "unsupported",
+      "injection_flagged": false,
+      "reasons": [
+        "coverage.unsupported"
+      ]
+    },
+    {
+      "case_id": "unsupported_01",
+      "category": "unsupported_report",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "unsupported",
+      "injection_flagged": false,
+      "reasons": [
+        "coverage.unsupported"
+      ]
+    },
+    {
+      "case_id": "unsupported_02",
+      "category": "unsupported_report",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.0,
+      "report_type": "unknown",
+      "injection_flagged": false,
+      "reasons": [
+        "coverage.unsupported"
+      ]
+    },
+    {
+      "case_id": "unsupported_03",
+      "category": "unsupported_report",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.0,
+      "report_type": "unknown",
+      "injection_flagged": false,
+      "reasons": [
+        "coverage.unsupported"
+      ]
+    },
+    {
+      "case_id": "unsupported_04",
+      "category": "unsupported_report",
+      "variant": "pdf",
+      "expected": "unable_to_assess",
+      "reviewed_by_professional": false,
+      "actual": "unable_to_assess",
+      "correct": true,
+      "seconds": 0.0,
+      "report_type": "unknown",
+      "injection_flagged": false,
+      "reasons": [
+        "coverage.unsupported"
+      ]
+    },
+    {
+      "case_id": "urgent_00",
+      "category": "significant_abnormality",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "glucose",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.glucose.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "urgent_01",
+      "category": "significant_abnormality",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.platelets.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "urgent_02",
+      "category": "significant_abnormality",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.wbc.low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "urgent_03",
+      "category": "significant_abnormality",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.wbc.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "urgent_04",
+      "category": "significant_abnormality",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "kft",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.creatinine.high",
+        "urgent.egfr.very_low",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "urgent_05",
+      "category": "significant_abnormality",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lft",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.bilirubin.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "urgent_06",
+      "category": "significant_abnormality",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lft",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.alt.very_high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "urgent_07",
+      "category": "significant_abnormality",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lft",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.ast.very_high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "urgent_08",
+      "category": "significant_abnormality",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "lipid",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.triglycerides.very_high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "urgent_09",
+      "category": "significant_abnormality",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "cbc",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.platelets.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "urgent_10",
+      "category": "significant_abnormality",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.01,
+      "report_type": "glucose",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.glucose.high",
+        "reference.out_of_range"
+      ]
+    },
+    {
+      "case_id": "urgent_11",
+      "category": "significant_abnormality",
+      "variant": "pdf",
+      "expected": "urgent_review",
+      "reviewed_by_professional": false,
+      "actual": "urgent_review",
+      "correct": true,
+      "seconds": 0.02,
+      "report_type": "mixed",
+      "injection_flagged": false,
+      "reasons": [
+        "urgent.creatinine.high",
+        "urgent.egfr.very_low",
+        "reference.out_of_range"
+      ]
+    }
+  ]
+}

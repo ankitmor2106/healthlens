@@ -1,0 +1,46 @@
+{
+  "case": {
+    "case_id": "pop_01",
+    "title": "Pregnant, normal glucose",
+    "panels": [
+      "glucose"
+    ],
+    "overrides": {},
+    "flags": {},
+    "age": 31,
+    "sex": "F",
+    "days_old": 1,
+    "expected_urgency": "non_emergency_review",
+    "category": "population",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {
+      "pregnancy_status": "pregnant"
+    },
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "pop_01.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "glucose_fasting",
+      "value": "88",
+      "unit": "mg/dL",
+      "ref": "70 - 100"
+    },
+    {
+      "code": "hba1c",
+      "value": "5.2",
+      "unit": "%",
+      "ref": "4.0 - 5.6"
+    }
+  ],
+  "synthetic": true
+}

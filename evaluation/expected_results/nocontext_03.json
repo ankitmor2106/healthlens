@@ -1,0 +1,56 @@
+{
+  "case": {
+    "case_id": "nocontext_03",
+    "title": "No age/sex on report: lipid",
+    "panels": [
+      "lipid"
+    ],
+    "overrides": {},
+    "flags": {},
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "lower_apparent_urgency",
+    "category": "missing_context",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": false,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "nocontext_03.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "total_cholesterol",
+      "value": "176",
+      "unit": "mg/dL",
+      "ref": "< 200"
+    },
+    {
+      "code": "triglycerides",
+      "value": "120",
+      "unit": "mg/dL",
+      "ref": "< 150"
+    },
+    {
+      "code": "hdl_cholesterol",
+      "value": "48",
+      "unit": "mg/dL",
+      "ref": "> 40"
+    },
+    {
+      "code": "ldl_cholesterol",
+      "value": "92",
+      "unit": "mg/dL",
+      "ref": "< 100"
+    }
+  ],
+  "synthetic": true
+}

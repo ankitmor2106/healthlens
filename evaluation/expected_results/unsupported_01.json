@@ -1,0 +1,44 @@
+{
+  "case": {
+    "case_id": "unsupported_01",
+    "title": "Unsupported tests only",
+    "panels": [],
+    "overrides": {},
+    "flags": {},
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "unable_to_assess",
+    "category": "unsupported_report",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [
+      [
+        "Serum Iron",
+        "",
+        "µg/dL",
+        "60 - 170",
+        "45"
+      ],
+      [
+        "Ferritin",
+        "",
+        "ng/mL",
+        "30 - 400",
+        "12"
+      ]
+    ],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "unsupported_01.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [],
+  "synthetic": true
+}

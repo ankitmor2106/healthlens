@@ -1,0 +1,35 @@
+{
+  "source_id": "medlineplus_health_topics",
+  "external_id": "https://medlineplus.gov/triglycerides.html",
+  "title": "Triglycerides",
+  "url": "https://medlineplus.gov/triglycerides.html",
+  "sections": [
+    {
+      "heading": "What are triglycerides?",
+      "text": "Triglycerides are a type of fat. They are the most common type of fat in your body. They come from foods, especially butter, oils, and other fats you eat. Triglycerides also come from extra calories. These are the calories that you eat, but your body does not need right away. Your body changes these extra calories into triglycerides and stores them in fat cells. When your body needs energy, it releases the triglycerides. Your VLDL cholesterol particles carry the triglycerides to your tissues.\nHaving a high level of triglycerides can raise your risk of heart diseases, such as coronary artery disease."
+    },
+    {
+      "heading": "What causes high triglycerides?",
+      "text": "Factors that can raise your triglyceride level include:\n• Regularly eating more calories than you burn off, especially if you eat a lot of sugar\n• Being overweight or having obesity\n• Cigarette smoking\n• Excessive alcohol use\n• Certain medicines\n• Some genetic disorders\n• Thyroid diseases\n• Poorly controlled type 2 diabetes\n• Liver or kidney diseases"
+    },
+    {
+      "heading": "How are high triglycerides diagnosed?",
+      "text": "There is a blood test that measures your triglycerides, along with your cholesterol. Triglyceride levels are measured in milligrams per deciliter (mg/dL). The guidelines for triglyceride levels are\nCategoryTriglyceride LevelNormalLess than 150mg/dLBorderline high150 to 199 mg/dLHigh200 to 499 mg/dLVery high500 mg/dL and above\nLevels above 150mg/dl may raise your risk for heart disease. A triglyceride level of 150 mg/dL or higher is also a risk factor for metabolic syndrome."
+    },
+    {
+      "heading": "What are the treatments for high triglycerides?",
+      "text": "You may be able to lower your triglyceride levels with lifestyle changes:\n• Controlling your weight\n• Regular physical activity\n• Not smoking\n• Limiting sugar and refined foods\n• Limiting alcohol\n• Switching from saturated fats to healthier fats\nSome people will also need to take cholesterol medicines to lower their triglycerides."
+    }
+  ],
+  "associated_tests": [
+    "triglycerides"
+  ],
+  "publication_date": null,
+  "last_reviewed_date": null,
+  "language": "en",
+  "retrieved_at": "2026-11-28T06:23:21.406171+00:00",
+  "raw_metadata": {
+    "organization_name": "National Library of Medicine",
+    "query_term": "Triglycerides"
+  }
+}

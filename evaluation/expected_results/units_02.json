@@ -1,0 +1,83 @@
+{
+  "case": {
+    "case_id": "units_02",
+    "title": "Bilirubin in µmol/L (urgent)",
+    "panels": [
+      "lft"
+    ],
+    "overrides": {
+      "bilirubin_total": "290"
+    },
+    "flags": {
+      "bilirubin_total": "H"
+    },
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "urgent_review",
+    "category": "unit_conversion",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {
+      "bilirubin_total": [
+        "µmol/L",
+        "5 - 21"
+      ]
+    },
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "units_02.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "bilirubin_total",
+      "value": "290",
+      "unit": "µmol/L",
+      "ref": "5 - 21"
+    },
+    {
+      "code": "bilirubin_direct",
+      "value": "0.2",
+      "unit": "mg/dL",
+      "ref": "0.0 - 0.3"
+    },
+    {
+      "code": "alt",
+      "value": "28",
+      "unit": "U/L",
+      "ref": "0 - 41"
+    },
+    {
+      "code": "ast",
+      "value": "25",
+      "unit": "U/L",
+      "ref": "0 - 40"
+    },
+    {
+      "code": "alp",
+      "value": "82",
+      "unit": "U/L",
+      "ref": "40 - 129"
+    },
+    {
+      "code": "total_protein",
+      "value": "7.1",
+      "unit": "g/dL",
+      "ref": "6.4 - 8.3"
+    },
+    {
+      "code": "albumin",
+      "value": "4.4",
+      "unit": "g/dL",
+      "ref": "3.5 - 5.2"
+    }
+  ],
+  "synthetic": true
+}

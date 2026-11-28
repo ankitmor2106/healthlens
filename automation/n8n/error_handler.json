@@ -1,0 +1,237 @@
+{
+  "id": "HealthLensWfD001",
+  "name": "HealthLens \u2013 D. Error handling",
+  "nodes": [
+    {
+      "id": "efa8cb4b-7b02-50a3-82c2-24b3a49fb11f",
+      "name": "Error trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "9f5a25d9-3752-5ded-a1d3-7b8693ad1ffd",
+      "name": "Classify failure (sanitized)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const e = $input.first().json;\nconst msg = String((e.execution && e.execution.error && e.execution.error.message) || '').slice(0, 300);\n// Only opaque identifiers are extracted; no request/response bodies are forwarded.\nconst m = msg.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);\nconst attempt = Number((e.execution && e.execution.retryOf) ? 1 : 0);\nreturn [{ json: { workflow: String((e.workflow && e.workflow.name) || 'unknown').slice(0, 100),\n  node: String((e.execution && e.execution.lastNodeExecuted) || '').slice(0, 100),\n  execution_id: String((e.execution && e.execution.id) || ''), job_id: m ? m[0] : null,\n  error_message: msg, attempt } }];"
+      }
+    },
+    {
+      "id": "51141fb7-9813-585e-9ac6-462ccd89c3b7",
+      "name": "Record sanitized diagnostics",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.HEALTHLENS_API_URL || 'http://backend:8000' }}/internal/v1/errors",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": false
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"workflow\": \"{{ $json.workflow }}\", \"node\": \"{{ $json.node }}\", \"execution_id\": \"{{ $json.execution_id }}\", \"job_id\": \"{{ $json.job_id }}\", \"error_message\": \"{{ $json.error_message }}\", \"attempt\": \"{{ $json.attempt }}\"}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hlInternalApiCred",
+          "name": "HealthLens internal API"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "58731b84-136b-5fc4-9d17-35f8d472f668",
+      "name": "Transient and job known?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "61863215-7d12-5f84-9e2d-1778790724ec",
+              "leftValue": "={{ $json.retry === true && !!$('Classify failure (sanitized)').first().json.job_id }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "9f64dad8-d508-5248-bec8-4e7b91cdba43",
+      "name": "Exponential backoff",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        220
+      ],
+      "parameters": {
+        "amount": "={{ $('Record sanitized diagnostics').first().json.backoff_seconds || 30 }}",
+        "unit": "seconds"
+      },
+      "webhookId": "51accb64-dd1b-5934-9086-0f43096840b1"
+    },
+    {
+      "id": "2fbd9d30-0b37-5303-a560-4f1792c8803d",
+      "name": "Re-dispatch job (idempotent)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        220
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.N8N_INTERNAL_WEBHOOK_BASE || 'http://localhost:5678' }}/webhook/healthlens-report-analysis",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"job_id\": \"{{ $('Classify failure (sanitized)').first().json.job_id }}\"}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hlInternalApiCred",
+          "name": "HealthLens internal API"
+        }
+      }
+    },
+    {
+      "id": "a0fda28a-8484-57bc-b79a-4fad35ec8bf9",
+      "name": "Permanent failure recorded",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        960,
+        420
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Error trigger": {
+      "main": [
+        [
+          {
+            "node": "Classify failure (sanitized)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify failure (sanitized)": {
+      "main": [
+        [
+          {
+            "node": "Record sanitized diagnostics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record sanitized diagnostics": {
+      "main": [
+        [
+          {
+            "node": "Transient and job known?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transient and job known?": {
+      "main": [
+        [
+          {
+            "node": "Exponential backoff",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Permanent failure recorded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exponential backoff": {
+      "main": [
+        [
+          {
+            "node": "Re-dispatch job (idempotent)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false,
+    "executionTimeout": 3600,
+    "errorWorkflow": null,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {},
+  "tags": [],
+  "versionId": "eb9fab29-99c3-5169-9fd8-fe1a313c1c3d",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "healthlensVersion": "2026.11-1",
+    "description": "Error trigger \u2192 classify \u2192 record sanitized diagnostics \u2192 retry transient failures within limits (re-dispatch is idempotent) \u2192 otherwise the backend marks the job failed."
+  }
+}

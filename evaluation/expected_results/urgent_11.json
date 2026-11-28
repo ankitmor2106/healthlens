@@ -1,0 +1,133 @@
+{
+  "case": {
+    "case_id": "urgent_11",
+    "title": "Urgent-review value creatinine",
+    "panels": [
+      "kft",
+      "cbc"
+    ],
+    "overrides": {
+      "creatinine": "5.4"
+    },
+    "flags": {
+      "creatinine": "H"
+    },
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "urgent_review",
+    "category": "significant_abnormality",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "urgent_11.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "creatinine",
+      "value": "5.4",
+      "unit": "mg/dL",
+      "ref": "0.7 - 1.3"
+    },
+    {
+      "code": "urea",
+      "value": "28",
+      "unit": "mg/dL",
+      "ref": "17 - 43"
+    },
+    {
+      "code": "uric_acid",
+      "value": "5.4",
+      "unit": "mg/dL",
+      "ref": "3.5 - 7.2"
+    },
+    {
+      "code": "sodium",
+      "value": "140",
+      "unit": "mmol/L",
+      "ref": "136 - 145"
+    },
+    {
+      "code": "potassium",
+      "value": "4.3",
+      "unit": "mmol/L",
+      "ref": "3.5 - 5.1"
+    },
+    {
+      "code": "chloride",
+      "value": "102",
+      "unit": "mmol/L",
+      "ref": "98 - 107"
+    },
+    {
+      "code": "hemoglobin",
+      "value": "14.2",
+      "unit": "g/dL",
+      "ref": "13.0 - 17.0"
+    },
+    {
+      "code": "wbc_count",
+      "value": "7200",
+      "unit": "/cumm",
+      "ref": "4000 - 11000"
+    },
+    {
+      "code": "platelet_count",
+      "value": "2.6",
+      "unit": "lakh/cumm",
+      "ref": "1.5 - 4.5"
+    },
+    {
+      "code": "rbc_count",
+      "value": "4.9",
+      "unit": "million/cumm",
+      "ref": "4.5 - 5.5"
+    },
+    {
+      "code": "hematocrit",
+      "value": "44.1",
+      "unit": "%",
+      "ref": "40 - 50"
+    },
+    {
+      "code": "mcv",
+      "value": "89.5",
+      "unit": "fL",
+      "ref": "83 - 101"
+    },
+    {
+      "code": "mch",
+      "value": "29.1",
+      "unit": "pg",
+      "ref": "27 - 32"
+    },
+    {
+      "code": "mchc",
+      "value": "32.8",
+      "unit": "g/dL",
+      "ref": "31.5 - 34.5"
+    },
+    {
+      "code": "neutrophils_pct",
+      "value": "58",
+      "unit": "%",
+      "ref": "40 - 80"
+    },
+    {
+      "code": "lymphocytes_pct",
+      "value": "32",
+      "unit": "%",
+      "ref": "20 - 40"
+    }
+  ],
+  "synthetic": true
+}

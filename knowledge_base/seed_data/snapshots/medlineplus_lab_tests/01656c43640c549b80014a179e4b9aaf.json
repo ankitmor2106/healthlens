@@ -1,0 +1,53 @@
+{
+  "source_id": "medlineplus_lab_tests",
+  "external_id": "https://medlineplus.gov/lab-tests/erythrocyte-sedimentation-rate-esr/",
+  "title": "Erythrocyte Sedimentation Rate (ESR)",
+  "url": "https://medlineplus.gov/lab-tests/erythrocyte-sedimentation-rate-esr/",
+  "sections": [
+    {
+      "heading": "What is an erythrocyte sedimentation rate (ESR)?",
+      "text": "Erythrocytes are red blood cells. The sedimentation rate is the time it takes for your red blood cells to settle at the bottom of a test tube. An erythrocyte sedimentation rate (ESR) is a blood test that can show if you have inflammation in your body. Inflammation is your immune system's response to injury, infection, and many other conditions, including immune system disorders , certain cancers , and blood disorders .\nTo do an ESR test, a sample of your blood is sent to a lab. A health care professional places the sample in a tall, thin test tube and measures how quickly your red blood cells settle or sink to the bottom of the tube. Typically, red blood cells sink slowly. But inflammation makes red blood cells stick together in clumps. These clumps of cells are heavier than single cells, so they sink faster.\nIf an ESR test shows that your red blood cells sink faster than expected, it may mean you have a medical condition causing inflammation. How quickly the red blood cells in your sample fall to the bottom of the test tube is a sign of how much inflammation you have. Faster ESR rates mean higher levels of inflammation. But an ESR test alone cannot diagnose which condition is causing the inflammation.\nOther names: ESR, SED rate sedimentation rate; Westergren sedimentation rate"
+    },
+    {
+      "heading": "What is it used for?",
+      "text": "An ESR test can be used with other tests to help diagnose and monitor conditions that cause inflammation. Many conditions cause inflammation, including arthritis , vasculitis , infections, and inflammatory bowel diseases ( ulcerative colitis and Crohn's disease ). An ESR may also be used to monitor an existing condition."
+    },
+    {
+      "heading": "Why do I need an ESR?",
+      "text": "Your health care provider may order an ESR if you have symptoms of a condition that causes inflammation. Your symptoms will depend on the condition you may have, but they may include:\n• Headaches\n• Unexplained fever\n• Unexplained weight loss\n• Joint stiffness\n• Neck or shoulder pain\n• Loss of appetite\n• Anemia"
+    },
+    {
+      "heading": "What happens during an ESR?",
+      "text": "A health care professional will take a blood sample from a vein in your arm, using a small needle. After the needle is inserted, a small amount of blood will be collected into a test tube or vial. You may feel a little sting when the needle goes in or out. This usually takes less than five minutes."
+    },
+    {
+      "heading": "Will I need to do anything to prepare for an ESR?",
+      "text": "You don't need any special preparations for this test. But if your provider ordered other tests on your blood sample, you may need to fast (not eat or drink) for several hours before the test. Your provider will let you know if there are any special instructions to follow."
+    },
+    {
+      "heading": "Are there any risks to the test?",
+      "text": "There is very little risk to having an ESR. You may have slight pain or bruising at the spot where the needle was put in, but most symptoms go away quickly."
+    },
+    {
+      "heading": "What do the results mean?",
+      "text": "Your provider will use your ESR test results, medical history, symptoms, and other test results to make a diagnosis. An ESR test alone cannot diagnose conditions that cause inflammation.\nA high ESR test result means your red blood cells sank faster than normal. This may be from a condition that causes inflammation, such as:\n• Giant cell arteritis , inflammation (swelling) of your arteries, usually in your scalp, neck, and arms\n• Arthritis\n• Systemic vasculitis, inflammation of your blood vessel walls, which can affect any of your organs\n• Polymyalgia rheumatica\n• Inflammatory bowel disease\n• Kidney disease\n• Infections\n• Rheumatoid arthritis and other autoimmune diseases\n• Heart disease\n• Certain cancers\nA low ESR test result means your red blood cells sank slower than normal. This may be caused by conditions such as:\n• A blood disorder, such as: Polycythemia, an increase in your red blood cells, which causes your blood to thicken Sickle cell disease (SCD) Leukocytosis, a very high white blood cell count (WBC)\n• Polycythemia, an increase in your red blood cells, which causes your blood to thicken\n• Sickle cell disease (SCD)\n• Leukocytosis, a very high white blood cell count (WBC)\n• Heart failure\n• Certain kidney and liver problems\nIf your ESR results are not normal, it doesn't always mean you have a medical condition that needs treatment. Normal ESR levels will vary, depending on your age and sex. Also, pregnancy , your menstrual cycle , aging, obesity , drinking alcohol regularly, and exercise can affect ESR results. Certain medicines and supplements may also affect your results, so be sure to tell your provider about any medicines or supplements you are taking.\nLearn more about laboratory tests, reference ranges, and understanding results ."
+    },
+    {
+      "heading": "Is there anything else I need to know about an ESR?",
+      "text": "Because an ESR can't diagnose a specific disease, your provider may order other tests at the same time. Also, it's possible to have a condition that causes inflammation and still have a normal ESR result. A C-reactive protein (CRP) test is commonly done with an ESR to provide more information."
+    }
+  ],
+  "associated_tests": [
+    "esr"
+  ],
+  "publication_date": null,
+  "last_reviewed_date": "2024-12-02",
+  "language": "en",
+  "retrieved_at": "2026-11-28T06:21:57.868305+00:00",
+  "raw_metadata": {
+    "discovered_via": "medlineplus_connect",
+    "loinc_codes": [
+      "4537-7"
+    ]
+  }
+}

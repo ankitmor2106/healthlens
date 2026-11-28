@@ -1,0 +1,26 @@
+{
+  "source_id": "medlineplus_health_topics",
+  "external_id": "https://medlineplus.gov/liverdiseases.html",
+  "title": "Liver Diseases",
+  "url": "https://medlineplus.gov/liverdiseases.html",
+  "sections": [
+    {
+      "heading": null,
+      "text": "Your liver is the largest organ inside your body. It helps your body digest food, store energy, and remove poisons.\nThere are many kinds of liver diseases:\n• Diseases caused by viruses, such as hepatitis A, hepatitis B, and hepatitis C.\n• Diseases caused by drugs, poisons, or too much alcohol. Examples include steatotic liver disease and cirrhosis.\n• Liver cancer.\n• Inherited diseases, such as hemochromatosis and Wilson disease.\nSymptoms of liver disease can vary, but they often include swelling of the abdomen and legs, bruising easily, changes in the color of your stool and urine, and jaundice, or yellowing of the skin and eyes. Sometimes there are no symptoms. Tests such as imaging tests and liver function tests can check for liver damage and help to diagnose liver diseases."
+    }
+  ],
+  "associated_tests": [
+    "alt",
+    "ast",
+    "alp",
+    "bilirubin_total"
+  ],
+  "publication_date": null,
+  "last_reviewed_date": null,
+  "language": "en",
+  "retrieved_at": "2026-11-28T06:23:33.213941+00:00",
+  "raw_metadata": {
+    "organization_name": "National Library of Medicine",
+    "query_term": "Liver Diseases"
+  }
+}

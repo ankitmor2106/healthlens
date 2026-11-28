@@ -1,0 +1,69 @@
+{
+  "case": {
+    "case_id": "normal_09",
+    "title": "Within range: glucose+lipid",
+    "panels": [
+      "glucose",
+      "lipid"
+    ],
+    "overrides": {},
+    "flags": {},
+    "age": 52,
+    "sex": "F",
+    "days_old": 1,
+    "expected_urgency": "lower_apparent_urgency",
+    "category": "within_range",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "normal_09.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "glucose_fasting",
+      "value": "88",
+      "unit": "mg/dL",
+      "ref": "70 - 100"
+    },
+    {
+      "code": "hba1c",
+      "value": "5.2",
+      "unit": "%",
+      "ref": "4.0 - 5.6"
+    },
+    {
+      "code": "total_cholesterol",
+      "value": "176",
+      "unit": "mg/dL",
+      "ref": "< 200"
+    },
+    {
+      "code": "triglycerides",
+      "value": "120",
+      "unit": "mg/dL",
+      "ref": "< 150"
+    },
+    {
+      "code": "hdl_cholesterol",
+      "value": "48",
+      "unit": "mg/dL",
+      "ref": "> 40"
+    },
+    {
+      "code": "ldl_cholesterol",
+      "value": "92",
+      "unit": "mg/dL",
+      "ref": "< 100"
+    }
+  ],
+  "synthetic": true
+}

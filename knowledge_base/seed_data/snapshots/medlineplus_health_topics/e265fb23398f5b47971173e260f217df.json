@@ -1,0 +1,26 @@
+{
+  "source_id": "medlineplus_health_topics",
+  "external_id": "https://medlineplus.gov/anemia.html",
+  "title": "Anemia",
+  "url": "https://medlineplus.gov/anemia.html",
+  "sections": [
+    {
+      "heading": null,
+      "text": "If you have anemia, your blood does not carry enough oxygen to the rest of your body. The most common cause of anemia is not having enough iron. Your body needs iron to make hemoglobin. Hemoglobin is an iron-rich protein that gives the red color to blood. It carries oxygen from the lungs to the rest of the body.\nAnemia has three main causes: blood loss, lack of red blood cell production, and high rates of red blood cell destruction.\nConditions that may lead to anemia include:\n• Heavy periods\n• Pregnancy\n• Ulcers\n• Colon polyps or colon cancer\n• Inherited disorders\n• A diet that does not have enough iron, folic acid or vitamin B12\n• Blood disorders such as sickle cell anemia and thalassemia, or cancer\n• Aplastic anemia, a condition that can be inherited or acquired\n• G6PD deficiency, a metabolic disorder\nAnemia can make you feel tired, cold, dizzy, and irritable. You may be short of breath or have a headache.\nYour doctor will diagnose anemia with a physical exam and blood tests. Treatment depends on the kind of anemia you have.\nNIH: National Heart, Lung, and Blood Institute"
+    }
+  ],
+  "associated_tests": [
+    "hemoglobin",
+    "hematocrit",
+    "rbc_count",
+    "mcv"
+  ],
+  "publication_date": null,
+  "last_reviewed_date": null,
+  "language": "en",
+  "retrieved_at": "2026-11-28T06:23:15.329918+00:00",
+  "raw_metadata": {
+    "organization_name": "National Library of Medicine",
+    "query_term": "Anemia"
+  }
+}

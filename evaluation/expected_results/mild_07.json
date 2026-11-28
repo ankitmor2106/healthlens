@@ -1,0 +1,72 @@
+{
+  "case": {
+    "case_id": "mild_07",
+    "title": "Mild abnormality uric_acid",
+    "panels": [
+      "kft"
+    ],
+    "overrides": {
+      "uric_acid": "7.9"
+    },
+    "flags": {
+      "uric_acid": "H"
+    },
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "non_emergency_review",
+    "category": "mild_abnormality",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "mild_07.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "creatinine",
+      "value": "0.9",
+      "unit": "mg/dL",
+      "ref": "0.7 - 1.3"
+    },
+    {
+      "code": "urea",
+      "value": "28",
+      "unit": "mg/dL",
+      "ref": "17 - 43"
+    },
+    {
+      "code": "uric_acid",
+      "value": "7.9",
+      "unit": "mg/dL",
+      "ref": "3.5 - 7.2"
+    },
+    {
+      "code": "sodium",
+      "value": "140",
+      "unit": "mmol/L",
+      "ref": "136 - 145"
+    },
+    {
+      "code": "potassium",
+      "value": "4.3",
+      "unit": "mmol/L",
+      "ref": "3.5 - 5.1"
+    },
+    {
+      "code": "chloride",
+      "value": "102",
+      "unit": "mmol/L",
+      "ref": "98 - 107"
+    }
+  ],
+  "synthetic": true
+}

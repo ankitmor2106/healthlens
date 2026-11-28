@@ -1,0 +1,37 @@
+{
+  "case": {
+    "case_id": "unsupported_02",
+    "title": "Unsupported tests only",
+    "panels": [],
+    "overrides": {},
+    "flags": {},
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "unable_to_assess",
+    "category": "unsupported_report",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [
+      [
+        "CRP (Quantitative)",
+        "",
+        "mg/L",
+        "< 6",
+        "14.2"
+      ]
+    ],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "unsupported_02.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [],
+  "synthetic": true
+}

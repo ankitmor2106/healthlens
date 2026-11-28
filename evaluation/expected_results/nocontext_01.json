@@ -1,0 +1,50 @@
+{
+  "case": {
+    "case_id": "nocontext_01",
+    "title": "No age/sex on report: thyroid",
+    "panels": [
+      "thyroid"
+    ],
+    "overrides": {},
+    "flags": {},
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "lower_apparent_urgency",
+    "category": "missing_context",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": false,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "nocontext_01.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "tsh",
+      "value": "2.10",
+      "unit": "µIU/mL",
+      "ref": "0.27 - 4.20"
+    },
+    {
+      "code": "free_t4",
+      "value": "1.21",
+      "unit": "ng/dL",
+      "ref": "0.93 - 1.70"
+    },
+    {
+      "code": "free_t3",
+      "value": "3.1",
+      "unit": "pg/mL",
+      "ref": "2.0 - 4.4"
+    }
+  ],
+  "synthetic": true
+}

@@ -1,0 +1,77 @@
+{
+  "case": {
+    "case_id": "units_01",
+    "title": "Creatinine in µmol/L (urgent)",
+    "panels": [
+      "kft"
+    ],
+    "overrides": {
+      "creatinine": "460"
+    },
+    "flags": {
+      "creatinine": "H"
+    },
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "urgent_review",
+    "category": "unit_conversion",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {
+      "creatinine": [
+        "µmol/L",
+        "62 - 115"
+      ]
+    },
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "units_01.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "creatinine",
+      "value": "460",
+      "unit": "µmol/L",
+      "ref": "62 - 115"
+    },
+    {
+      "code": "urea",
+      "value": "28",
+      "unit": "mg/dL",
+      "ref": "17 - 43"
+    },
+    {
+      "code": "uric_acid",
+      "value": "5.4",
+      "unit": "mg/dL",
+      "ref": "3.5 - 7.2"
+    },
+    {
+      "code": "sodium",
+      "value": "140",
+      "unit": "mmol/L",
+      "ref": "136 - 145"
+    },
+    {
+      "code": "potassium",
+      "value": "4.3",
+      "unit": "mmol/L",
+      "ref": "3.5 - 5.1"
+    },
+    {
+      "code": "chloride",
+      "value": "102",
+      "unit": "mmol/L",
+      "ref": "98 - 107"
+    }
+  ],
+  "synthetic": true
+}

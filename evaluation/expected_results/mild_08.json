@@ -1,0 +1,54 @@
+{
+  "case": {
+    "case_id": "mild_08",
+    "title": "Mild abnormality tsh",
+    "panels": [
+      "thyroid"
+    ],
+    "overrides": {
+      "tsh": "5.8"
+    },
+    "flags": {
+      "tsh": "H"
+    },
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "non_emergency_review",
+    "category": "mild_abnormality",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "mild_08.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "tsh",
+      "value": "5.8",
+      "unit": "µIU/mL",
+      "ref": "0.27 - 4.20"
+    },
+    {
+      "code": "free_t4",
+      "value": "1.21",
+      "unit": "ng/dL",
+      "ref": "0.93 - 1.70"
+    },
+    {
+      "code": "free_t3",
+      "value": "3.1",
+      "unit": "pg/mL",
+      "ref": "2.0 - 4.4"
+    }
+  ],
+  "synthetic": true
+}

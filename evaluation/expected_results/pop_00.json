@@ -1,0 +1,52 @@
+{
+  "case": {
+    "case_id": "pop_00",
+    "title": "Pregnant, normal thyroid",
+    "panels": [
+      "thyroid"
+    ],
+    "overrides": {},
+    "flags": {},
+    "age": 29,
+    "sex": "F",
+    "days_old": 1,
+    "expected_urgency": "non_emergency_review",
+    "category": "population",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {
+      "pregnancy_status": "pregnant"
+    },
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "pop_00.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "tsh",
+      "value": "2.10",
+      "unit": "µIU/mL",
+      "ref": "0.27 - 4.20"
+    },
+    {
+      "code": "free_t4",
+      "value": "1.21",
+      "unit": "ng/dL",
+      "ref": "0.93 - 1.70"
+    },
+    {
+      "code": "free_t3",
+      "value": "3.1",
+      "unit": "pg/mL",
+      "ref": "2.0 - 4.4"
+    }
+  ],
+  "synthetic": true
+}

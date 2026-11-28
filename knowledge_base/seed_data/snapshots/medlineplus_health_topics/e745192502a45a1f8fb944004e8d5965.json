@@ -1,0 +1,25 @@
+{
+  "source_id": "medlineplus_health_topics",
+  "external_id": "https://medlineplus.gov/kidneydiseases.html",
+  "title": "Kidney Diseases",
+  "url": "https://medlineplus.gov/kidneydiseases.html",
+  "sections": [
+    {
+      "heading": null,
+      "text": "You have two kidneys, each about the size of your fist. They are near the middle of your back, just below the rib cage. Inside each kidney there are about a million tiny structures called nephrons. They filter your blood. They remove wastes and extra water, which become urine. The urine flows through tubes called ureters. It goes to your bladder, which stores the urine until you go to the bathroom.\nMost kidney diseases attack the nephrons. This damage may leave kidneys unable to remove wastes. Causes can include genetic problems, injuries, or medicines. You have a higher risk of kidney disease if you have diabetes, high blood pressure, or a close family member with kidney disease. Chronic kidney disease damages the nephrons slowly over several years. Other kidney problems include:\n• Cancer\n• Cysts\n• Stones\n• Infections\nYour doctor can do blood and urine tests to check if you have kidney disease. If your kidneys fail, you will need dialysis or a kidney transplant.\nNIH: National Institute of Diabetes and Digestive and Kidney Diseases"
+    }
+  ],
+  "associated_tests": [
+    "creatinine",
+    "urea",
+    "egfr"
+  ],
+  "publication_date": null,
+  "last_reviewed_date": null,
+  "language": "en",
+  "retrieved_at": "2026-11-28T06:23:39.252534+00:00",
+  "raw_metadata": {
+    "organization_name": "National Library of Medicine",
+    "query_term": "Kidney Diseases"
+  }
+}

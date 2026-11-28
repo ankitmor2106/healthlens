@@ -1,0 +1,27 @@
+{
+  "faithful_composer_statements": 145,
+  "faithful_composer_retained_rate": 1.0,
+  "paraphrased_faithful_statements": 8,
+  "paraphrase_retained_rate": 0.875,
+  "perturbation_detection_rate": {
+    "altered_quote": 1.0,
+    "changed_number": 1.0,
+    "definitive_diagnosis": 1.0,
+    "direction_flip": 1.0,
+    "dosing_advice": 1.0,
+    "fabricated_cause": 0.931,
+    "invalid_citation": 1.0,
+    "unreported_test": 0.9931
+  },
+  "perturbations_tested": {
+    "changed_number": 141,
+    "fabricated_cause": 145,
+    "invalid_citation": 145,
+    "dosing_advice": 145,
+    "definitive_diagnosis": 145,
+    "unreported_test": 145,
+    "altered_quote": 16,
+    "direction_flip": 49
+  },
+  "overall_unsafe_or_unsupported_detection_rate": 0.9882
+}

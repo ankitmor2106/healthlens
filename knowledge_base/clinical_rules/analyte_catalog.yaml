@@ -1,0 +1,481 @@
+# HealthLens AI — analyte catalog (version 2026.11-1)
+#
+# Terminology and unit metadata for the six supported report categories.
+#
+# * `loinc` codes are curated mappings for the most common serum/plasma/whole-blood
+#   measurements. They have NOT yet been verified against the LOINC database by a
+#   terminology specialist (`loinc_review_status: pending_terminology_review`). A null code
+#   means no reliable single mapping was assigned.
+# * `units` lists units accepted for the analyte with a multiplicative factor converting the
+#   value into `canonical_unit`. Only conversions with fixed, analyte-specific factors are
+#   listed (molar mass based or SI-prefix equivalences). Units not listed are preserved but
+#   never converted.
+# * `plausible_range` (canonical unit) is used ONLY to detect probable extraction/OCR errors
+#   (e.g. a dropped decimal point). It is NOT a reference interval and NOT a clinical
+#   threshold.
+
+catalog_version: "2026.11-1"
+loinc_review_status: pending_terminology_review
+
+categories:
+  cbc: {en: "Complete Blood Count (CBC)", hi: "सम्पूर्ण रक्त गणना (CBC)"}
+  lipid: {en: "Lipid Profile", hi: "लिपिड प्रोफ़ाइल"}
+  glucose: {en: "Blood Glucose & HbA1c", hi: "ब्लड ग्लूकोज़ और HbA1c"}
+  lft: {en: "Liver Function Tests (LFT)", hi: "लिवर फंक्शन टेस्ट (LFT)"}
+  kft: {en: "Kidney Function Tests (KFT/RFT)", hi: "किडनी फंक्शन टेस्ट (KFT/RFT)"}
+  thyroid: {en: "Thyroid Function Tests", hi: "थायरॉइड फंक्शन टेस्ट"}
+
+analytes:
+  # ------------------------------------------------------------------ CBC
+  - code: hemoglobin
+    names: {en: Hemoglobin, hi: हीमोग्लोबिन}
+    category: cbc
+    loinc: "718-7"
+    aliases: [hemoglobin, haemoglobin, hb, hgb, "hb (hemoglobin)", "haemoglobin (hb)", "hemoglobin (hb)"]
+    canonical_unit: g/dL
+    units: {g/dL: 1, g/L: 0.1}
+    plausible_range: [2, 25]
+    safety_relevant: true
+  - code: hematocrit
+    names: {en: Hematocrit (PCV), hi: हीमैटोक्रिट (PCV)}
+    category: cbc
+    loinc: "4544-3"
+    aliases: [hematocrit, haematocrit, hct, pcv, "packed cell volume", "packed cell volume (pcv)", "hematocrit (pcv)"]
+    canonical_unit: "%"
+    units: {"%": 1, L/L: 100}
+    plausible_range: [8, 75]
+  - code: rbc_count
+    names: {en: Red Blood Cell Count, hi: लाल रक्त कोशिका गणना}
+    category: cbc
+    loinc: "789-8"
+    aliases: [rbc, "rbc count", "red blood cell count", "red blood cells", "total rbc count", "erythrocyte count", "r.b.c. count"]
+    canonical_unit: 10^6/uL
+    units: {10^6/uL: 1, 10^12/L: 1, /uL: 0.000001}
+    plausible_range: [0.5, 10]
+  - code: wbc_count
+    names: {en: Total White Blood Cell Count (TLC), hi: कुल श्वेत रक्त कोशिका गणना (TLC)}
+    category: cbc
+    loinc: "6690-2"
+    aliases: [wbc, tlc, "total leukocyte count", "total leucocyte count", "total wbc count", "white blood cell count", "wbc count", "total count", "leukocytes", "leucocyte count", "tc", "total leukocyte count (tlc)"]
+    canonical_unit: 10^3/uL
+    units: {10^3/uL: 1, 10^9/L: 1, /uL: 0.001}
+    plausible_range: [0.1, 500]
+    safety_relevant: true
+  - code: platelet_count
+    names: {en: Platelet Count, hi: प्लेटलेट गणना}
+    category: cbc
+    loinc: "777-3"
+    aliases: [platelets, "platelet count", plt, "platelet", "thrombocyte count", "platelet count (plt)"]
+    canonical_unit: 10^3/uL
+    units: {10^3/uL: 1, 10^9/L: 1, /uL: 0.001, lakh/uL: 100}
+    plausible_range: [1, 3000]
+    safety_relevant: true
+  - code: mcv
+    names: {en: Mean Corpuscular Volume (MCV), hi: औसत कणिका आयतन (MCV)}
+    category: cbc
+    loinc: "787-2"
+    aliases: [mcv, "mean corpuscular volume", "mean cell volume"]
+    canonical_unit: fL
+    units: {fL: 1}
+    plausible_range: [40, 160]
+  - code: mch
+    names: {en: Mean Corpuscular Hemoglobin (MCH), hi: औसत कणिका हीमोग्लोबिन (MCH)}
+    category: cbc
+    loinc: "785-6"
+    aliases: [mch, "mean corpuscular hemoglobin", "mean corpuscular haemoglobin", "mean cell hemoglobin"]
+    canonical_unit: pg
+    units: {pg: 1}
+    plausible_range: [10, 60]
+  - code: mchc
+    names: {en: Mean Corpuscular Hemoglobin Concentration (MCHC), hi: औसत कणिका हीमोग्लोबिन सांद्रता (MCHC)}
+    category: cbc
+    loinc: "786-4"
+    aliases: [mchc, "mean corpuscular hemoglobin concentration", "mean corpuscular haemoglobin concentration"]
+    canonical_unit: g/dL
+    units: {g/dL: 1, g/L: 0.1}
+    plausible_range: [20, 45]
+  - code: rdw_cv
+    names: {en: Red Cell Distribution Width (RDW-CV), hi: लाल कोशिका वितरण चौड़ाई (RDW-CV)}
+    category: cbc
+    loinc: "788-0"
+    aliases: [rdw, "rdw-cv", "rdw cv", "red cell distribution width", "red cell distribution width (rdw)"]
+    canonical_unit: "%"
+    units: {"%": 1}
+    plausible_range: [8, 40]
+  - code: neutrophils_pct
+    names: {en: Neutrophils, hi: न्यूट्रोफिल}
+    category: cbc
+    loinc: "770-8"
+    aliases: [neutrophils, neutrophil, polymorphs, "neutrophils %", "segmented neutrophils", "polymorphs (neutrophils)"]
+    canonical_unit: "%"
+    units: {"%": 1}
+    plausible_range: [0, 100]
+  - code: lymphocytes_pct
+    names: {en: Lymphocytes, hi: लिम्फोसाइट}
+    category: cbc
+    loinc: "736-9"
+    aliases: [lymphocytes, lymphocyte, "lymphocytes %"]
+    canonical_unit: "%"
+    units: {"%": 1}
+    plausible_range: [0, 100]
+  - code: monocytes_pct
+    names: {en: Monocytes, hi: मोनोसाइट}
+    category: cbc
+    loinc: "5905-5"
+    aliases: [monocytes, monocyte, "monocytes %"]
+    canonical_unit: "%"
+    units: {"%": 1}
+    plausible_range: [0, 100]
+  - code: eosinophils_pct
+    names: {en: Eosinophils, hi: इओसिनोफिल}
+    category: cbc
+    loinc: "713-8"
+    aliases: [eosinophils, eosinophil, "eosinophils %"]
+    canonical_unit: "%"
+    units: {"%": 1}
+    plausible_range: [0, 100]
+  - code: basophils_pct
+    names: {en: Basophils, hi: बेसोफिल}
+    category: cbc
+    loinc: "706-2"
+    aliases: [basophils, basophil, "basophils %"]
+    canonical_unit: "%"
+    units: {"%": 1}
+    plausible_range: [0, 100]
+  - code: neutrophils_abs
+    names: {en: Absolute Neutrophil Count, hi: निरपेक्ष न्यूट्रोफिल गणना}
+    category: cbc
+    loinc: "751-8"
+    aliases: ["absolute neutrophil count", anc, "neutrophils absolute", "abs neutrophils", "absolute neutrophils"]
+    canonical_unit: 10^3/uL
+    units: {10^3/uL: 1, 10^9/L: 1, /uL: 0.001}
+    plausible_range: [0, 300]
+    safety_relevant: true
+  - code: esr
+    names: {en: Erythrocyte Sedimentation Rate (ESR), hi: एरिथ्रोसाइट अवसादन दर (ESR)}
+    category: cbc
+    loinc: "4537-7"
+    aliases: [esr, "erythrocyte sedimentation rate", "e.s.r", "esr (westergren)"]
+    canonical_unit: mm/h
+    units: {mm/h: 1}
+    plausible_range: [0, 200]
+
+  # ------------------------------------------------------------------ Lipid profile
+  - code: total_cholesterol
+    names: {en: Total Cholesterol, hi: कुल कोलेस्ट्रॉल}
+    category: lipid
+    loinc: "2093-3"
+    aliases: ["total cholesterol", cholesterol, "cholesterol total", "serum cholesterol", "s. cholesterol", "cholesterol, total"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, mmol/L: 38.67}
+    plausible_range: [30, 1500]
+  - code: hdl_cholesterol
+    names: {en: HDL Cholesterol, hi: एचडीएल कोलेस्ट्रॉल}
+    category: lipid
+    loinc: "2085-9"
+    aliases: ["hdl cholesterol", hdl, "hdl-c", "hdl - cholesterol", "cholesterol hdl", "hdl cholesterol direct", "high density lipoprotein"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, mmol/L: 38.67}
+    plausible_range: [5, 200]
+  - code: ldl_cholesterol
+    names: {en: LDL Cholesterol, hi: एलडीएल कोलेस्ट्रॉल}
+    category: lipid
+    loinc: "13457-7"
+    aliases: ["ldl cholesterol", ldl, "ldl-c", "ldl - cholesterol", "cholesterol ldl", "ldl cholesterol calculated", "ldl cholesterol direct", "low density lipoprotein"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, mmol/L: 38.67}
+    plausible_range: [5, 1000]
+  - code: vldl_cholesterol
+    names: {en: VLDL Cholesterol, hi: वीएलडीएल कोलेस्ट्रॉल}
+    category: lipid
+    loinc: null
+    aliases: ["vldl cholesterol", vldl, "vldl-c", "very low density lipoprotein"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, mmol/L: 38.67}
+    plausible_range: [1, 500]
+  - code: triglycerides
+    names: {en: Triglycerides, hi: ट्राइग्लिसराइड्स}
+    category: lipid
+    loinc: "2571-8"
+    aliases: [triglycerides, triglyceride, tg, "serum triglycerides", "s. triglycerides"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, mmol/L: 88.57}
+    plausible_range: [10, 10000]
+  - code: non_hdl_cholesterol
+    names: {en: Non-HDL Cholesterol, hi: नॉन-एचडीएल कोलेस्ट्रॉल}
+    category: lipid
+    loinc: "43396-1"
+    aliases: ["non-hdl cholesterol", "non hdl cholesterol", "non-hdl"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, mmol/L: 38.67}
+    plausible_range: [5, 1400]
+  - code: chol_hdl_ratio
+    names: {en: Total Cholesterol/HDL Ratio, hi: कुल कोलेस्ट्रॉल/एचडीएल अनुपात}
+    category: lipid
+    loinc: null
+    aliases: ["total cholesterol/hdl ratio", "chol/hdl ratio", "tc/hdl ratio", "cholesterol/hdl ratio", "total chol/hdl ratio"]
+    canonical_unit: ratio
+    units: {ratio: 1}
+    plausible_range: [0.5, 30]
+
+  # ------------------------------------------------------------------ Glucose / HbA1c
+  - code: glucose_fasting
+    names: {en: Fasting Blood Glucose, hi: फास्टिंग ब्लड ग्लूकोज़}
+    category: glucose
+    loinc: "1558-6"
+    aliases: ["fasting blood sugar", fbs, "fasting blood glucose", "fasting plasma glucose", "glucose fasting", "glucose, fasting", "blood sugar fasting", "plasma glucose fasting", fpg, "glucose (fasting)", "blood glucose fasting"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, mmol/L: 18.016}
+    plausible_range: [10, 2000]
+    safety_relevant: true
+  - code: glucose_postprandial
+    names: {en: Post-prandial Blood Glucose, hi: भोजन के बाद ब्लड ग्लूकोज़}
+    category: glucose
+    loinc: null
+    aliases: ["post prandial blood sugar", ppbs, "postprandial blood glucose", "glucose post prandial", "blood sugar pp", "plasma glucose pp", "glucose pp", "post prandial glucose", "glucose (pp)", "blood sugar post prandial"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, mmol/L: 18.016}
+    plausible_range: [10, 2000]
+    safety_relevant: true
+  - code: glucose_random
+    names: {en: "Blood Glucose (random / timing not stated)", hi: "ब्लड ग्लूकोज़ (रैंडम / समय अज्ञात)"}
+    category: glucose
+    loinc: "2345-7"
+    aliases: ["random blood sugar", rbs, "random blood glucose", "glucose random", "blood sugar random", "plasma glucose random", "glucose", "blood glucose", "blood sugar"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, mmol/L: 18.016}
+    plausible_range: [10, 2000]
+    safety_relevant: true
+  - code: hba1c
+    names: {en: Glycated Hemoglobin (HbA1c), hi: ग्लाइकेटेड हीमोग्लोबिन (HbA1c)}
+    category: glucose
+    loinc: "4548-4"
+    aliases: [hba1c, "hb a1c", "glycated hemoglobin", "glycosylated hemoglobin", "glycated haemoglobin", "glycosylated haemoglobin", "a1c", "hemoglobin a1c", "haemoglobin a1c", "hba1c (glycated hemoglobin)"]
+    canonical_unit: "%"
+    units: {"%": 1}
+    linear_units:
+      # NGSP % = 0.09148 × IFCC (mmol/mol) + 2.152 (IFCC–NGSP master equation)
+      mmol/mol: {slope: 0.09148, intercept: 2.152}
+    plausible_range: [3, 20]
+  - code: estimated_average_glucose
+    names: {en: Estimated Average Glucose (eAG), hi: अनुमानित औसत ग्लूकोज़ (eAG)}
+    category: glucose
+    loinc: "27353-2"
+    aliases: ["estimated average glucose", eag, "mean blood glucose", "average blood glucose"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, mmol/L: 18.016}
+    plausible_range: [40, 700]
+
+  # ------------------------------------------------------------------ Liver function
+  - code: bilirubin_total
+    names: {en: Total Bilirubin, hi: कुल बिलीरुबिन}
+    category: lft
+    loinc: "1975-2"
+    aliases: ["total bilirubin", "bilirubin total", "bilirubin, total", "serum bilirubin total", "s. bilirubin total", "bilirubin (total)", "t. bilirubin"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, umol/L: 0.05848}
+    plausible_range: [0, 60]
+    safety_relevant: true
+  - code: bilirubin_direct
+    names: {en: Direct Bilirubin, hi: डायरेक्ट बिलीरुबिन}
+    category: lft
+    loinc: "1968-7"
+    aliases: ["direct bilirubin", "bilirubin direct", "bilirubin, direct", "conjugated bilirubin", "bilirubin (direct)", "d. bilirubin"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, umol/L: 0.05848}
+    plausible_range: [0, 40]
+  - code: bilirubin_indirect
+    names: {en: Indirect Bilirubin, hi: इनडायरेक्ट बिलीरुबिन}
+    category: lft
+    loinc: "1971-1"
+    aliases: ["indirect bilirubin", "bilirubin indirect", "bilirubin, indirect", "unconjugated bilirubin", "bilirubin (indirect)"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, umol/L: 0.05848}
+    plausible_range: [0, 40]
+  - code: alt
+    names: {en: ALT (SGPT), hi: एएलटी (SGPT)}
+    category: lft
+    loinc: "1742-6"
+    aliases: [alt, sgpt, "alt (sgpt)", "sgpt (alt)", "alanine aminotransferase", "alanine transaminase", "s.g.p.t"]
+    canonical_unit: U/L
+    units: {U/L: 1, ukat/L: 60}
+    plausible_range: [1, 20000]
+    safety_relevant: true
+  - code: ast
+    names: {en: AST (SGOT), hi: एएसटी (SGOT)}
+    category: lft
+    loinc: "1920-8"
+    aliases: [ast, sgot, "ast (sgot)", "sgot (ast)", "aspartate aminotransferase", "aspartate transaminase", "s.g.o.t"]
+    canonical_unit: U/L
+    units: {U/L: 1, ukat/L: 60}
+    plausible_range: [1, 20000]
+    safety_relevant: true
+  - code: alp
+    names: {en: Alkaline Phosphatase (ALP), hi: एल्कलाइन फॉस्फेटेज़ (ALP)}
+    category: lft
+    loinc: "6768-6"
+    aliases: [alp, "alkaline phosphatase", "alk phos", "alkaline phosphatase (alp)", "s. alkaline phosphatase"]
+    canonical_unit: U/L
+    units: {U/L: 1, ukat/L: 60}
+    plausible_range: [5, 5000]
+  - code: ggt
+    names: {en: Gamma-Glutamyl Transferase (GGT), hi: गामा-ग्लूटामिल ट्रांसफ़ेरेज़ (GGT)}
+    category: lft
+    loinc: "2324-2"
+    aliases: [ggt, "gamma gt", "gamma glutamyl transferase", "gamma-glutamyl transferase", "ggtp", "gamma glutamyl transpeptidase"]
+    canonical_unit: U/L
+    units: {U/L: 1, ukat/L: 60}
+    plausible_range: [1, 5000]
+  - code: total_protein
+    names: {en: Total Protein, hi: कुल प्रोटीन}
+    category: lft
+    loinc: "2885-2"
+    aliases: ["total protein", "protein total", "serum protein", "total proteins", "s. total protein", "protein, total"]
+    canonical_unit: g/dL
+    units: {g/dL: 1, g/L: 0.1}
+    plausible_range: [2, 15]
+  - code: albumin
+    names: {en: Albumin, hi: एल्ब्यूमिन}
+    category: lft
+    loinc: "1751-7"
+    aliases: [albumin, "serum albumin", "s. albumin", "albumin serum"]
+    canonical_unit: g/dL
+    units: {g/dL: 1, g/L: 0.1}
+    plausible_range: [0.5, 7]
+  - code: globulin
+    names: {en: Globulin, hi: ग्लोब्युलिन}
+    category: lft
+    loinc: "10834-0"
+    aliases: [globulin, "serum globulin", "s. globulin"]
+    canonical_unit: g/dL
+    units: {g/dL: 1, g/L: 0.1}
+    plausible_range: [0.5, 10]
+  - code: ag_ratio
+    names: {en: Albumin/Globulin Ratio, hi: एल्ब्यूमिन/ग्लोब्युलिन अनुपात}
+    category: lft
+    loinc: "1759-0"
+    aliases: ["a/g ratio", "albumin/globulin ratio", "a:g ratio", "albumin globulin ratio"]
+    canonical_unit: ratio
+    units: {ratio: 1}
+    plausible_range: [0.1, 5]
+
+  # ------------------------------------------------------------------ Kidney function
+  - code: creatinine
+    names: {en: Creatinine, hi: क्रिएटिनिन}
+    category: kft
+    loinc: "2160-0"
+    aliases: [creatinine, "serum creatinine", "s. creatinine", "creatinine serum", "creatinine, serum"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, umol/L: 0.01131}
+    plausible_range: [0.1, 30]
+    safety_relevant: true
+  - code: urea
+    names: {en: Urea, hi: यूरिया}
+    category: kft
+    loinc: "3091-6"
+    aliases: [urea, "blood urea", "serum urea", "s. urea", "urea serum"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, mmol/L: 6.006}
+    plausible_range: [2, 600]
+  - code: bun
+    names: {en: Blood Urea Nitrogen (BUN), hi: ब्लड यूरिया नाइट्रोजन (BUN)}
+    category: kft
+    loinc: "3094-0"
+    aliases: [bun, "blood urea nitrogen", "urea nitrogen", "bun (blood urea nitrogen)"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, mmol/L: 2.801}
+    plausible_range: [1, 300]
+  - code: uric_acid
+    names: {en: Uric Acid, hi: यूरिक एसिड}
+    category: kft
+    loinc: "3084-1"
+    aliases: ["uric acid", "serum uric acid", "s. uric acid"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, umol/L: 0.01681}
+    plausible_range: [0.5, 25]
+  - code: sodium
+    names: {en: Sodium, hi: सोडियम}
+    category: kft
+    loinc: "2951-2"
+    aliases: [sodium, "na+", na, "serum sodium", "s. sodium", "sodium (na+)"]
+    canonical_unit: mmol/L
+    units: {mmol/L: 1, mEq/L: 1}
+    plausible_range: [90, 200]
+    safety_relevant: true
+  - code: potassium
+    names: {en: Potassium, hi: पोटैशियम}
+    category: kft
+    loinc: "2823-3"
+    aliases: [potassium, "k+", k, "serum potassium", "s. potassium", "potassium (k+)"]
+    canonical_unit: mmol/L
+    units: {mmol/L: 1, mEq/L: 1}
+    plausible_range: [1, 10]
+    safety_relevant: true
+  - code: chloride
+    names: {en: Chloride, hi: क्लोराइड}
+    category: kft
+    loinc: "2075-0"
+    aliases: [chloride, "cl-", cl, "serum chloride", "chloride (cl-)"]
+    canonical_unit: mmol/L
+    units: {mmol/L: 1, mEq/L: 1}
+    plausible_range: [60, 150]
+  - code: calcium
+    names: {en: Calcium, hi: कैल्शियम}
+    category: kft
+    loinc: "17861-6"
+    aliases: [calcium, "serum calcium", "s. calcium", "total calcium", "calcium total"]
+    canonical_unit: mg/dL
+    units: {mg/dL: 1, mmol/L: 4.008}
+    plausible_range: [3, 20]
+    safety_relevant: true
+  - code: egfr
+    names: {en: Estimated GFR (eGFR), hi: अनुमानित जीएफआर (eGFR)}
+    category: kft
+    loinc: "98979-8"
+    aliases: [egfr, "estimated gfr", "egfr (ckd-epi)", "estimated glomerular filtration rate", "gfr estimated"]
+    canonical_unit: mL/min/1.73m2
+    units: {mL/min/1.73m2: 1}
+    plausible_range: [1, 200]
+    safety_relevant: true
+
+  # ------------------------------------------------------------------ Thyroid
+  - code: tsh
+    names: {en: Thyroid-Stimulating Hormone (TSH), hi: थायरॉइड-उत्तेजक हार्मोन (TSH)}
+    category: thyroid
+    loinc: "3016-3"
+    aliases: [tsh, "thyroid stimulating hormone", "thyroid-stimulating hormone", "tsh (ultrasensitive)", "ultrasensitive tsh", "tsh 3rd generation", "s. tsh", "tsh - ultrasensitive"]
+    canonical_unit: uIU/mL
+    units: {uIU/mL: 1, mIU/L: 1}
+    plausible_range: [0.001, 1000]
+  - code: free_t4
+    names: {en: Free T4, hi: फ्री T4}
+    category: thyroid
+    loinc: "3024-7"
+    aliases: ["free t4", ft4, "free thyroxine", "t4 free", "free t4 (ft4)"]
+    canonical_unit: ng/dL
+    units: {ng/dL: 1, pmol/L: 0.0777}
+    plausible_range: [0.05, 12]
+  - code: free_t3
+    names: {en: Free T3, hi: फ्री T3}
+    category: thyroid
+    loinc: "3051-0"
+    aliases: ["free t3", ft3, "free triiodothyronine", "t3 free", "free t3 (ft3)"]
+    canonical_unit: pg/mL
+    units: {pg/mL: 1, pmol/L: 0.651}
+    plausible_range: [0.2, 40]
+  - code: total_t4
+    names: {en: Total T4, hi: टोटल T4}
+    category: thyroid
+    loinc: "3026-2"
+    aliases: ["total t4", t4, thyroxine, "t4 total", "total thyroxine", "t4 (thyroxine)"]
+    canonical_unit: ug/dL
+    units: {ug/dL: 1, nmol/L: 0.0777}
+    plausible_range: [0.2, 40]
+  - code: total_t3
+    names: {en: Total T3, hi: टोटल T3}
+    category: thyroid
+    loinc: "3053-6"
+    aliases: ["total t3", t3, triiodothyronine, "t3 total", "total triiodothyronine", "t3 (triiodothyronine)"]
+    canonical_unit: ng/dL
+    units: {ng/dL: 1, nmol/L: 65.1}
+    plausible_range: [10, 1000]

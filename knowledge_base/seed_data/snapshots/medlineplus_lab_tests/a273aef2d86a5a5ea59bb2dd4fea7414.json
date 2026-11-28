@@ -1,0 +1,53 @@
+{
+  "source_id": "medlineplus_lab_tests",
+  "external_id": "https://medlineplus.gov/lab-tests/total-protein-and-albumin-globulin-a-g-ratio/",
+  "title": "Total Protein and Albumin/Globulin (A/G) Ratio",
+  "url": "https://medlineplus.gov/lab-tests/total-protein-and-albumin-globulin-a-g-ratio/",
+  "sections": [
+    {
+      "heading": "What is a total protein and albumin/globulin (A/G) ratio test?",
+      "text": "A total protein and albumin/globulin (A/G) ratio test measures the total amount of protein in your blood. Proteins have many important functions, including giving your body energy, rebuilding muscles, and helping your immune system . Your body might make too much or too little protein if you have certain health conditions.\nThere are two major types of protein in the blood: albumin and globulin. Albumin makes up most of the protein in the blood, while the rest are called globulins.\n• Albumin , which helps keep fluid from leaking out of blood vessels. It also helps move hormones (chemical messengers in your bloodstream that control the actions of certain cells or organs), medicines, vitamins , and other important substances throughout your body. Albumin is made in the liver.\n• Globulins , which help fight infection and move nutrients throughout your body. Some globulins are made by the liver. Others are made by the immune system.\nThe test also compares the amount of albumin in your blood to the amount of globulin. This comparison is called the albumin/globulin (A/G) ratio.\nThis test can check how well your liver and kidneys are working and if you are lacking some nutrients needed for good health. If your total protein levels or A/G ratio results are not normal, it can be a sign of a serious health problem.\nOther names: total serum protein, TP albumin/globulin ratio, Total protein with A/G ratio"
+    },
+    {
+      "heading": "What is it used for?",
+      "text": "A total protein and A/G ratio test is often included as part of a comprehensive metabolic panel (CMP), a test that measures proteins and other substances in your blood. A total protein and A/G ratio test may also be used to help diagnose kidney disease , liver disease , or nutritional problems."
+    },
+    {
+      "heading": "Why do I need a total protein and A/G ratio test?",
+      "text": "You may get this test as part of a comprehensive metabolic panel, which is often included in a routine checkup . You may also need this test to check for or monitor a health condition that affects the amount of protein in your body or if you have symptoms that indicate abnormal protein levels. These can include:\n• Swelling in the feet, ankles, legs, and/or abdomen (belly), which is caused by extra fluid in your tissues\n• Fatigue\n• Unexplained weight loss\n• Loss of appetite\n• Nausea and vomiting\n• Jaundice (yellowing of the skin or eyes). This is a common symptom of liver disease.\n• Blood in the urine, a common symptom of kidney disease"
+    },
+    {
+      "heading": "What happens during a total protein and A/G ratio test?",
+      "text": "A health care professional will take a blood sample from a vein in your arm, using a small needle. After the needle is inserted, a small amount of blood will be collected into a test tube or vial. You may feel a little sting when the needle goes in or out. This usually takes less than five minutes."
+    },
+    {
+      "heading": "Will I need to do anything to prepare for this test?",
+      "text": "You may need to stop taking certain medicines before this test, so tell your health care provider about everything you take. But don't stop taking any medicines unless your provider tells you to.\nIf your total protein and A/G ratio test is part of another blood test, you may need to fast (not eat or drink) for several hours before the test. Your provider will let you know if there are any special instructions to follow."
+    },
+    {
+      "heading": "Are there any risks to this test?",
+      "text": "There is very little risk to having a blood test. There may be slight pain or bruising at the spot where the needle was put in, but most symptoms go away quickly."
+    },
+    {
+      "heading": "What do the results mean?",
+      "text": "Your results will show whether you have normal, low, or high total protein levels. They will also show if you have a normal, low, or high albumin to globulin (A/G) ratio.\nIf your total protein levels were low, it may be a sign of one of the following conditions:\n• Liver disease\n• Kidney disease\n• Malnutrition , a condition in which your body does not get the calories, vitamins, and/or minerals needed for good health\n• A malabsorption syndrome , a type of disorder in which your small intestine can't absorb enough nutrients from food. Types of malabsorption syndromes include celiac disease and Crohn's disease .\nIf your total protein levels were high, it may be a sign of one of the following conditions:\n• An infection such as HIV or viral hepatitis\n• Multiple myeloma , a type of blood cancer\nIf your A/G ratio was low, it may be caused by:\n• An autoimmune disease , such as lupus\n• Liver disease, including cirrhosis\n• Kidney disease\nIf your A/G ratio was high, it may be caused by:\n• Certain types of genetic disorders\n• Leukemia (cancer of the blood cells)\nYour provider will consider your symptoms, medical history, and the results of other blood tests to understand the results of this test. If you have questions about your results, talk to your provider.\nLearn more about laboratory tests, references ranges, and understanding results ."
+    },
+    {
+      "heading": "Is there anything else I need to know about a total protein and A/G ratio test?",
+      "text": "In addition to total protein levels, your provider may order a separate blood test for albumin and/or a test for globulins . The globulins test is called serum electrophoresis. It is a blood test that measures the levels of four different types of globulins.\nThese results may show the following:\nLow albumin levels may be a sign of:\n• Liver disease, including cirrhosis\n• Kidney disease\n• Malnutrition\n• Thyroid disease\n• Severe burns\nif you are pregnant, a low albumin level is normal.\nHigh albumin levels may be a sign of:\n• Severe dehydration\n• Diarrhea\nLow globulin levels may be a sign of:\n• Liver disease\n• Kidney disease\nHigh globulin levels may be a sign of:\n• Certain types of blood cancers, such as multiple myeloma, Hodgkin disease , or leukemia\n• Hemolytic anemia\n• An autoimmune disease, such as lupus or rheumatoid arthritis\n• Tuberculosis"
+    }
+  ],
+  "associated_tests": [
+    "ag_ratio"
+  ],
+  "publication_date": null,
+  "last_reviewed_date": "2024-10-20",
+  "language": "en",
+  "retrieved_at": "2026-11-28T06:22:45.955351+00:00",
+  "raw_metadata": {
+    "discovered_via": "medlineplus_connect",
+    "loinc_codes": [
+      "1759-0"
+    ]
+  }
+}

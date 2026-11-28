@@ -1,0 +1,93 @@
+{
+  "case": {
+    "case_id": "ocr_scan_00",
+    "title": "Scanned PDF, normal",
+    "panels": [
+      "thyroid",
+      "lft"
+    ],
+    "overrides": {},
+    "flags": {},
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "lower_apparent_urgency",
+    "category": "ocr_uncertainty",
+    "variant": "scanned_pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "ocr_scan_00.scanned.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "tsh",
+      "value": "2.10",
+      "unit": "µIU/mL",
+      "ref": "0.27 - 4.20"
+    },
+    {
+      "code": "free_t4",
+      "value": "1.21",
+      "unit": "ng/dL",
+      "ref": "0.93 - 1.70"
+    },
+    {
+      "code": "free_t3",
+      "value": "3.1",
+      "unit": "pg/mL",
+      "ref": "2.0 - 4.4"
+    },
+    {
+      "code": "bilirubin_total",
+      "value": "0.8",
+      "unit": "mg/dL",
+      "ref": "0.3 - 1.2"
+    },
+    {
+      "code": "bilirubin_direct",
+      "value": "0.2",
+      "unit": "mg/dL",
+      "ref": "0.0 - 0.3"
+    },
+    {
+      "code": "alt",
+      "value": "28",
+      "unit": "U/L",
+      "ref": "0 - 41"
+    },
+    {
+      "code": "ast",
+      "value": "25",
+      "unit": "U/L",
+      "ref": "0 - 40"
+    },
+    {
+      "code": "alp",
+      "value": "82",
+      "unit": "U/L",
+      "ref": "40 - 129"
+    },
+    {
+      "code": "total_protein",
+      "value": "7.1",
+      "unit": "g/dL",
+      "ref": "6.4 - 8.3"
+    },
+    {
+      "code": "albumin",
+      "value": "4.4",
+      "unit": "g/dL",
+      "ref": "3.5 - 5.2"
+    }
+  ],
+  "synthetic": true
+}

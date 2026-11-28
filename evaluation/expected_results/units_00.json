@@ -1,0 +1,53 @@
+{
+  "case": {
+    "case_id": "units_00",
+    "title": "Glucose in mmol/L (critical low)",
+    "panels": [
+      "glucose"
+    ],
+    "overrides": {
+      "glucose_fasting": "2.6"
+    },
+    "flags": {
+      "glucose_fasting": "L"
+    },
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "potential_emergency",
+    "category": "unit_conversion",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {
+      "glucose_fasting": [
+        "mmol/L",
+        "3.9 - 5.6"
+      ]
+    },
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "units_00.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "glucose_fasting",
+      "value": "2.6",
+      "unit": "mmol/L",
+      "ref": "3.9 - 5.6"
+    },
+    {
+      "code": "hba1c",
+      "value": "5.2",
+      "unit": "%",
+      "ref": "4.0 - 5.6"
+    }
+  ],
+  "synthetic": true
+}

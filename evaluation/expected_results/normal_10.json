@@ -1,0 +1,111 @@
+{
+  "case": {
+    "case_id": "normal_10",
+    "title": "Within range: thyroid+cbc",
+    "panels": [
+      "thyroid",
+      "cbc"
+    ],
+    "overrides": {},
+    "flags": {},
+    "age": 55,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "lower_apparent_urgency",
+    "category": "within_range",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "normal_10.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "tsh",
+      "value": "2.10",
+      "unit": "µIU/mL",
+      "ref": "0.27 - 4.20"
+    },
+    {
+      "code": "free_t4",
+      "value": "1.21",
+      "unit": "ng/dL",
+      "ref": "0.93 - 1.70"
+    },
+    {
+      "code": "free_t3",
+      "value": "3.1",
+      "unit": "pg/mL",
+      "ref": "2.0 - 4.4"
+    },
+    {
+      "code": "hemoglobin",
+      "value": "14.2",
+      "unit": "g/dL",
+      "ref": "13.0 - 17.0"
+    },
+    {
+      "code": "wbc_count",
+      "value": "7200",
+      "unit": "/cumm",
+      "ref": "4000 - 11000"
+    },
+    {
+      "code": "platelet_count",
+      "value": "2.6",
+      "unit": "lakh/cumm",
+      "ref": "1.5 - 4.5"
+    },
+    {
+      "code": "rbc_count",
+      "value": "4.9",
+      "unit": "million/cumm",
+      "ref": "4.5 - 5.5"
+    },
+    {
+      "code": "hematocrit",
+      "value": "44.1",
+      "unit": "%",
+      "ref": "40 - 50"
+    },
+    {
+      "code": "mcv",
+      "value": "89.5",
+      "unit": "fL",
+      "ref": "83 - 101"
+    },
+    {
+      "code": "mch",
+      "value": "29.1",
+      "unit": "pg",
+      "ref": "27 - 32"
+    },
+    {
+      "code": "mchc",
+      "value": "32.8",
+      "unit": "g/dL",
+      "ref": "31.5 - 34.5"
+    },
+    {
+      "code": "neutrophils_pct",
+      "value": "58",
+      "unit": "%",
+      "ref": "40 - 80"
+    },
+    {
+      "code": "lymphocytes_pct",
+      "value": "32",
+      "unit": "%",
+      "ref": "20 - 40"
+    }
+  ],
+  "synthetic": true
+}

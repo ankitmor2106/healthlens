@@ -1,0 +1,24 @@
+{
+  "source_id": "medlineplus_health_topics",
+  "external_id": "https://medlineplus.gov/jaundice.html",
+  "title": "Jaundice",
+  "url": "https://medlineplus.gov/jaundice.html",
+  "sections": [
+    {
+      "heading": null,
+      "text": "Jaundice causes your skin and the whites of your eyes to turn yellow. Too much bilirubin causes jaundice. Bilirubin is a yellow chemical in hemoglobin, the substance that carries oxygen in your red blood cells. As red blood cells break down, your body builds new cells to replace them. The old ones are processed by the liver. If the liver cannot handle the blood cells as they break down, bilirubin builds up in the body and your skin may look yellow.\nMany healthy babies have some jaundice during the first week of life. It usually goes away. However, jaundice can happen at any age and may be a sign of a problem. Jaundice can happen for many reasons, such as:\n• Blood diseases\n• Genetic syndromes\n• Liver diseases, such as hepatitis or cirrhosis\n• Blockage of bile ducts\n• Infections\n• Medicines"
+    }
+  ],
+  "associated_tests": [
+    "bilirubin_total",
+    "bilirubin_direct"
+  ],
+  "publication_date": null,
+  "last_reviewed_date": null,
+  "language": "en",
+  "retrieved_at": "2026-11-28T06:23:55.228507+00:00",
+  "raw_metadata": {
+    "organization_name": "National Library of Medicine",
+    "query_term": "Jaundice"
+  }
+}

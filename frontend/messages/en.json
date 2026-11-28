@@ -1,0 +1,1117 @@
+{
+  "meta": {
+    "title": "HealthLens AI",
+    "titleTemplate": "{page} · HealthLens AI",
+    "description": "Understand your lab report in plain language, with evidence-backed explanations and clear next steps. Research prototype — not a medical device."
+  },
+  "common": {
+    "appName": "HealthLens AI",
+    "tagline": "Understand your health. Know your next step.",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "back": "Back",
+    "continue": "Continue",
+    "delete": "Delete",
+    "deleting": "Deleting…",
+    "open": "Open",
+    "view": "View",
+    "yes": "Yes",
+    "no": "No",
+    "learnMore": "Learn more",
+    "showDetails": "Show details",
+    "hideDetails": "Hide details",
+    "optional": "optional",
+    "genericError": "Something went wrong. Please try again.",
+    "networkError": "Could not reach the server. Check your connection and try again.",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "signUp": "Create account",
+    "getStarted": "Get started",
+    "uploadReport": "Upload a report",
+    "skipToContent": "Skip to main content",
+    "researchNotice": "Research prototype — not a medical device",
+    "researchNoticeLong": "HealthLens AI is a research prototype. It is not a medical device and does not diagnose, treat or replace a doctor. Always discuss your results with a qualified healthcare professional.",
+    "demoMode": "Demo mode",
+    "demoModeDescription": "This server runs in demonstration mode with synthetic clinical rules.",
+    "callEmergency": "Call {number}",
+    "pagination": "Page {page} of {pages}",
+    "previous": "Previous",
+    "next": "Next",
+    "notAvailable": "Not available",
+    "unknown": "Unknown",
+    "minutesShort": "{count} min",
+    "km": "{distance} km",
+    "reference": "Reference: {code}",
+    "opensInNewTab": "(opens in a new tab)",
+    "required": "Required",
+    "refresh": "Refresh",
+    "correlationId": "Reference code: {id}",
+    "all": "All"
+  },
+  "nav": {
+    "primary": "Main navigation",
+    "mobile": "Mobile navigation",
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "upload": "Upload",
+    "reports": "Reports",
+    "trends": "Trends",
+    "findCare": "Find care",
+    "profile": "Profile",
+    "settings": "Settings",
+    "privacy": "Privacy & data",
+    "admin": "Admin",
+    "about": "About",
+    "howItWorks": "How it works",
+    "medicalLimitations": "Medical limitations",
+    "terms": "Terms of use",
+    "privacyPolicy": "Privacy policy",
+    "account": "Account menu",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "openMenu": "Open menu",
+    "menuTitle": "Menu",
+    "more": "More"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "hi": "हिन्दी",
+    "changed": "Language changed to {language}"
+  },
+  "theme": {
+    "label": "Theme",
+    "system": "Match my device",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "footer": {
+    "tagline": "Plain-language explanations of lab reports, grounded in approved medical sources.",
+    "product": "Product",
+    "legal": "Safety & legal",
+    "disclaimer": "HealthLens AI is a research prototype and not a medical device. It does not provide a diagnosis or treatment. In an emergency in India, call 112.",
+    "copyright": "© {year} HealthLens AI research prototype"
+  },
+  "landing": {
+    "heroEyebrow": "For lab reports from India · English & हिन्दी",
+    "heroTitle": "Understand your health. Know your next step.",
+    "heroSubtitle": "Upload a blood test report and get a calm, plain-language explanation of each result, how urgent it looks, and what to discuss with your doctor — with every statement linked to its source.",
+    "heroPrimary": "Upload a report",
+    "heroSecondary": "See how it works",
+    "heroNote": "Free research prototype. Not a medical device. HealthLens AI does not use your reports to train AI models.",
+    "previewTitle": "What you get",
+    "previewItems": {
+      "urgency": "A clear urgency level with the reason behind it",
+      "results": "Each value compared with your lab's own reference interval",
+      "sources": "Explanations linked to approved medical sources",
+      "next": "A recommended next step and questions for your doctor"
+    },
+    "supportedTitle": "Supported tests",
+    "supportedBody": "Complete blood count, lipid profile, blood glucose and HbA1c, liver function, kidney function and thyroid tests. Other reports are flagged as not supported rather than guessed at.",
+    "howTitle": "How the analysis works",
+    "howSubtitle": "Every report goes through the same careful, auditable steps.",
+    "howSteps": {
+      "read": {
+        "title": "Read the report",
+        "body": "Text is extracted from your PDF or photo. Each value is checked against its position on the page; anything unclear is shown to you to confirm."
+      },
+      "safety": {
+        "title": "Check safety first",
+        "body": "Before any explanation is written, deterministic safety rules look for values that may need urgent attention — no AI is involved in this step."
+      },
+      "evidence": {
+        "title": "Find approved evidence",
+        "body": "Relevant passages are retrieved only from a curated library of public-health and patient-education sources."
+      },
+      "explain": {
+        "title": "Explain and verify",
+        "body": "Plain-language explanations are written from that evidence, and every statement is checked against its citation before you see it."
+      }
+    },
+    "evidenceTitle": "Evidence-grounded, not guesswork",
+    "evidenceBody": "Explanations are built only from approved sources, and every statement carries a citation you can open. Statements that cannot be supported by a source are removed instead of shown.",
+    "evidencePoints": {
+      "citations": "Every explanation links to the passage it came from",
+      "review": "Sources are clearly labelled as source-verified or clinician-approved",
+      "fallback": "If an AI model is unavailable, explanations are assembled directly from approved passages — and labelled as such"
+    },
+    "privacyTitle": "Privacy and safety by design",
+    "privacyPoints": {
+      "encrypted": {
+        "title": "Your data stays yours",
+        "body": "Reports are stored encrypted, are visible only to you, and can be deleted at any time — individually or all at once."
+      },
+      "noTraining": {
+        "title": "We don't train on your reports",
+        "body": "HealthLens AI does not use your reports to train AI models. Names, contact details and the report file are never sent to AI services — only de-identified test results."
+      },
+      "safety": {
+        "title": "Safety comes first",
+        "body": "Possible emergencies are shown immediately with the 112 emergency number — even before the full explanation is ready."
+      },
+      "honest": {
+        "title": "Honest about limits",
+        "body": "Values that could not be read reliably are labelled, and the app says so when it is unable to assess a report."
+      }
+    },
+    "careTitle": "Find appropriate care nearby",
+    "careBody": "When a result suggests you should see a doctor soon, HealthLens can help you find nearby hospitals and clinics. Your location is used only for that search, only after you agree, and is never stored.",
+    "careNote": "Emergency department availability is never assumed — always call ahead or dial 112.",
+    "faqTitle": "Frequently asked questions",
+    "ctaTitle": "Ready to understand your report?",
+    "ctaBody": "Create a free account to upload your first report. It takes about a minute.",
+    "ctaButton": "Create a free account"
+  },
+  "faq": {
+    "items": {
+      "diagnosis": {
+        "q": "Does HealthLens AI diagnose medical conditions?",
+        "a": "No. It explains what your lab values mean in general terms and suggests what to discuss with a doctor. Only a qualified healthcare professional can diagnose or treat you."
+      },
+      "accuracy": {
+        "q": "How do I know the values were read correctly?",
+        "a": "Each value shows a verification label. Values that could not be confirmed are marked, and you can check them against your printed report. If something important is unclear, you will be asked to confirm it before the analysis continues."
+      },
+      "emergency": {
+        "q": "What if my report shows something serious?",
+        "a": "If a value may need urgent attention, a clear warning appears immediately with a button to call 112 and to find the nearest emergency department. Please do not wait for the full explanation in that case."
+      },
+      "privacy": {
+        "q": "Who can see my reports?",
+        "a": "Only you. Reports are encrypted at rest, administrators cannot view patient data, and you can delete any report or your whole account at any time."
+      },
+      "languages": {
+        "q": "Which languages are supported?",
+        "a": "English and Hindi. Test names, values and units are always shown exactly as printed on your report."
+      },
+      "cost": {
+        "q": "Does it cost anything?",
+        "a": "No. HealthLens AI is a free research prototype."
+      }
+    }
+  },
+  "about": {
+    "title": "About HealthLens AI",
+    "intro": "HealthLens AI is a research prototype that helps people in India understand their laboratory reports in plain language, in English or Hindi.",
+    "missionTitle": "Why it exists",
+    "missionBody": "Lab reports are full of abbreviations, numbers and reference ranges that are hard to interpret. Many people wait days to discuss them with a doctor, or search online and find alarming or unreliable information. HealthLens aims to give a calm, accurate, sourced explanation and a clear next step — while always pointing people to qualified care.",
+    "principlesTitle": "Our principles",
+    "principles": {
+      "safety": "Safety first: possible emergencies are checked by deterministic rules before any AI step, and shown immediately.",
+      "evidence": "Evidence over opinion: explanations come only from approved sources, with citations you can open.",
+      "honesty": "Honesty about uncertainty: unreadable or unverified values are labelled, never silently guessed.",
+      "privacy": "Privacy: your reports are yours, encrypted, not used by HealthLens AI for model training, and deletable at any time."
+    },
+    "statusTitle": "Project status",
+    "statusBody": "This is a research prototype. The clinical safety rules are a synthetic demonstration set that has not been clinically validated, and the Hindi safety text is pending professional translation review. HealthLens AI is not a medical device and has no regulatory approval."
+  },
+  "howItWorks": {
+    "title": "How HealthLens AI works",
+    "intro": "From upload to explanation, each step is designed to be careful, transparent and auditable.",
+    "steps": {
+      "upload": {
+        "title": "1. Upload",
+        "body": "You upload a PDF or a photo of your report (up to {size} MB, {pages} pages). You confirm consent to process it and whether the report is yours. We never ask for your location here."
+      },
+      "extract": {
+        "title": "2. Read and verify",
+        "body": "Text is extracted directly from the PDF, or by optical character recognition for photos and scans. Each value is cross-checked; anything uncertain is labelled, and important values that cannot be read reliably are shown to you to confirm or correct."
+      },
+      "safety": {
+        "title": "3. Safety check",
+        "body": "Deterministic rules check for values that laboratories commonly treat as critical and for warning signs you report. This happens before any AI step, and an urgent result is shown to you right away."
+      },
+      "evidence": {
+        "title": "4. Evidence retrieval",
+        "body": "Relevant passages are retrieved from a curated library of public-health and patient-education sources, each with its organisation and review status."
+      },
+      "explain": {
+        "title": "5. Explanation",
+        "body": "Explanations are written in plain language from the retrieved evidence. When no AI model is configured, they are assembled directly from approved passages and labelled as such."
+      },
+      "verify": {
+        "title": "6. Citation check",
+        "body": "Every statement is checked against its cited source. Unsupported statements are removed. You see how many statements were checked."
+      }
+    },
+    "urgencyTitle": "The five urgency states",
+    "urgencyIntro": "Every analysis shows one of five states, each with an icon and a label — never colour alone.",
+    "urgencyStates": {
+      "lower": "No values look like they need prompt attention. Still discuss the report at your next routine visit.",
+      "review": "Some results are outside the reference interval. Book an appointment to review them.",
+      "urgent": "Some results need prompt medical review, ideally within a day.",
+      "emergency": "A value or symptom may need emergency care. Call 112 or go to the nearest emergency department.",
+      "unable": "The report could not be assessed reliably. Please review it with a doctor."
+    }
+  },
+  "privacyPage": {
+    "title": "Privacy policy",
+    "updated": "Last updated: November 2026",
+    "intro": "This policy explains what HealthLens AI (a research prototype) collects, why, and the choices you have.",
+    "sections": {
+      "collect": {
+        "title": "What we collect",
+        "body": "Your email address and account details; the reports you upload and the results extracted from them; optional profile information (such as age, sex and pregnancy status) that improves interpretation; your consent choices; and minimal technical logs without report contents."
+      },
+      "use": {
+        "title": "How we use it",
+        "body": "Only to provide the explanation service to you: reading your report, running safety checks, retrieving evidence and writing explanations. HealthLens AI does not use your reports to train AI models and never sells them. If an external AI service is enabled, it receives only de-identified test results and public evidence passages, under that provider's terms for API use."
+      },
+      "ai": {
+        "title": "AI processing",
+        "body": "When an AI model is configured, de-identified result data (no names or identifiers) may be sent to the AI provider to write explanations. You can revoke AI processing consent in Privacy & data settings."
+      },
+      "location": {
+        "title": "Location",
+        "body": "Location is used only when you search for nearby care and only after you agree. Coordinates are rounded before being sent to the mapping provider and are never stored."
+      },
+      "storage": {
+        "title": "Storage and security",
+        "body": "Reports are encrypted at rest. Access is restricted to your account; administrators see only aggregated system statistics. Sessions use secure, httpOnly cookies."
+      },
+      "rights": {
+        "title": "Your choices",
+        "body": "You can view, download and delete any report, delete all of your medical data, revoke consents, or delete your account at any time from Privacy & data settings."
+      },
+      "contact": {
+        "title": "Research prototype",
+        "body": "This service is a research prototype. Please do not upload reports of other people without their permission."
+      }
+    }
+  },
+  "termsPage": {
+    "title": "Terms of use",
+    "updated": "Last updated: November 2026",
+    "intro": "By creating an account you agree to these terms.",
+    "sections": {
+      "prototype": {
+        "title": "Research prototype",
+        "body": "HealthLens AI is a research prototype provided for information and research purposes. It is not a medical device and has not been approved by any regulator."
+      },
+      "noAdvice": {
+        "title": "Not medical advice",
+        "body": "Explanations are general information and do not constitute a diagnosis, treatment or medical advice. Always consult a qualified healthcare professional about your results and before making health decisions."
+      },
+      "emergency": {
+        "title": "Emergencies",
+        "body": "Do not rely on HealthLens AI in an emergency. If you feel unwell or think you may have a medical emergency, call 112 or go to the nearest emergency department immediately."
+      },
+      "accuracy": {
+        "title": "Accuracy",
+        "body": "Values may be misread, especially from photos. Always compare results with your original report. Safety rules are synthetic demonstration rules and are not clinically validated."
+      },
+      "use": {
+        "title": "Acceptable use",
+        "body": "Upload only reports you are entitled to share. Do not attempt to access other people's data or disrupt the service."
+      },
+      "changes": {
+        "title": "Changes",
+        "body": "These terms may change as the research progresses. Continued use after changes means you accept the updated terms."
+      }
+    }
+  },
+  "limitationsPage": {
+    "title": "Medical limitations",
+    "intro": "Please read these limitations carefully. They apply to every analysis.",
+    "items": {
+      "notDevice": "HealthLens AI is a research prototype, not a medical device. It does not diagnose, treat or prevent any disease.",
+      "rules": "Urgency is assessed using synthetic demonstration rules that have not been clinically validated.",
+      "extraction": "Values can be misread, especially from photos or low-quality scans. Check every value against your printed report.",
+      "reference": "Results are compared with the reference interval printed on your report. Laboratories use different methods and intervals.",
+      "context": "A lab report alone is not a full picture. Symptoms, history, medicines and examination all matter.",
+      "normal": "A normal-looking report does not rule out an emergency. If you feel unwell, seek care regardless of the report.",
+      "children": "Reports for children, adolescents and pregnancy-specific interpretation are not fully supported.",
+      "tests": "Only common blood tests are supported (CBC, lipids, glucose/HbA1c, liver, kidney and thyroid).",
+      "translation": "Hindi safety text was written for this prototype and is pending professional translation review."
+    },
+    "emergencyTitle": "In an emergency",
+    "emergencyBody": "Call 112 (India's emergency number) or go to the nearest emergency department. Do not wait for an analysis."
+  },
+  "auth": {
+    "email": "Email address",
+    "password": "Password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password",
+    "displayName": "Your name",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "passwordHint": "At least 10 characters, with both letters and numbers.",
+    "orContinueWith": "or",
+    "google": "Continue with Google",
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to see your reports and explanations.",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "forgot": "Forgot password?",
+      "noAccount": "New to HealthLens?",
+      "createAccount": "Create an account",
+      "notVerified": "Please verify your email address before signing in.",
+      "resend": "Resend verification email",
+      "resent": "If the account needs verification, a new link has been sent.",
+      "locked": "Too many failed attempts. For your security, please wait a few minutes before trying again.",
+      "sessionExpired": "Your session has ended. Please sign in again."
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "Free research prototype. Takes about a minute.",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "consentsTitle": "Before you continue",
+      "acceptTerms": "I agree to the <link>terms of use</link>.",
+      "acceptPrivacy": "I have read the <link>privacy policy</link>.",
+      "acknowledgePrototype": "I understand HealthLens AI is a research prototype, not a medical device, and does not replace a doctor. <link>Read the medical limitations</link>.",
+      "consentRequired": "Please accept this to continue.",
+      "checkEmailTitle": "Check your email",
+      "checkEmailBody": "If {email} can be registered, we have sent a verification link. Open it to activate your account, then sign in.",
+      "checkEmailHint": "Didn't get it? Check your spam folder, or resend the link.",
+      "resend": "Resend verification email",
+      "resent": "If the account needs verification, a new link has been sent."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we will send you a reset link.",
+      "submit": "Send reset link",
+      "submitting": "Sending…",
+      "sentTitle": "Check your email",
+      "sentBody": "If an account exists for this email, a reset link has been sent.",
+      "backToLogin": "Back to sign in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "subtitle": "Your new password must be at least 10 characters with letters and numbers.",
+      "submit": "Update password",
+      "submitting": "Updating…",
+      "successTitle": "Password updated",
+      "successBody": "Please sign in with your new password.",
+      "missingToken": "This reset link is incomplete. Request a new link from the sign-in page.",
+      "mismatch": "Passwords do not match."
+    },
+    "verify": {
+      "title": "Verifying your email",
+      "verifying": "Verifying your email address…",
+      "successTitle": "Email verified",
+      "successBody": "Your account is active. Taking you to your dashboard…",
+      "alreadyTitle": "Email already verified",
+      "alreadyBody": "You can sign in now.",
+      "failedTitle": "We could not verify your email",
+      "failedBody": "The link may have expired or already been used. You can request a new one.",
+      "missingToken": "This verification link is incomplete.",
+      "goToDashboard": "Go to dashboard",
+      "resendLabel": "Email address for a new link"
+    },
+    "callback": {
+      "title": "Signing you in",
+      "working": "Completing sign-in…",
+      "failedTitle": "Sign-in could not be completed",
+      "failedBody": "The link may have expired. Please try signing in again.",
+      "recoveryTitle": "Choose a new password"
+    },
+    "validation": {
+      "email": "Enter a valid email address.",
+      "passwordLength": "Use at least 10 characters.",
+      "passwordMix": "Use both letters and numbers.",
+      "passwordRequired": "Enter your password.",
+      "nameLength": "Use 120 characters or fewer."
+    }
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page you are looking for does not exist or has moved.",
+    "goHome": "Go to home page",
+    "goDashboard": "Go to dashboard",
+    "forbiddenTitle": "Access restricted",
+    "forbiddenBody": "Your account does not have permission to view this page.",
+    "reportNotFound": "This report could not be found. It may have been deleted.",
+    "rateLimited": "Too many requests. Please wait a moment and try again.",
+    "csrf": "Security check failed. Please refresh the page and try again."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back, {name}",
+    "welcomeNoName": "Welcome back",
+    "subtitle": "Upload a lab report to get a plain-language explanation and your next step.",
+    "uploadCardTitle": "Upload a new report",
+    "uploadCardBody": "PDF or photo of a blood test report. Results are usually ready in under a minute.",
+    "uploadCta": "Upload a report",
+    "cameraCta": "Take a photo",
+    "recentTitle": "Recent reports",
+    "viewAll": "View all reports",
+    "emptyTitle": "No reports yet",
+    "emptyBody": "Your analysed reports will appear here.",
+    "pendingTitle": "In progress",
+    "pendingEmpty": "Nothing is being processed right now.",
+    "needsAttention": "Needs your input",
+    "followUpTitle": "Suggested follow-up",
+    "followUpEmpty": "When a report suggests a follow-up, it will appear here.",
+    "followUpItem": "{report}: {label}",
+    "trendsTitle": "Trends preview",
+    "trendsBody": "Track how verified values change across reports.",
+    "trendsEmpty": "Upload two or more reports with the same test to see trends.",
+    "trendsCta": "Open trends",
+    "trendsSeriesCount": "{count, plural, one {# test tracked} other {# tests tracked}}",
+    "privacyTitle": "Your privacy controls",
+    "privacyBody": "Review consents, delete reports, or remove all your medical data at any time.",
+    "privacyCta": "Privacy & data"
+  },
+  "upload": {
+    "title": "Upload a report",
+    "subtitle": "PDF, JPG or PNG · up to {size} MB · PDFs up to {pages} pages",
+    "dropTitle": "Drag and drop your report here",
+    "dropActive": "Drop the file to select it",
+    "dropOr": "or",
+    "chooseFile": "Choose a file",
+    "takePhoto": "Take a photo",
+    "photoTips": "For photos: lay the report flat, use good light, and include the whole page.",
+    "selected": "Selected file",
+    "remove": "Remove file",
+    "replace": "Choose a different file",
+    "pdfPreview": "PDF document",
+    "imagePreviewAlt": "Preview of the selected report image",
+    "subjectLegend": "Whose report is this?",
+    "subjectMe": "This report belongs to me",
+    "subjectOther": "Someone else (for example, a family member)",
+    "subjectOtherNote": "Your profile details (age, sex, pregnancy) will not be used to interpret someone else's report. Make sure you have their permission.",
+    "consentLabel": "I consent to HealthLens AI processing this medical report to generate an explanation.",
+    "consentHelp": "The report is stored encrypted and is visible only to you. You can delete it at any time.",
+    "consentRequired": "Please give consent to process this report.",
+    "fileRequired": "Please choose a file to upload.",
+    "submit": "Upload and analyse",
+    "uploading": "Uploading…",
+    "progressLabel": "Upload progress",
+    "progress": "Uploaded {percent}%",
+    "cancelUpload": "Cancel upload",
+    "cancelled": "Upload cancelled.",
+    "duplicateTitle": "You have already uploaded this report",
+    "duplicateBody": "We found the same file in your history. Opening the existing analysis.",
+    "errors": {
+      "empty_file": "The file is empty.",
+      "file_too_large": "This file is {size}. The maximum size is {max}.",
+      "unsupported_file_type": "Only PDF, JPG and PNG files are supported.",
+      "password_protected": "This PDF is password-protected. Please upload an unprotected copy.",
+      "corrupted_file": "The file appears to be damaged and could not be opened.",
+      "too_many_pages": "This PDF has too many pages. The limit is {pages} pages.",
+      "image_too_small": "The image resolution is too low to read reliably. Try a clearer photo.",
+      "image_too_large": "The image resolution is too large. Try a smaller photo.",
+      "consent_required": "Please give consent to process this report."
+    },
+    "privacyNote": "We never ask for your location when you upload. Names and identifiers are not sent to AI services."
+  },
+  "processing": {
+    "title": "Analysing your report",
+    "subtitle": "This usually takes less than a minute. You can leave this page and come back — progress is saved.",
+    "stagesTitle": "Progress",
+    "liveQueued": "Your report is queued for analysis.",
+    "liveStage": "Now: {stage}",
+    "liveDone": "Analysis complete. Opening your results.",
+    "queued": "Waiting to start…",
+    "completedTitle": "Analysis complete",
+    "completedBody": "Opening your results…",
+    "openResults": "Open results",
+    "failedTitle": "The analysis could not be completed",
+    "failedBody": "No partial explanation is shown when processing fails, to avoid misleading information.",
+    "failedSafeNote": "A preliminary safety check was completed before the failure. Its result is shown above.",
+    "retry": "Retry analysis",
+    "retrying": "Retrying…",
+    "cancelledTitle": "Analysis cancelled",
+    "cancelledBody": "This analysis was cancelled. You can start it again.",
+    "restart": "Start analysis again",
+    "noJob": "No analysis has been started for this report yet.",
+    "start": "Start analysis",
+    "backToReports": "Back to reports",
+    "preliminaryTitle": "Preliminary safety result",
+    "preliminaryBody": "The safety check finished before the full explanation. Please act on this now — the explanation will follow.",
+    "status": {
+      "pending": "Not started",
+      "running": "In progress",
+      "done": "Done",
+      "failed": "Failed",
+      "paused": "Waiting for you"
+    },
+    "duration": "took {duration}",
+    "cancel": "Cancel analysis",
+    "cancelling": "Cancelling…"
+  },
+  "stages": {
+    "uploading": "Checking the upload",
+    "extracting": "Reading the report",
+    "verifying_results": "Verifying results",
+    "checking_safety": "Checking safety",
+    "retrieving_evidence": "Finding approved evidence",
+    "generating_explanations": "Writing explanations",
+    "checking_citations": "Checking citations",
+    "saving": "Saving your analysis",
+    "unknown": "Processing"
+  },
+  "clarification": {
+    "title": "Please check a few values",
+    "body": "We could not read these values with confidence. Compare each one with your printed report, then confirm, correct or exclude it. Your original report is never changed.",
+    "safetyRelevant": "Important for safety",
+    "readAs": "We read",
+    "candidate": "Possible value",
+    "page": "Page {page}",
+    "actionLegend": "What should we do with {test}?",
+    "confirm": "Value is correct",
+    "correct": "Enter the correct value",
+    "exclude": "Leave this value out",
+    "correctLabel": "Value exactly as printed",
+    "correctHint": "Numbers only, for example 6.8 or <0.5",
+    "correctInvalid": "Enter a number exactly as printed on the report.",
+    "submit": "Continue analysis",
+    "submitting": "Sending…",
+    "skip": "Skip and continue",
+    "skipHelp": "Skipped values are left out. If an important value cannot be checked, the result may show “Unable to assess”.",
+    "viewOriginal": "View original report",
+    "unnamed": "Unnamed test",
+    "chooseAction": "Choose an option for each value, or skip."
+  },
+  "urgency": {
+    "labels": {
+      "lower": "Lower apparent urgency",
+      "review": "Medical review recommended",
+      "urgent": "Urgent medical review",
+      "emergency": "Possible emergency",
+      "unable": "Unable to assess"
+    },
+    "state": "State {state} of 5",
+    "unknown": "Not yet assessed",
+    "whyTitle": "Why this level",
+    "rulesNote": "Assessed with synthetic demonstration rules (version {version}) that have not been clinically validated."
+  },
+  "emergency": {
+    "title": "Possible emergency",
+    "urgentTitle": "Urgent medical review needed",
+    "call": "Call {number} now",
+    "findEmergency": "Find nearest emergency department",
+    "findUrgent": "Find urgent care nearby",
+    "instructionsTitle": "What to do now",
+    "fallbackInstructions": "Call {number} or go to the nearest emergency department now. Do not drive yourself if you feel faint, confused or have chest pain.",
+    "urgentFallback": "Arrange to see a doctor today. If you feel worse or develop warning signs, call {number}.",
+    "preliminary": "Shown immediately from the safety check — the full explanation is still being prepared."
+  },
+  "symptoms": {
+    "title": "Quick symptom check",
+    "description": "Do you have any of these right now? Your answer is used only to check how urgent this report is.",
+    "legend": "Current symptoms",
+    "items": {
+      "chest_pain": "Chest pain, pressure or tightness",
+      "breathing_difficulty": "Severe difficulty breathing",
+      "fainting": "Fainting or loss of consciousness",
+      "confusion": "New confusion, extreme drowsiness or trouble staying awake",
+      "stroke_signs": "Face drooping, arm or leg weakness, or difficulty speaking",
+      "severe_bleeding": "Heavy bleeding that will not stop, or vomiting blood / black stools",
+      "seizure": "Seizure (fit)",
+      "severe_abdominal_pain": "Sudden severe abdominal pain",
+      "high_fever_low_immunity": "High fever with very low white cells or after chemotherapy"
+    },
+    "none": "None of these",
+    "submit": "Submit selected symptoms",
+    "submitting": "Checking…",
+    "completedTitle": "Symptom check completed",
+    "completedBody": "The urgency level above includes your answer.",
+    "updated": "Urgency updated: {label}",
+    "redo": "Update my symptoms",
+    "refreshing": "Refreshing the full explanation in the background…",
+    "selectOne": "Select at least one symptom, or choose “None of these”.",
+    "emergencyNote": "If you have any of these symptoms, call 112 now — do not wait for the app."
+  },
+  "verification": {
+    "verified": "Verified",
+    "user_confirmed": "Confirmed by you",
+    "unverified": "Not verified",
+    "conflict": "Conflicting readings",
+    "excluded": "Excluded",
+    "calculated": "Calculated",
+    "descriptions": {
+      "verified": "Read from the report and cross-checked against its position on the page.",
+      "user_confirmed": "You confirmed or corrected this value.",
+      "unverified": "Could not be confirmed. Check it against your printed report.",
+      "conflict": "Different readings were found. Check it against your printed report.",
+      "excluded": "Left out of the analysis.",
+      "calculated": "Calculated from other values on the report."
+    }
+  },
+  "results": {
+    "title": "Report analysis",
+    "loadingTitle": "Loading analysis…",
+    "reportFallbackName": "Lab report",
+    "labLine": "{lab} · Report date {date}",
+    "uploadedOn": "Uploaded {date}",
+    "notReadyTitle": "The analysis is not ready yet",
+    "notReadyBody": "Your report is still being processed.",
+    "viewProgress": "View progress",
+    "preliminaryBadge": "Preliminary",
+    "preliminaryTitle": "Full explanation in progress",
+    "preliminaryBody": "The safety check has finished and is shown below. The detailed explanation will appear here automatically when ready.",
+    "failedSafeTitle": "The full explanation could not be completed",
+    "failedSafeBody": "Only the safety check is shown. Please discuss this report with a doctor.",
+    "refreshingTitle": "Updating the explanation",
+    "refreshingBody": "Your symptom answer has been applied to the urgency level. The rest of the explanation is being refreshed.",
+    "languageMismatch": "This analysis was written in {language}. Re-run it to get the explanation in your current language.",
+    "rerun": "Re-run analysis",
+    "rerunning": "Starting…",
+    "sections": {
+      "summary": "Summary",
+      "nextAction": "Recommended next step",
+      "findings": "Important findings",
+      "results": "Your results",
+      "explanations": "What the results may mean",
+      "education": "Precautions & health education",
+      "followUp": "Follow-up",
+      "questions": "Questions to ask your doctor",
+      "citations": "Sources",
+      "original": "Original report",
+      "download": "Download",
+      "care": "Find medical care",
+      "limitations": "Limitations",
+      "missing": "Information that would help",
+      "about": "About this analysis"
+    },
+    "summaryFallback": "Here is an overview of your results. Expand each section for more detail.",
+    "resultsCount": "{count, plural, one {# result} other {# results}}",
+    "outsideCount": "{count, plural, =0 {All verified results are within the reference interval} one {# result is outside the reference interval} other {# results are outside the reference interval}}",
+    "noFindings": "No values stood out as needing attention.",
+    "findingType": {
+      "critical_value": "Critical value",
+      "abnormal_value": "Outside reference interval",
+      "inconsistency": "Possible inconsistency"
+    },
+    "evidenceInsufficient": "Limited evidence available for this statement.",
+    "table": {
+      "caption": "Test results with reference intervals and verification status",
+      "test": "Test",
+      "value": "Result",
+      "reference": "Reference interval",
+      "comparison": "Compared with interval",
+      "verification": "Verification",
+      "page": "Page",
+      "noReference": "Not printed"
+    },
+    "card": {
+      "printedAs": "Printed as “{name}”",
+      "value": "Result",
+      "reference": "Reference",
+      "labFlag": "Lab flag: {flag}",
+      "page": "Page {page}",
+      "explanation": "What this test means",
+      "notes": "Verification notes",
+      "issues": "Reading issues"
+    },
+    "filterAll": "All results",
+    "filterOutside": "Outside interval",
+    "relationshipsTitle": "How results relate",
+    "significanceTitle": "Possible significance",
+    "noExplanations": "No additional evidence-based explanations are available for this report.",
+    "dietHidden": "Diet and lifestyle information is hidden until you have been medically reviewed.",
+    "educationEmpty": "No health education items for this report.",
+    "educationCategories": {
+      "what_findings_mean": "What the findings mean",
+      "discuss": "What to discuss with a healthcare professional",
+      "precautions": "General precautions",
+      "foods_to_consider": "Foods to consider",
+      "foods_to_limit": "Foods to limit",
+      "lifestyle": "Lifestyle considerations",
+      "follow_up": "Follow-up considerations",
+      "warning_signs": "Warning signs that need medical attention"
+    },
+    "deterministicCaution": "Safety caution",
+    "warningSignsNote": "From the demonstration warning-sign list. If you notice any of these, call 112.",
+    "followUpEmpty": "No specific follow-up suggestions. Discuss the report at your next visit.",
+    "original": {
+      "body": "Open your original report in a new tab to compare values. The secure link expires after a few minutes.",
+      "open": "View original report",
+      "opening": "Opening…"
+    },
+    "download": {
+      "body": "Save a copy of this analysis to share with your doctor.",
+      "pdf": "Download PDF",
+      "json": "Download data (JSON)",
+      "downloading": "Preparing download…",
+      "notReady": "Downloads are available once the full analysis is complete."
+    },
+    "care": {
+      "body": "Find hospitals and clinics near you. Your location is used only for the search and only if you agree.",
+      "emergencyCta": "Find nearest emergency department",
+      "urgentCta": "Find urgent care nearby",
+      "routineCta": "Find a clinic"
+    },
+    "generation": {
+      "extractive": "Explanations assembled from approved sources without an AI model",
+      "llm": "Explanations written by an AI model from approved sources and checked against citations",
+      "demo": "Demo mode",
+      "statementsChecked": "{checked, plural, one {# statement checked} other {# statements checked}} against sources · {removed} removed",
+      "professionalReview": "Some statements could not be fully verified. Please review this analysis with a healthcare professional.",
+      "translation": "Translation status: {status}",
+      "translationUnavailable": "The Hindi translation of this explanation is not available; it is shown in English.",
+      "versions": "Rules {rules} · Knowledge {knowledge}"
+    },
+    "prototypeDisclaimer": "HealthLens AI is a research prototype, not a medical device. This analysis is general information and not a diagnosis. Always discuss your results with a qualified healthcare professional. In an emergency, call 112."
+  },
+  "citations": {
+    "title": "Sources",
+    "intro": "Every explanation above links to one of these passages.",
+    "chipLabel": "Source {key}",
+    "sourceVerified": "Source-verified (not clinician-reviewed)",
+    "clinicianApproved": "Clinician-approved",
+    "openSource": "Open source website",
+    "excerpt": "Excerpt",
+    "section": "Section: {section}",
+    "lastReviewed": "Last reviewed {date}",
+    "category": "Category: {category}",
+    "none": "No sources were cited for this report.",
+    "missing": "Source {key} is not available."
+  },
+  "history": {
+    "title": "Your reports",
+    "subtitle": "All reports you have uploaded, newest first.",
+    "searchLabel": "Search reports",
+    "searchPlaceholder": "Search by file or lab name",
+    "filters": "Filters",
+    "typeLabel": "Report type",
+    "statusLabel": "Status",
+    "fromLabel": "From date",
+    "toLabel": "To date",
+    "sortLabel": "Sort by",
+    "clearFilters": "Clear filters",
+    "sort": {
+      "created_desc": "Newest upload first",
+      "created_asc": "Oldest upload first",
+      "report_date_desc": "Report date (newest)"
+    },
+    "types": {
+      "cbc": "Complete blood count",
+      "lipid": "Lipid profile",
+      "glucose": "Glucose / HbA1c",
+      "lft": "Liver function",
+      "kft": "Kidney function",
+      "thyroid": "Thyroid",
+      "mixed": "Multiple panels",
+      "unsupported": "Not supported",
+      "unknown": "Unknown"
+    },
+    "statuses": {
+      "uploaded": "Uploaded",
+      "processing": "Processing",
+      "requires_clarification": "Needs your input",
+      "analyzed": "Analysed",
+      "failed": "Failed"
+    },
+    "count": "{count, plural, =0 {No reports} one {# report} other {# reports}}",
+    "emptyTitle": "No reports yet",
+    "emptyBody": "Upload your first lab report to get a plain-language explanation.",
+    "noMatchTitle": "No reports match your filters",
+    "noMatchBody": "Try a different search or clear the filters.",
+    "uploaded": "Uploaded {date}",
+    "reportDate": "Report date {date}",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "open": "Open",
+    "openReport": "Open {name}",
+    "viewProgress": "View progress",
+    "retry": "Retry",
+    "retrying": "Retrying…",
+    "delete": "Delete",
+    "deleteReport": "Delete {name}",
+    "deleteTitle": "Delete this report?",
+    "deleteBody": "“{name}” and its analysis will be permanently deleted. This cannot be undone.",
+    "deleteConfirm": "Delete report",
+    "deleted": "Report deleted.",
+    "demo": "Demo",
+    "actions": "Actions for {name}"
+  },
+  "trends": {
+    "title": "Trends",
+    "subtitle": "How your verified results change across reports.",
+    "note": "Trends are shown for information only and are not a clinical judgement of improvement or deterioration.",
+    "emptyTitle": "No trends yet",
+    "emptyBody": "Trends appear when you have verified results for the same test in the same unit. Upload more reports to start tracking.",
+    "filterLabel": "Show test",
+    "allTests": "All tests",
+    "points": "{count, plural, one {# measurement} other {# measurements}}",
+    "singlePoint": "Only one measurement so far — upload another report with this test to see a trend.",
+    "referenceBand": "Shaded area: reference interval",
+    "intervalsVary": "Reference intervals differ between reports, so no reference band is shown.",
+    "latest": "Latest: {value} {unit} on {date}",
+    "chartLabel": "Line chart of {name} in {unit} over time",
+    "tableToggle": "Show values as a table",
+    "tableCaption": "{name} measurements",
+    "date": "Date",
+    "value": "Value ({unit})",
+    "original": "As printed",
+    "report": "Report",
+    "excluded": "{count, plural, one {# value was} other {# values were}} left out because they were unverified, calculated or in a different unit.",
+    "loadingChart": "Loading chart…",
+    "estimatedDate": "upload date",
+    "comparison": {
+      "above_range": "Above range",
+      "below_range": "Below range",
+      "within_range": "Within range",
+      "other": "Not compared"
+    }
+  },
+  "care": {
+    "title": "Find medical care",
+    "subtitle": "Find hospitals and clinics near you.",
+    "typeLegend": "What kind of care do you need?",
+    "types": {
+      "emergency": "Emergency",
+      "urgent_care": "Urgent care",
+      "routine": "Routine appointment"
+    },
+    "typeHelp": {
+      "emergency": "Hospitals likely to have an emergency department",
+      "urgent_care": "Hospitals and clinics for prompt review",
+      "routine": "Clinics and hospitals for a regular appointment"
+    },
+    "emergencyBannerTitle": "In an emergency, call {number} first",
+    "emergencyBannerBody": "Do not delay calling for help to search for a hospital. Emergency services can direct you to the right place.",
+    "locationTitle": "Use your current location",
+    "locationWhy": "To find care near you, HealthLens needs your approximate location. It is rounded to about 100 m, used only for this search, sent to the mapping provider, and never stored. Your browser will ask for permission next.",
+    "locationButton": "Share my location and search",
+    "locating": "Getting your location…",
+    "locationDenied": "Location permission was denied. You can search by city or PIN code instead, or allow location in your browser settings.",
+    "locationTimeout": "Getting your location took too long. Try again, or search by city or PIN code.",
+    "locationUnavailable": "Your location is not available on this device. Search by city or PIN code instead.",
+    "locationUnsupported": "Your browser does not support location. Search by city or PIN code instead.",
+    "manualTitle": "Or search by city or PIN code",
+    "manualLabel": "City or PIN code",
+    "manualPlaceholder": "e.g. Pune or 411001",
+    "manualSubmit": "Search",
+    "manualRequired": "Enter a city or PIN code.",
+    "searching": "Searching…",
+    "resultsTitle": "Nearby options",
+    "resultsCount": "{count, plural, =0 {No places found} one {# place found} other {# places found}}",
+    "noResults": "No places were found. Try a nearby city or PIN code, or search Google Maps.",
+    "notConfiguredTitle": "Facility search is not configured on this server",
+    "notConfiguredBody": "The built-in hospital search is unavailable. You can still search Google Maps directly — only the city or PIN code you type is used.",
+    "searchGoogleMaps": "Search Google Maps",
+    "mapsQuery": "hospital near {place}",
+    "mapsNeedsPlace": "Type a city or PIN code above to search Google Maps.",
+    "edUnverified": "Emergency department: not verified — call ahead",
+    "emergencyHint": "Listing mentions emergency or 24×7 services",
+    "openNow": "Open now",
+    "closedNow": "Closed now",
+    "hoursUnknown": "Opening hours unknown",
+    "hours": "Opening hours",
+    "status": {
+      "OPERATIONAL": "Operational",
+      "CLOSED_TEMPORARILY": "Temporarily closed",
+      "CLOSED_PERMANENTLY": "Permanently closed",
+      "unknown": "Status unknown"
+    },
+    "category": {
+      "hospital": "Hospital",
+      "doctor": "Clinic / doctor",
+      "clinic": "Clinic",
+      "other": "Healthcare facility"
+    },
+    "distance": "{distance} km away",
+    "travel": "about {minutes} min by road",
+    "call": "Call {name}",
+    "callShort": "Call",
+    "directions": "Directions",
+    "directionsTo": "Directions to {name}",
+    "mapsLink": "View on map",
+    "rating": "Rated {rating} by {count, plural, one {# person} other {# people}} (public reviews)",
+    "limitationsTitle": "About these results",
+    "mapTitle": "Map of the area",
+    "fromReport": "Based on your report analysis",
+    "consentNote": "By sharing your location you consent to its use for this search only."
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "Optional details that help interpret your results more accurately.",
+    "whyTitle": "Why we ask",
+    "whyBody": "Some reference intervals differ by age, sex and pregnancy. These details are used only to interpret your own reports and are never shared.",
+    "email": "Email",
+    "displayName": "Name",
+    "dateOfBirth": "Date of birth",
+    "sex": "Sex",
+    "sexOptions": {
+      "unset": "Not specified",
+      "female": "Female",
+      "male": "Male",
+      "intersex": "Intersex",
+      "prefer_not_to_say": "Prefer not to say"
+    },
+    "pregnancy": "Pregnancy status",
+    "pregnancyOptions": {
+      "unknown": "Unknown",
+      "pregnant": "Pregnant",
+      "not_pregnant": "Not pregnant",
+      "not_applicable": "Not applicable"
+    },
+    "conditions": "Known conditions",
+    "conditionsHelp": "Separate with commas, e.g. diabetes, hypertension. Up to 20.",
+    "saved": "Profile saved.",
+    "invalidDob": "Enter a valid date of birth in the past."
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Language, appearance and accessibility.",
+    "languageTitle": "Language",
+    "languageBody": "Used for the interface and for new analyses. Test names, values and units stay as printed on your report.",
+    "appearanceTitle": "Appearance",
+    "themeLegend": "Colour theme",
+    "motionTitle": "Reduce motion",
+    "motionBody": "Turn off animations and transitions. Your device's reduced-motion setting is always respected.",
+    "saved": "Settings saved.",
+    "privacyLink": "Privacy & data settings",
+    "privacyLinkBody": "Consents, data deletion and account deletion."
+  },
+  "privacySettings": {
+    "title": "Privacy & data",
+    "subtitle": "Control how your information is used, and delete it whenever you want.",
+    "consentsTitle": "Consents",
+    "consentsBody": "Changes take effect immediately. Revoking a consent does not delete existing data.",
+    "consentTypes": {
+      "medical_data_processing": {
+        "title": "Medical report processing",
+        "body": "Allows reports you upload to be read and analysed. Required to analyse new reports."
+      },
+      "ai_processing": {
+        "title": "AI processing",
+        "body": "Allows de-identified results to be sent to an AI model to write explanations. Without it, explanations are assembled from approved sources only."
+      },
+      "location_use": {
+        "title": "Location for care search",
+        "body": "Allows your approximate location to be used when you search for nearby care. Location is never stored."
+      },
+      "terms_of_use": {
+        "title": "Terms of use",
+        "body": "Accepted when you created your account."
+      },
+      "privacy_policy": {
+        "title": "Privacy policy",
+        "body": "Accepted when you created your account."
+      },
+      "research_prototype_acknowledgement": {
+        "title": "Research prototype acknowledgement",
+        "body": "You acknowledged that HealthLens AI is not a medical device."
+      }
+    },
+    "granted": "Granted",
+    "notGranted": "Not granted",
+    "revoke": "Revoke",
+    "grant": "Grant",
+    "consentUpdated": "Consent updated.",
+    "dataTitle": "Delete data",
+    "deleteMedicalTitle": "Delete all medical data",
+    "deleteMedicalBody": "Permanently deletes every report, extracted result and analysis. Your account stays active.",
+    "deleteMedicalButton": "Delete all medical data",
+    "deleteMedicalDone": "{count, plural, =0 {No reports to delete.} one {# report deleted.} other {# reports deleted.}}",
+    "deleteAccountTitle": "Delete account",
+    "deleteAccountBody": "Permanently deletes your account and all associated data. You will be signed out.",
+    "deleteAccountButton": "Delete my account",
+    "confirmTitleMedical": "Delete all medical data?",
+    "confirmTitleAccount": "Delete your account?",
+    "confirmBody": "This cannot be undone. Type DELETE to confirm.",
+    "confirmLabel": "Type DELETE to confirm",
+    "confirmMismatch": "Type DELETE in capital letters.",
+    "confirmButton": "Permanently delete"
+  },
+  "admin": {
+    "title": "Administration",
+    "subtitle": "Knowledge sources, ingestion, review, clinical rules, evaluations and system health. No patient data is shown here.",
+    "noPatientData": "Administrators never see patient reports or results.",
+    "tabs": {
+      "sources": "Knowledge sources",
+      "ingestion": "Ingestion",
+      "documents": "Document review",
+      "rules": "Clinical rules",
+      "evaluations": "Evaluations",
+      "health": "System health"
+    },
+    "registryVersion": "Registry version {version}",
+    "source": {
+      "organization": "Organisation",
+      "license": "Licence",
+      "tier": "Authority tier",
+      "category": "Evidence category",
+      "documents": "Active documents",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "blocked": "Blocked: {reason}"
+    },
+    "ingestion": {
+      "triggerTitle": "Run ingestion",
+      "sourceLabel": "Source",
+      "allSources": "All enabled sources",
+      "modeLabel": "Mode",
+      "modes": {
+        "ingest": "Ingest",
+        "update_check": "Check for updates"
+      },
+      "trigger": "Start",
+      "triggering": "Starting…",
+      "triggered": "Ingestion started.",
+      "jobsTitle": "Recent ingestion jobs",
+      "started": "Started {date}",
+      "finished": "Finished {date}",
+      "running": "Running",
+      "trigger_label": "Trigger: {trigger}",
+      "empty": "No ingestion jobs yet."
+    },
+    "documents": {
+      "statusFilter": "Status",
+      "empty": "No documents found.",
+      "chunks": "{count, plural, one {# chunk} other {# chunks}}",
+      "review": "Review",
+      "reviewTitle": "Review “{title}”",
+      "decision": "Decision",
+      "decisions": {
+        "approved": "Approve",
+        "rejected": "Reject",
+        "needs_changes": "Needs changes"
+      },
+      "reviewType": "Review type",
+      "reviewTypes": {
+        "editorial": "Editorial",
+        "clinical": "Clinical (clinical reviewers only)"
+      },
+      "reviewer": "Reviewer name or role",
+      "notes": "Notes",
+      "submit": "Record review",
+      "submitted": "Review recorded.",
+      "reviewerRequired": "Enter at least 2 characters."
+    },
+    "rules": {
+      "synthetic": "Synthetic demonstration — not clinically validated",
+      "active": "Active version {version}",
+      "versions": "{count, plural, one {# version} other {# versions}}",
+      "analyte": "Analyte: {analyte}",
+      "type": "Type: {type}",
+      "population": "Population: {population}",
+      "approvedBy": "Approved by: {name}",
+      "notApproved": "Not clinically approved",
+      "definition": "Definition",
+      "empty": "No clinical rules loaded."
+    },
+    "evaluations": {
+      "empty": "No evaluation runs recorded yet.",
+      "metrics": "Metrics",
+      "configuration": "Configuration",
+      "suite": "Suite: {suite}"
+    },
+    "health": {
+      "jobs": "Analysis jobs by status",
+      "failures": "Failures in the last 24 hours",
+      "knowledge": "Knowledge documents",
+      "embeddings": "Embeddings",
+      "totalReports": "Total reports",
+      "workflowErrors": "Workflow errors (24 h)",
+      "none": "None"
+    },
+    "loadFailed": "Could not load this section."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist or has moved."
+  }
+}

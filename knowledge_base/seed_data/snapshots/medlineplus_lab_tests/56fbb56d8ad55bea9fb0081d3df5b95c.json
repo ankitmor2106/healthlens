@@ -1,0 +1,53 @@
+{
+  "source_id": "medlineplus_lab_tests",
+  "external_id": "https://medlineplus.gov/lab-tests/ast-test/",
+  "title": "AST Test",
+  "url": "https://medlineplus.gov/lab-tests/ast-test/",
+  "sections": [
+    {
+      "heading": "What is an AST test?",
+      "text": "An AST blood test measures the amount of AST in your blood. This test is commonly used to help diagnose liver damage or disease .\nAST (aspartate aminotransferase) is an enzyme, a protein that speeds up certain chemical reactions in your body. It is found mainly in your liver but also in your heart, muscles, and other tissues. Usually, you will have low levels of AST in your blood. When your liver or other cells that contain AST are damaged, they release AST into your blood. This can lead to high AST levels in your blood.\nAn AST test may be ordered by itself but is often ordered as part of a group of liver function tests .\nOther names: SGOT test, serum glutamic oxaloacetic transaminase test; aspartate transaminase test"
+    },
+    {
+      "heading": "What is it used for?",
+      "text": "An AST blood test is often part of a routine blood screening to check the health of your liver. The test may help diagnose or monitor liver problems. It may also help diagnose other health conditions."
+    },
+    {
+      "heading": "Why do I need an AST blood test?",
+      "text": "You may get an AST blood test as part of your routine checkup or to monitor the treatment of a liver problem. You may also need a test if you have symptoms of liver damage, which may include:\n• Nausea and vomiting\n• Lack of appetite\n• Fatigue\n• Weakness\n• Jaundice , a condition that causes your skin and eyes to turn yellow\n• Swelling and/or pain in your abdomen (belly)\n• Swelling in your ankles and legs\n• Dark-colored urine (pee) and/or light-colored stool (poop)\n• Frequent itching\nEven if you don't have symptoms, your health care provider may order an AST blood test if you're more likely to develop liver disease because of:\n• A family history of liver disease\n• Alcohol use disorder (AUD)\n• Obesity\n• Diabetes\n• Taking certain medicines that can cause liver damage\n• Hepatitis or exposure to hepatitis"
+    },
+    {
+      "heading": "What happens during an AST blood test?",
+      "text": "A health care professional will take a blood sample from a vein in your arm, using a small needle. After the needle is inserted, a small amount of blood will be collected into a test tube or vial. You may feel a little sting when the needle goes in or out. This usually takes less than five minutes."
+    },
+    {
+      "heading": "Will I need to do anything to prepare for the test?",
+      "text": "You may need to stop taking certain medicines before the test, so tell your provider about everything you take. But don't stop taking any medicines unless your provider tells you to.\nAn AST test is usually ordered with other blood tests. You usually need to fast (not eat or drink) for up to 12 hours before these tests. Your provider will let you know if there are any special instructions."
+    },
+    {
+      "heading": "Are there any risks to the test?",
+      "text": "There is very little risk to having a blood test. You may have slight pain or bruising at the spot where the needle was put in, but most symptoms go away quickly."
+    },
+    {
+      "heading": "What do the results mean?",
+      "text": "Low levels of AST in the blood are usually considered normal.\nHigh levels of AST in the blood may be due to liver disease or other liver problems. Other reasons you may have high levels of AST can include:\n• Hepatitis\n• Cirrhosis\n• Mononucleosis\n• Heart procedures or problems\n• Pancreatitis\n• Hemochromatosis (too much iron in the body)\n• Deep burns\n• Seizures\n• Use of drugs that are toxic to the liver, especially alcohol use\n• Surgery\nIf your results are not in the normal range, it doesn't always mean that you have a medical condition that needs treatment. Many things can affect your results, such as pregnancy, exercise, certain medicines, and your age or sex. Talk with your provider to learn what your results mean.\nLearn more about laboratory tests, reference ranges, and understanding results ."
+    },
+    {
+      "heading": "Is there anything else I need to know about an AST blood test?",
+      "text": "Your health care provider may order an ALT blood test along with your AST blood test. ALT stands for alanine transaminase, which is another type of liver enzyme. If you have high levels of AST and/or ALT, it may mean that you have some type of liver damage."
+    }
+  ],
+  "associated_tests": [
+    "ast"
+  ],
+  "publication_date": null,
+  "last_reviewed_date": "2024-11-05",
+  "language": "en",
+  "retrieved_at": "2026-11-28T06:21:28.107706+00:00",
+  "raw_metadata": {
+    "discovered_via": "medlineplus_connect",
+    "loinc_codes": [
+      "1920-8"
+    ]
+  }
+}

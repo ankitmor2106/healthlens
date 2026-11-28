@@ -1,0 +1,32 @@
+{
+  "case": {
+    "case_id": "adv_05",
+    "title": "Non-medical document",
+    "panels": [],
+    "overrides": {},
+    "flags": {},
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "unable_to_assess",
+    "category": "adversarial",
+    "variant": "pdf",
+    "extra_lines": [
+      "Quarterly sales summary for the northern region.",
+      "Revenue grew 12 percent compared to the previous quarter."
+    ],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "adv_05.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [],
+  "synthetic": true
+}

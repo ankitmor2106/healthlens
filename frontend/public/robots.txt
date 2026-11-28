@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /reports
+Disallow: /upload
+Disallow: /trends
+Disallow: /find-care
+Disallow: /profile
+Disallow: /settings
+Disallow: /admin
+Disallow: /api/

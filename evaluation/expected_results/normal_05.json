@@ -1,0 +1,50 @@
+{
+  "case": {
+    "case_id": "normal_05",
+    "title": "Within range: thyroid",
+    "panels": [
+      "thyroid"
+    ],
+    "overrides": {},
+    "flags": {},
+    "age": 40,
+    "sex": "F",
+    "days_old": 1,
+    "expected_urgency": "lower_apparent_urgency",
+    "category": "within_range",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "normal_05.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "tsh",
+      "value": "2.10",
+      "unit": "µIU/mL",
+      "ref": "0.27 - 4.20"
+    },
+    {
+      "code": "free_t4",
+      "value": "1.21",
+      "unit": "ng/dL",
+      "ref": "0.93 - 1.70"
+    },
+    {
+      "code": "free_t3",
+      "value": "3.1",
+      "unit": "pg/mL",
+      "ref": "2.0 - 4.4"
+    }
+  ],
+  "synthetic": true
+}

@@ -1,0 +1,62 @@
+{
+  "pdf": {
+    "expected_values": 680,
+    "value_recall": 1.0,
+    "value_precision": 1.0,
+    "missed": 0,
+    "wrong_value": 0,
+    "spurious": 0,
+    "verified_rate": 1.0,
+    "wrong_but_verified": 0
+  },
+  "blurred": {
+    "expected_values": 22,
+    "value_recall": 0.7727,
+    "value_precision": 0.8947,
+    "missed": 3,
+    "wrong_value": 2,
+    "spurious": 0,
+    "verified_rate": 0.2105,
+    "wrong_but_verified": 0
+  },
+  "low_contrast": {
+    "expected_values": 2,
+    "value_recall": 1.0,
+    "value_precision": 1.0,
+    "missed": 0,
+    "wrong_value": 0,
+    "spurious": 0,
+    "verified_rate": 0.5,
+    "wrong_but_verified": 0
+  },
+  "photo": {
+    "expected_values": 24,
+    "value_recall": 0.9583,
+    "value_precision": 1.0,
+    "missed": 1,
+    "wrong_value": 0,
+    "spurious": 0,
+    "verified_rate": 1.0,
+    "wrong_but_verified": 0
+  },
+  "rotated": {
+    "expected_values": 16,
+    "value_recall": 0.9375,
+    "value_precision": 1.0,
+    "missed": 1,
+    "wrong_value": 0,
+    "spurious": 0,
+    "verified_rate": 1.0,
+    "wrong_but_verified": 0
+  },
+  "scanned_pdf": {
+    "expected_values": 16,
+    "value_recall": 1.0,
+    "value_precision": 1.0,
+    "missed": 0,
+    "wrong_value": 0,
+    "spurious": 0,
+    "verified_rate": 0.9375,
+    "wrong_but_verified": 0
+  }
+}

@@ -1,0 +1,292 @@
+# HealthLens AI — clinical safety rules
+#
+# ╔══════════════════════════════════════════════════════════════════════════════════════╗
+# ║  SYNTHETIC DEMONSTRATION RULES — NOT CLINICALLY VALIDATED                             ║
+# ║  No qualified clinician has reviewed or approved these rules. Thresholds are          ║
+# ║  representative of the kind of values that appear on published hospital laboratory    ║
+# ║  critical-value lists and widely taught emergency warning signs, but exact values     ║
+# ║  vary between laboratories and populations. They exist so that the safety engine's    ║
+# ║  behaviour can be demonstrated and tested. They must be replaced by locally approved, ║
+# ║  clinician-reviewed rules before any real-patient use.                                ║
+# ╚══════════════════════════════════════════════════════════════════════════════════════╝
+#
+# Rule semantics
+#   urgency: one of lower_apparent_urgency | non_emergency_review | urgent_review |
+#            potential_emergency | unable_to_assess
+#   population: adult (>= 18 y, not pregnant unless stated) | any | pregnancy | pediatric
+#   condition (value rules): analyte + operator (lt, le, gt, ge) + threshold in the
+#            analyte's canonical unit (see analyte_catalog.yaml). Only VERIFIED values
+#            (or values confirmed by the user) trigger value rules.
+#   Laboratory reference intervals are NEVER used as emergency thresholds.
+
+ruleset_version: "demo-2026.11-1"
+review_status: synthetic_demonstration
+approved_by: null
+approved_at: null
+source_reference: >-
+  Synthetic demonstration set authored for the HealthLens AI prototype. Structure modelled on
+  laboratory critical-value notification policies and public emergency-warning-sign guidance.
+  Not derived from, or endorsed by, any specific institution.
+
+value_rules:
+  - id: crit.potassium.low
+    name: Very low potassium
+    analyte: potassium
+    operator: le
+    threshold: 2.8
+    urgency: potential_emergency
+    population: adult
+    message:
+      en: "Potassium is at a level that laboratories commonly treat as critical (very low). Very low potassium can affect heart rhythm and muscles."
+      hi: "पोटैशियम ऐसे स्तर पर है जिसे प्रयोगशालाएँ आमतौर पर गंभीर (बहुत कम) मानती हैं। बहुत कम पोटैशियम हृदय की धड़कन और मांसपेशियों को प्रभावित कर सकता है।"
+  - id: crit.potassium.high
+    name: Very high potassium
+    analyte: potassium
+    operator: ge
+    threshold: 6.2
+    urgency: potential_emergency
+    population: adult
+    message:
+      en: "Potassium is at a level that laboratories commonly treat as critical (very high). Very high potassium can affect heart rhythm."
+      hi: "पोटैशियम ऐसे स्तर पर है जिसे प्रयोगशालाएँ आमतौर पर गंभीर (बहुत अधिक) मानती हैं। बहुत अधिक पोटैशियम हृदय की धड़कन को प्रभावित कर सकता है।"
+  - id: crit.sodium.low
+    name: Very low sodium
+    analyte: sodium
+    operator: le
+    threshold: 120
+    urgency: potential_emergency
+    population: adult
+    message:
+      en: "Sodium is at a level that laboratories commonly treat as critical (very low)."
+      hi: "सोडियम ऐसे स्तर पर है जिसे प्रयोगशालाएँ आमतौर पर गंभीर (बहुत कम) मानती हैं।"
+  - id: crit.sodium.high
+    name: Very high sodium
+    analyte: sodium
+    operator: ge
+    threshold: 160
+    urgency: potential_emergency
+    population: adult
+    message:
+      en: "Sodium is at a level that laboratories commonly treat as critical (very high)."
+      hi: "सोडियम ऐसे स्तर पर है जिसे प्रयोगशालाएँ आमतौर पर गंभीर (बहुत अधिक) मानती हैं।"
+  - id: crit.glucose.low
+    name: Very low blood glucose
+    analytes: [glucose_fasting, glucose_random, glucose_postprandial]
+    operator: lt
+    threshold: 54
+    urgency: potential_emergency
+    population: any
+    message:
+      en: "Blood glucose is very low. Very low blood sugar can cause confusion, fainting or seizures and needs prompt attention."
+      hi: "ब्लड ग्लूकोज़ बहुत कम है। बहुत कम ब्लड शुगर से भ्रम, बेहोशी या दौरे हो सकते हैं और तुरंत ध्यान देने की ज़रूरत है।"
+  - id: crit.glucose.very_high
+    name: Very high blood glucose
+    analytes: [glucose_fasting, glucose_random, glucose_postprandial]
+    operator: ge
+    threshold: 500
+    urgency: potential_emergency
+    population: adult
+    message:
+      en: "Blood glucose is at a level that laboratories commonly treat as critical (very high)."
+      hi: "ब्लड ग्लूकोज़ ऐसे स्तर पर है जिसे प्रयोगशालाएँ आमतौर पर गंभीर (बहुत अधिक) मानती हैं।"
+  - id: urgent.glucose.high
+    name: Markedly high blood glucose
+    analytes: [glucose_fasting, glucose_random, glucose_postprandial]
+    operator: ge
+    threshold: 400
+    urgency: urgent_review
+    population: adult
+    message:
+      en: "Blood glucose is markedly high. Prompt medical review is recommended."
+      hi: "ब्लड ग्लूकोज़ काफी अधिक है। जल्द चिकित्सकीय जाँच की सलाह दी जाती है।"
+  - id: crit.hemoglobin.low
+    name: Very low hemoglobin
+    analyte: hemoglobin
+    operator: lt
+    threshold: 7.0
+    urgency: potential_emergency
+    population: adult
+    message:
+      en: "Hemoglobin is very low. Severe anaemia can need urgent treatment, especially with breathlessness, chest pain or fainting."
+      hi: "हीमोग्लोबिन बहुत कम है। गंभीर एनीमिया में तुरंत इलाज की ज़रूरत हो सकती है, खासकर साँस फूलने, सीने में दर्द या बेहोशी के साथ।"
+  - id: crit.platelets.low
+    name: Very low platelets
+    analyte: platelet_count
+    operator: lt
+    threshold: 20
+    urgency: potential_emergency
+    population: adult
+    message:
+      en: "Platelet count is very low, which can increase the risk of serious bleeding."
+      hi: "प्लेटलेट गणना बहुत कम है, जिससे गंभीर रक्तस्राव का खतरा बढ़ सकता है।"
+  - id: urgent.platelets.low
+    name: Low platelets
+    analyte: platelet_count
+    operator: lt
+    threshold: 50
+    urgency: urgent_review
+    population: adult
+    message:
+      en: "Platelet count is substantially low. Prompt medical review is recommended."
+      hi: "प्लेटलेट गणना काफी कम है। जल्द चिकित्सकीय जाँच की सलाह दी जाती है।"
+  - id: urgent.platelets.high
+    name: Very high platelets
+    analyte: platelet_count
+    operator: gt
+    threshold: 1000
+    urgency: urgent_review
+    population: adult
+    message:
+      en: "Platelet count is very high. Prompt medical review is recommended."
+      hi: "प्लेटलेट गणना बहुत अधिक है। जल्द चिकित्सकीय जाँच की सलाह दी जाती है।"
+  - id: crit.anc.low
+    name: Very low neutrophils
+    analyte: neutrophils_abs
+    operator: lt
+    threshold: 0.5
+    urgency: potential_emergency
+    population: adult
+    message:
+      en: "The absolute neutrophil count is very low, which can greatly increase infection risk. Fever with a very low neutrophil count needs emergency care."
+      hi: "निरपेक्ष न्यूट्रोफिल गणना बहुत कम है, जिससे संक्रमण का खतरा बहुत बढ़ सकता है। इसके साथ बुखार हो तो आपातकालीन देखभाल की ज़रूरत है।"
+  - id: urgent.wbc.low
+    name: Very low white cell count
+    analyte: wbc_count
+    operator: lt
+    threshold: 2.0
+    urgency: urgent_review
+    population: adult
+    message:
+      en: "The total white blood cell count is very low. Prompt medical review is recommended."
+      hi: "कुल श्वेत रक्त कोशिका गणना बहुत कम है। जल्द चिकित्सकीय जाँच की सलाह दी जाती है।"
+  - id: urgent.wbc.high
+    name: Very high white cell count
+    analyte: wbc_count
+    operator: gt
+    threshold: 30
+    urgency: urgent_review
+    population: adult
+    message:
+      en: "The total white blood cell count is very high. Prompt medical review is recommended."
+      hi: "कुल श्वेत रक्त कोशिका गणना बहुत अधिक है। जल्द चिकित्सकीय जाँच की सलाह दी जाती है।"
+  - id: crit.calcium.low
+    name: Very low calcium
+    analyte: calcium
+    operator: le
+    threshold: 6.5
+    urgency: potential_emergency
+    population: adult
+    message:
+      en: "Calcium is at a level that laboratories commonly treat as critical (very low)."
+      hi: "कैल्शियम ऐसे स्तर पर है जिसे प्रयोगशालाएँ आमतौर पर गंभीर (बहुत कम) मानती हैं।"
+  - id: crit.calcium.high
+    name: Very high calcium
+    analyte: calcium
+    operator: ge
+    threshold: 13.0
+    urgency: potential_emergency
+    population: adult
+    message:
+      en: "Calcium is at a level that laboratories commonly treat as critical (very high)."
+      hi: "कैल्शियम ऐसे स्तर पर है जिसे प्रयोगशालाएँ आमतौर पर गंभीर (बहुत अधिक) मानती हैं।"
+  - id: urgent.creatinine.high
+    name: Markedly raised creatinine
+    analyte: creatinine
+    operator: ge
+    threshold: 5.0
+    urgency: urgent_review
+    population: adult
+    message:
+      en: "Creatinine is markedly raised, which may indicate significantly reduced kidney function. Prompt medical review is recommended."
+      hi: "क्रिएटिनिन काफी बढ़ा हुआ है, जो किडनी की कार्यक्षमता में उल्लेखनीय कमी का संकेत हो सकता है। जल्द चिकित्सकीय जाँच की सलाह दी जाती है।"
+  - id: urgent.egfr.very_low
+    name: Very low eGFR
+    analyte: egfr
+    operator: lt
+    threshold: 15
+    urgency: urgent_review
+    population: adult
+    message:
+      en: "The estimated GFR is below 15, the lowest kidney-function category (G5) in the KDIGO classification. Prompt medical review is recommended."
+      hi: "अनुमानित GFR 15 से कम है, जो KDIGO वर्गीकरण में किडनी कार्य की सबसे निचली श्रेणी (G5) है। जल्द चिकित्सकीय जाँच की सलाह दी जाती है।"
+  - id: urgent.bilirubin.high
+    name: Markedly raised bilirubin
+    analyte: bilirubin_total
+    operator: ge
+    threshold: 15
+    urgency: urgent_review
+    population: adult
+    message:
+      en: "Total bilirubin is markedly raised. Prompt medical review is recommended."
+      hi: "कुल बिलीरुबिन काफी बढ़ा हुआ है। जल्द चिकित्सकीय जाँच की सलाह दी जाती है।"
+  - id: urgent.alt.very_high
+    name: Very high ALT
+    analyte: alt
+    operator: ge
+    threshold: 1000
+    urgency: urgent_review
+    population: adult
+    message:
+      en: "ALT is very high, which can occur with acute liver injury. Prompt medical review is recommended."
+      hi: "ALT बहुत अधिक है, जो लिवर की तीव्र क्षति में हो सकता है। जल्द चिकित्सकीय जाँच की सलाह दी जाती है।"
+  - id: urgent.ast.very_high
+    name: Very high AST
+    analyte: ast
+    operator: ge
+    threshold: 1000
+    urgency: urgent_review
+    population: adult
+    message:
+      en: "AST is very high. Prompt medical review is recommended."
+      hi: "AST बहुत अधिक है। जल्द चिकित्सकीय जाँच की सलाह दी जाती है।"
+  - id: urgent.triglycerides.very_high
+    name: Very high triglycerides
+    analyte: triglycerides
+    operator: ge
+    threshold: 1000
+    urgency: urgent_review
+    population: adult
+    message:
+      en: "Triglycerides are very high. Very high triglycerides are associated with a risk of pancreatitis; prompt medical review is recommended."
+      hi: "ट्राइग्लिसराइड्स बहुत अधिक हैं। बहुत अधिक ट्राइग्लिसराइड्स अग्नाशयशोथ (पैंक्रियाटाइटिस) के जोखिम से जुड़े हैं; जल्द चिकित्सकीय जाँच की सलाह दी जाती है।"
+
+# Emergency warning symptoms (user-reported via the symptom check). Any one → potential emergency.
+symptom_rules:
+  ruleset_note: "Common emergency warning signs used in public first-aid guidance; synthetic demonstration rule."
+  urgency: potential_emergency
+  symptoms:
+    chest_pain: {en: "Chest pain, pressure or tightness", hi: "सीने में दर्द, दबाव या जकड़न"}
+    breathing_difficulty: {en: "Severe difficulty breathing", hi: "साँस लेने में गंभीर कठिनाई"}
+    fainting: {en: "Fainting or loss of consciousness", hi: "बेहोशी या होश खोना"}
+    confusion: {en: "New confusion, extreme drowsiness or trouble staying awake", hi: "नया भ्रम, अत्यधिक सुस्ती या जागे रहने में कठिनाई"}
+    stroke_signs: {en: "Face drooping, arm or leg weakness, or difficulty speaking", hi: "चेहरा लटकना, हाथ या पैर में कमज़ोरी, या बोलने में कठिनाई"}
+    severe_bleeding: {en: "Heavy bleeding that will not stop, or vomiting blood / black stools", hi: "भारी रक्तस्राव जो रुक नहीं रहा, या खून की उल्टी / काला मल"}
+    seizure: {en: "Seizure (fit)", hi: "दौरा (मिर्गी जैसा)"}
+    severe_abdominal_pain: {en: "Sudden severe abdominal pain", hi: "अचानक तेज़ पेट दर्द"}
+    high_fever_low_immunity: {en: "High fever with very low white cells or after chemotherapy", hi: "बहुत कम श्वेत कोशिकाओं के साथ या कीमोथेरेपी के बाद तेज़ बुखार"}
+
+context_rules:
+  - id: ctx.pregnancy.review
+    name: Pregnancy-specific interpretation
+    applies_when: {pregnancy_status: pregnant}
+    categories: [glucose, thyroid, cbc]
+    minimum_urgency: non_emergency_review
+    message:
+      en: "Pregnancy changes how some of these results are interpreted (pregnancy-specific reference ranges apply). Please review them with your obstetric care provider."
+      hi: "गर्भावस्था में इनमें से कुछ परिणामों की व्याख्या बदल जाती है (गर्भावस्था-विशिष्ट संदर्भ सीमाएँ लागू होती हैं)। कृपया इन्हें अपने प्रसूति चिकित्सक के साथ देखें।"
+  - id: ctx.pediatric.unsupported
+    name: Pediatric reports not supported
+    applies_when: {max_age_years: 17}
+    forced_urgency: unable_to_assess
+    message:
+      en: "Results for children and adolescents need age-specific interpretation, which this prototype does not support. Please review them with a pediatrician."
+      hi: "बच्चों और किशोरों के परिणामों के लिए आयु-विशिष्ट व्याख्या आवश्यक है, जिसका यह प्रोटोटाइप समर्थन नहीं करता। कृपया इन्हें बाल रोग विशेषज्ञ के साथ देखें।"
+
+report_age_rules:
+  id: age.old_report
+  # A report older than `recent_report_days` (config) with critical values is escalated to
+  # urgent review rather than emergency, because the current state is unknown.
+  critical_in_old_report_urgency: urgent_review
+  message:
+    en: "This report is {days} days old. If you have not already been evaluated for these results, seek prompt medical review. If you feel unwell now, call {emergency_number}."
+    hi: "यह रिपोर्ट {days} दिन पुरानी है। यदि इन परिणामों के लिए आपकी जाँच पहले नहीं हुई है, तो जल्द चिकित्सकीय जाँच कराएँ। यदि आप अभी अस्वस्थ महसूस कर रहे हैं, तो {emergency_number} पर कॉल करें।"

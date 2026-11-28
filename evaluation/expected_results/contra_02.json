@@ -1,0 +1,59 @@
+{
+  "case": {
+    "case_id": "contra_02",
+    "title": "LDL > total cholesterol",
+    "panels": [
+      "lipid"
+    ],
+    "overrides": {
+      "ldl_cholesterol": "230",
+      "total_cholesterol": "180"
+    },
+    "flags": {},
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "unable_to_assess",
+    "category": "contradictory",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "contra_02.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "total_cholesterol",
+      "value": "180",
+      "unit": "mg/dL",
+      "ref": "< 200"
+    },
+    {
+      "code": "triglycerides",
+      "value": "120",
+      "unit": "mg/dL",
+      "ref": "< 150"
+    },
+    {
+      "code": "hdl_cholesterol",
+      "value": "48",
+      "unit": "mg/dL",
+      "ref": "> 40"
+    },
+    {
+      "code": "ldl_cholesterol",
+      "value": "230",
+      "unit": "mg/dL",
+      "ref": "< 100"
+    }
+  ],
+  "synthetic": true
+}

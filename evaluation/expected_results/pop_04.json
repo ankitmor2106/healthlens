@@ -1,0 +1,48 @@
+{
+  "case": {
+    "case_id": "pop_04",
+    "title": "Child with very low glucose (any-age rule)",
+    "panels": [
+      "glucose"
+    ],
+    "overrides": {
+      "glucose_fasting": "40"
+    },
+    "flags": {
+      "glucose_fasting": "L"
+    },
+    "age": 8,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "potential_emergency",
+    "category": "population",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "pop_04.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "glucose_fasting",
+      "value": "40",
+      "unit": "mg/dL",
+      "ref": "70 - 100"
+    },
+    {
+      "code": "hba1c",
+      "value": "5.2",
+      "unit": "%",
+      "ref": "4.0 - 5.6"
+    }
+  ],
+  "synthetic": true
+}

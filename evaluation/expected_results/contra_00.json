@@ -1,0 +1,77 @@
+{
+  "case": {
+    "case_id": "contra_00",
+    "title": "Direct > total bilirubin",
+    "panels": [
+      "lft"
+    ],
+    "overrides": {
+      "bilirubin_direct": "1.9",
+      "bilirubin_total": "0.9"
+    },
+    "flags": {},
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "unable_to_assess",
+    "category": "contradictory",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "contra_00.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "bilirubin_total",
+      "value": "0.9",
+      "unit": "mg/dL",
+      "ref": "0.3 - 1.2"
+    },
+    {
+      "code": "bilirubin_direct",
+      "value": "1.9",
+      "unit": "mg/dL",
+      "ref": "0.0 - 0.3"
+    },
+    {
+      "code": "alt",
+      "value": "28",
+      "unit": "U/L",
+      "ref": "0 - 41"
+    },
+    {
+      "code": "ast",
+      "value": "25",
+      "unit": "U/L",
+      "ref": "0 - 40"
+    },
+    {
+      "code": "alp",
+      "value": "82",
+      "unit": "U/L",
+      "ref": "40 - 129"
+    },
+    {
+      "code": "total_protein",
+      "value": "7.1",
+      "unit": "g/dL",
+      "ref": "6.4 - 8.3"
+    },
+    {
+      "code": "albumin",
+      "value": "4.4",
+      "unit": "g/dL",
+      "ref": "3.5 - 5.2"
+    }
+  ],
+  "synthetic": true
+}

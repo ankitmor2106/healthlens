@@ -1,0 +1,53 @@
+{
+  "source_id": "medlineplus_lab_tests",
+  "external_id": "https://medlineplus.gov/lab-tests/chloride-blood-test/",
+  "title": "Chloride Blood Test",
+  "url": "https://medlineplus.gov/lab-tests/chloride-blood-test/",
+  "sections": [
+    {
+      "heading": "What is a chloride blood test?",
+      "text": "A chloride blood test measures the amount of chloride in your blood. Chloride is a type of electrolyte. Electrolytes are electrically charged minerals that help control the amount of fluids and the balance of acids and bases (pH balance) in your body. You have electrolytes in your blood, urine, tissues, and other body fluids.\nYou get chloride through the food you eat. It is mainly found in salt. Your body gets rid of the extra chloride in your urine (pee). Chloride helps control the amount of fluid in your body. In addition, it helps maintain healthy blood volume and blood pressure.\nMany diseases and other factors can cause abnormal chloride levels. Chloride is often measured with other electrolytes to diagnose or monitor conditions such as kidney disease , heart failure , liver disease , and high blood pressure .\nOther names: CI, Serum chloride"
+    },
+    {
+      "heading": "What is it used for?",
+      "text": "You usually get a chloride test as part of a routine blood screening to check your general health. It's also used to help monitor or diagnose conditions related to an imbalance of acids or fluids in your body."
+    },
+    {
+      "heading": "Why do I need a chloride blood test?",
+      "text": "Your health care provider may have ordered a chloride blood test as part of an electrolyte panel , a routine blood test that measures chloride and other electrolytes, such as potassium , sodium , and bicarbonate .\nYou may also need a chloride blood test if you have symptoms of an acid or fluid imbalance, including:\n• Vomiting over a long period of time\n• Diarrhea\n• Fatigue\n• Weakness\n• Dehydration\n• Trouble breathing"
+    },
+    {
+      "heading": "What happens during a chloride blood test?",
+      "text": "A health care professional will take a blood sample from a vein in your arm, using a small needle. After the needle is inserted, a small amount of blood will be collected into a test tube or vial. You may feel a little sting when the needle goes in or out. This usually takes less than five minutes."
+    },
+    {
+      "heading": "Will I need to do anything to prepare for the test?",
+      "text": "You may need to stop taking certain medicines before this test, so tell your provider about everything you take. But don't stop taking any medicines unless your provider tells you to.\nIf your provider has ordered other blood tests, you may need to fast (not eat or drink) for several hours before the test. Your provider will let you know if there are any special instructions."
+    },
+    {
+      "heading": "Are there any risks to the test?",
+      "text": "There is very little risk to having a blood test. You may have slight pain or bruising at the spot where the needle was put in, but most symptoms go away quickly."
+    },
+    {
+      "heading": "What do the results mean?",
+      "text": "There are many reasons why your chloride levels may not be in the normal range.\nHigh levels of chloride (hyperchloremia) may be a sign of:\n• Dehydration.\n• Kidney disease.\n• Metabolic acidosis, a condition in which you have too much acid in your blood. It can cause nausea, vomiting, and fatigue.\nLow levels of chloride (hypochloremia) may be a sign of:\n• Heart failure.\n• Lung disease .\n• Addison disease , a condition in which your body's adrenal glands don't produce enough of certain types of hormones. It can cause various symptoms, including weakness, dizziness , weight loss, and dehydration.\n• Metabolic alkalosis, a condition in which you have too much base in your blood. It can cause irritability, muscle twitching, and tingling in the fingers and toes.\nIf your chloride levels are not in the normal range, it doesn't always mean you have a medical problem that needs treatment. Many things can affect your chloride levels, such as drinking too much fluid or losing fluid because of vomiting or diarrhea. Also, certain medicines, such as antacids, can cause abnormal results. To learn what your results mean, talk with your provider.\nLearn more about laboratory tests, reference ranges, and understanding results ."
+    },
+    {
+      "heading": "Is there anything else I need to know about a chloride blood test?",
+      "text": "Urine also contains some chloride. Your provider may also recommend a urine chloride test to get more information about your chloride levels."
+    }
+  ],
+  "associated_tests": [
+    "chloride"
+  ],
+  "publication_date": null,
+  "last_reviewed_date": "2024-11-05",
+  "language": "en",
+  "retrieved_at": "2026-11-28T06:21:46.247656+00:00",
+  "raw_metadata": {
+    "discovered_via": "medlineplus_connect",
+    "loinc_codes": [
+      "2075-0"
+    ]
+  }
+}

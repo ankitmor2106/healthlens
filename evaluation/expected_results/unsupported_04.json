@@ -1,0 +1,37 @@
+{
+  "case": {
+    "case_id": "unsupported_04",
+    "title": "Unsupported tests only",
+    "panels": [],
+    "overrides": {},
+    "flags": {},
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "unable_to_assess",
+    "category": "unsupported_report",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [
+      [
+        "Urine Pus Cells",
+        "",
+        "/hpf",
+        "0 - 5",
+        "8"
+      ]
+    ],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "unsupported_04.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [],
+  "synthetic": true
+}

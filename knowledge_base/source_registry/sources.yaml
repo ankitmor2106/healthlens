@@ -1,0 +1,155 @@
+# HealthLens AI — approved medical knowledge source registry
+#
+# Only sources listed here with `enabled: true` may be ingested. Every source records its
+# licence and reuse terms. Sources whose reuse terms have not been confirmed are listed with
+# `enabled: false` and a `blocked_reason` so the gap is visible rather than silently skipped.
+#
+# authority_tier follows the project evidence hierarchy:
+#   1 clinician-reviewed current guidelines   2 local clinical protocols
+#   3 systematic reviews / meta-analyses      4 established clinical reference information
+#   5 individual studies                      6 reviewed patient education material
+
+registry_version: "2026.11-1"
+reviewed_on: "2026-11-28"
+
+sources:
+  - id: medlineplus_lab_tests
+    name: MedlinePlus Medical Tests
+    organization: U.S. National Library of Medicine (NLM)
+    base_url: https://medlineplus.gov/lab-tests/
+    source_type: web_page
+    license: Public domain (NLM-authored medical test information)
+    reuse_terms: >-
+      MedlinePlus states that medical test (lab test) information is in the public domain and may
+      be reused with acknowledgement of MedlinePlus as the source. Copyrighted A.D.A.M., ASHP and
+      Natural Medicines content is excluded. Source: https://medlineplus.gov/about/using/usingcontent/
+    authority_tier: 6
+    evidence_category: patient_education
+    jurisdiction: global
+    population: general_adult
+    enabled: true
+    config:
+      discovery: medlineplus_connect_loinc   # URLs discovered from MedlinePlus Connect by LOINC code
+      allowed_url_prefixes: ["https://medlineplus.gov/lab-tests/"]
+      exclude_sections: ["References", "Related Health Topics", "Related Medical Tests", "Learn More"]
+      requests_per_minute: 20
+
+  - id: medlineplus_health_topics
+    name: MedlinePlus Health Topics (summaries)
+    organization: U.S. National Library of Medicine (NLM)
+    base_url: https://wsearch.nlm.nih.gov/ws/query
+    source_type: api
+    license: Public domain (NLM-authored health topic summaries)
+    reuse_terms: >-
+      Health topic summaries are written by NLM and are in the public domain; acknowledge
+      MedlinePlus as the source. Retrieved through the MedlinePlus Web Service, which is designed
+      for developers to display and repurpose MedlinePlus data.
+    authority_tier: 6
+    evidence_category: patient_education
+    jurisdiction: global
+    population: general_adult
+    enabled: true
+    config:
+      topics:
+        - {term: "Anemia", tests: [hemoglobin, hematocrit, rbc_count, mcv]}
+        - {term: "Iron in diet", tests: [hemoglobin, mcv]}
+        - {term: "Cholesterol", tests: [total_cholesterol, ldl_cholesterol, hdl_cholesterol]}
+        - {term: "Triglycerides", tests: [triglycerides]}
+        - {term: "How to Lower Cholesterol", tests: [total_cholesterol, ldl_cholesterol]}
+        - {term: "Diabetes", tests: [glucose_fasting, hba1c, glucose_random]}
+        - {term: "Prediabetes", tests: [glucose_fasting, hba1c]}
+        - {term: "Diabetic Diet", tests: [glucose_fasting, hba1c]}
+        - {term: "Low Blood Sugar", tests: [glucose_fasting, glucose_random]}
+        - {term: "Liver Diseases", tests: [alt, ast, alp, bilirubin_total]}
+        - {term: "Fatty Liver Disease", tests: [alt, ast]}
+        - {term: "Hepatitis", tests: [alt, ast]}
+        - {term: "Kidney Diseases", tests: [creatinine, urea, egfr]}
+        - {term: "Chronic Kidney Disease", tests: [creatinine, egfr, potassium]}
+        - {term: "Hypothyroidism", tests: [tsh, free_t4]}
+        - {term: "Hyperthyroidism", tests: [tsh, free_t4, free_t3]}
+        - {term: "Potassium", tests: [potassium]}
+        - {term: "Blood Disorders", tests: [wbc_count, platelet_count]}
+        - {term: "Platelet Disorders", tests: [platelet_count]}
+        - {term: "Gout", tests: [uric_acid]}
+        - {term: "Jaundice", tests: [bilirubin_total, bilirubin_direct]}
+        - {term: "Exercise and Physical Fitness", tests: []}
+        - {term: "Nutrition", tests: []}
+      requests_per_minute: 30
+
+  - id: who_fact_sheets
+    name: WHO Fact Sheets
+    organization: World Health Organization
+    base_url: https://www.who.int/news-room/fact-sheets/
+    source_type: web_page
+    license: CC BY-NC-SA 3.0 IGO
+    reuse_terms: >-
+      WHO content is generally available under CC BY-NC-SA 3.0 IGO (non-commercial use, attribution,
+      share-alike). Used here only for a non-commercial research prototype, with attribution.
+      Commercial deployment requires separate permission from WHO.
+    authority_tier: 4
+    evidence_category: clinical_reference
+    jurisdiction: global
+    population: general_adult
+    enabled: true
+    config:
+      urls:
+        - {url: "https://www.who.int/news-room/fact-sheets/detail/anaemia", tests: [hemoglobin, hematocrit]}
+        - {url: "https://www.who.int/news-room/fact-sheets/detail/diabetes", tests: [glucose_fasting, hba1c]}
+      requests_per_minute: 6
+
+  - id: icmr_standard_treatment_workflows
+    name: ICMR Standard Treatment Workflows
+    organization: Indian Council of Medical Research
+    base_url: https://www.icmr.gov.in/standard-treatment-workflows
+    source_type: manual_document
+    license: Unknown — reuse terms not published with the documents
+    reuse_terms: Permission from ICMR required before ingestion and redistribution of excerpts.
+    authority_tier: 1
+    evidence_category: guideline
+    jurisdiction: IN
+    population: general_adult
+    enabled: false
+    blocked_reason: Licence/permission not confirmed. Place approved PDFs in knowledge_base/guidelines/ with a metadata sidecar once permission is granted.
+
+  - id: icmr_nin_dietary_guidelines
+    name: Dietary Guidelines for Indians (ICMR-NIN, 2024)
+    organization: ICMR – National Institute of Nutrition
+    base_url: https://www.nin.res.in/
+    source_type: manual_document
+    license: Copyright ICMR-NIN
+    reuse_terms: Permission required for ingestion of excerpts into a redistributed index.
+    authority_tier: 1
+    evidence_category: guideline
+    jurisdiction: IN
+    population: general_adult
+    enabled: false
+    blocked_reason: Copyrighted; awaiting permission.
+
+  - id: local_reviewed_documents
+    name: Locally provided reviewed documents
+    organization: Various (see document metadata)
+    base_url: null
+    source_type: manual_document
+    license: Per-document (declared in the metadata sidecar)
+    reuse_terms: Each document in knowledge_base/{guidelines,research,patient_education}/ must have a .meta.yaml sidecar declaring licence, source URL and review status.
+    authority_tier: 4
+    evidence_category: clinical_reference
+    jurisdiction: global
+    population: general_adult
+    enabled: true
+    config:
+      directories: [guidelines, research, patient_education]
+
+  - id: pubmed_central_oa
+    name: PubMed Central Open Access Subset
+    organization: U.S. National Library of Medicine (NCBI)
+    base_url: https://www.ncbi.nlm.nih.gov/pmc/tools/openftlist/
+    source_type: api
+    license: Per-article (CC BY / CC0 subsets only)
+    reuse_terms: Only articles with commercial-use-permitting licences (CC0, CC BY) may be ingested; each article retains its own licence.
+    authority_tier: 5
+    evidence_category: individual_study
+    jurisdiction: global
+    population: general_adult
+    enabled: false
+    blocked_reason: Supplementary research evidence is not required for the initial report categories; enable after a curated, clinician-selected article list exists.

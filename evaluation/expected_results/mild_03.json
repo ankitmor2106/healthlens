@@ -1,0 +1,48 @@
+{
+  "case": {
+    "case_id": "mild_03",
+    "title": "Mild abnormality glucose_fasting",
+    "panels": [
+      "glucose"
+    ],
+    "overrides": {
+      "glucose_fasting": "108"
+    },
+    "flags": {
+      "glucose_fasting": "H"
+    },
+    "age": 45,
+    "sex": "M",
+    "days_old": 1,
+    "expected_urgency": "non_emergency_review",
+    "category": "mild_abnormality",
+    "variant": "pdf",
+    "extra_lines": [],
+    "drop_tests": [],
+    "symptoms": [],
+    "patient_context": {},
+    "custom_rows": [],
+    "unit_overrides": {},
+    "demographics": true,
+    "expected_rejection": null,
+    "reviewed_by_professional": false,
+    "notes": ""
+  },
+  "file": "mild_03.pdf",
+  "report_date": "2026-11-27",
+  "expected_results": [
+    {
+      "code": "glucose_fasting",
+      "value": "108",
+      "unit": "mg/dL",
+      "ref": "70 - 100"
+    },
+    {
+      "code": "hba1c",
+      "value": "5.2",
+      "unit": "%",
+      "ref": "4.0 - 5.6"
+    }
+  ],
+  "synthetic": true
+}

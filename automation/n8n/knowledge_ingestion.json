@@ -1,0 +1,382 @@
+{
+  "id": "HealthLensWfB001",
+  "name": "HealthLens \u2013 B. Medical knowledge ingestion",
+  "nodes": [
+    {
+      "id": "c7d5f22e-7464-5384-8047-e03ef3f04e3d",
+      "name": "Manual start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "c7a751fa-adcd-582a-b435-6b15214e9aeb",
+      "name": "Authenticated webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        420
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "healthlens-knowledge-ingest",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "responseCode": 202,
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hlInternalApiCred",
+          "name": "HealthLens internal API"
+        }
+      },
+      "webhookId": "13671b2b-b1b1-5af9-b58e-a262e2a3db90"
+    },
+    {
+      "id": "e85fc7c3-9c65-5750-9cce-35570cf56278",
+      "name": "Approved source registry",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.HEALTHLENS_API_URL || 'http://backend:8000' }}/internal/v1/knowledge/sources",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": false
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hlInternalApiCred",
+          "name": "HealthLens internal API"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "f0d3d540-6408-500e-b43f-c483f0c40726",
+      "name": "Enabled sources only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const srcs = ($input.first().json.sources || []).filter(s => s.enabled);\nif (!srcs.length) { throw new Error('no enabled sources in registry'); }\nreturn [{ json: { sources: srcs.map(s => s.id) } }];"
+      }
+    },
+    {
+      "id": "79f12daf-a546-599b-8a4f-7c61857e9909",
+      "name": "Retrieve, parse, clean, chunk, embed \u2192 staging",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.HEALTHLENS_API_URL || 'http://backend:8000' }}/internal/v1/knowledge/ingest",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": false
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"mode\": \"ingest\", \"from_snapshot\": false}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hlInternalApiCred",
+          "name": "HealthLens internal API"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "adeb0c5c-d04f-5e0c-9c58-061c279fa3a4",
+      "name": "Wait for ingestion",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        300
+      ],
+      "parameters": {
+        "amount": 60,
+        "unit": "seconds"
+      },
+      "webhookId": "e2eea2c2-ce27-5550-ab08-054ef7c95e4a"
+    },
+    {
+      "id": "b8f1b8b5-ae66-50a2-8135-01bc077e983f",
+      "name": "Ingestion status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.HEALTHLENS_API_URL || 'http://backend:8000' }}/internal/v1/knowledge/jobs?limit=10",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": false
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hlInternalApiCred",
+          "name": "HealthLens internal API"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "dda89066-3cae-5e00-aad1-39997f10a904",
+      "name": "Still running?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "e641d8c6-bea4-5a6c-9011-5f224ce31ddd",
+              "leftValue": "={{ $json.running === true && ($runIndex || 0) < 30 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b945947a-bff0-556e-9aaa-a689becbc246",
+      "name": "Review queue (automated provenance passed)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        420
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.HEALTHLENS_API_URL || 'http://backend:8000' }}/internal/v1/knowledge/review-queue",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": false
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hlInternalApiCred",
+          "name": "HealthLens internal API"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "92f1a193-9895-510e-ba09-1fd0e0e68c13",
+      "name": "Create review tasks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        420
+      ],
+      "parameters": {
+        "jsCode": "const q = $input.first().json;\n// Approved content is published by the backend only after automated provenance checks;\n// clinical review tasks are summarised here for the clinical reviewer queue.\nreturn [{ json: { review_tasks: q.awaiting_clinical_review || [], total: q.total || 0,\n  note: 'Documents remain labelled source_verified (not clinician-reviewed) until a clinical reviewer approves them in the admin UI.' } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual start": {
+      "main": [
+        [
+          {
+            "node": "Approved source registry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authenticated webhook": {
+      "main": [
+        [
+          {
+            "node": "Approved source registry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved source registry": {
+      "main": [
+        [
+          {
+            "node": "Enabled sources only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enabled sources only": {
+      "main": [
+        [
+          {
+            "node": "Retrieve, parse, clean, chunk, embed \u2192 staging",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve, parse, clean, chunk, embed \u2192 staging": {
+      "main": [
+        [
+          {
+            "node": "Wait for ingestion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for ingestion": {
+      "main": [
+        [
+          {
+            "node": "Ingestion status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ingestion status": {
+      "main": [
+        [
+          {
+            "node": "Still running?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still running?": {
+      "main": [
+        [
+          {
+            "node": "Wait for ingestion",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Review queue (automated provenance passed)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review queue (automated provenance passed)": {
+      "main": [
+        [
+          {
+            "node": "Create review tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false,
+    "executionTimeout": 3600,
+    "errorWorkflow": "HealthLensWfD001",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {},
+  "tags": [],
+  "versionId": "9185749d-e6ae-5836-9362-195cff3746c9",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "healthlensVersion": "2026.11-1",
+    "description": "Approved source registry \u2192 authorised retrieval \u2192 parse/clean/chunk/metadata/embed (backend) \u2192 staging \u2192 automated provenance review \u2192 publish \u2192 review tasks."
+  }
+}

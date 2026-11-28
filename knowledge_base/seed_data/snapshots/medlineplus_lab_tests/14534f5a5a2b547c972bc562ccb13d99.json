@@ -1,0 +1,65 @@
+{
+  "source_id": "medlineplus_lab_tests",
+  "external_id": "https://medlineplus.gov/lab-tests/liver-function-tests/",
+  "title": "Liver Function Tests",
+  "url": "https://medlineplus.gov/lab-tests/liver-function-tests/",
+  "sections": [
+    {
+      "heading": "What are liver function tests?",
+      "text": "Liver function tests (also called a liver panel) use a sample of your blood to measure several substances made by your liver.\nThe most common liver function tests measure:\n• Albumin , a protein made in the liver.\n• Total protein . This test measures the total amount of protein in your blood, which includes albumin and globulins. These proteins are mainly made in your liver.\n• ALP (alkaline phosphatase), ALT (alanine transaminase), AST (aspartate aminotransferase), and GGT (gamma-glutamyl transferase). These are enzymes that are mainly made in your liver. Enzymes are proteins that speed up certain chemical reactions in your body.\n• Bilirubin , a waste product your body makes when it breaks down old red blood cells. Your liver removes most of the bilirubin from your body.\n• Lactate dehydrogenase (LDH) , an enzyme found in most of the tissues in your body, but some of the largest amounts are found in your liver.\n• Prothrombin time (PT) , how long it takes your blood to clot. Prothrombin is a protein involved in blood clotting. It's made in your liver.\nSome of these tests can show how well your liver is working and others can show whether your liver may be damaged by liver disease or injury. But liver function tests alone usually can't diagnose specific diseases. So, if your results are abnormal, you'll usually need other tests to find the exact cause.\nOther names: liver panel, liver function panel, liver profile hepatic function panel, LFT"
+    },
+    {
+      "heading": "What are they used for?",
+      "text": "Liver function tests are most often used to help:\n• Find out if liver disease or damage could be causing certain symptoms\n• Learn how serious liver disease is after it has been diagnosed\n• Monitor liver disease over time and/or find out how well treatment is working\n• Check for side effects of certain medicines that can affect the liver"
+    },
+    {
+      "heading": "Why do I need liver function testing?",
+      "text": "Many liver function tests are included in a common blood test called a comprehensive metabolic panel (CMP) . Your provider often orders a CMP as part of your routine checkup to screen for liver and other diseases.\nYou may also need liver function tests if you have symptoms of liver disease or damage. These include:\n• Nausea and vomiting\n• Lack of appetite\n• Fatigue\n• Weakness\n• Jaundice , a condition that causes your skin and eyes to turn yellow\n• Swelling and/or pain in your abdomen (belly)\n• Swelling in your ankles and legs\n• Dark-colored urine (pee) and/or light-colored stool (poop)\n• Frequent itching\nEven if you don't have symptoms, you may need to be tested if you have a high risk for liver damage. Your risk may be high if you have:\n• A family history of liver disease\n• Alcohol use disorder (AUD)\n• Obesity\n• Diabetes\n• Been taking certain medicines that may cause liver damage\n• Hepatitis or have been exposed to hepatitis (swelling of the liver from infection or injury)\nIf you already have liver disease, you may need to be tested to monitor your condition and/or to see how well your treatment is working."
+    },
+    {
+      "heading": "What happens during a liver function test?",
+      "text": "A health care professional will take a blood sample from a vein in your arm, using a small needle. After the needle is inserted, a small amount of blood will be collected into a test tube or vial. You may feel a little sting when the needle goes in or out. This usually takes less than five minutes."
+    },
+    {
+      "heading": "Will I need to do anything to prepare for the test?",
+      "text": "Your provider will tell you how to prepare for your test. You will probably need to fast (not eat or drink) for 10-12 hours before the test. Certain medicines can affect your test results, so be sure to tell your provider about everything you take. But don't stop taking any medicines unless your provider tells you to."
+    },
+    {
+      "heading": "Are there any risks to the test?",
+      "text": "There is very little risk to having a blood test. You may have slight pain or bruising at the spot where the needle was put in, but most symptoms go away quickly."
+    },
+    {
+      "heading": "What do the results mean?",
+      "text": "Understanding abnormal liver function test results is often complicated. So, it's best to ask your provider to explain what your results say about your health.\nIf any of your liver function test results are abnormal, your provider will compare the results of all the substances that were measured. This is done to look for certain patterns of normal and abnormal results that suggest different types of liver conditions.\nIn general, the results of your liver function tests can tell you if:\n• Your liver is inflamed, which means you have hepatitis.\n• You have hepatitis from drinking alcohol or other causes, such as infection.\n• Your liver isn't working well and how weak it has become.\n• You have a problem with your bile ducts . Bile is a digestive \"juice\" that your liver makes. Bile ducts are the tubes that carry bile through your liver and out of your liver.\n• Medicines are harming your liver and how serious the damage is.\nAbnormal results don't always mean you have a problem with your liver. Other conditions can cause high or low levels of certain substances that these tests measure. For example, high levels of ALP can be a sign of bone disease or liver disease. So, your provider will also consider your symptoms, medical history, risk for liver disease, and any medicines you take.\nIf you have been ill recently, certain types of abnormal results may be temporary. In this case, your provider may repeat the tests later to see if your results return to normal.\nLearn more about laboratory tests, reference ranges, and understanding results ."
+    }
+  ],
+  "associated_tests": [
+    "albumin",
+    "alp",
+    "alt",
+    "ast",
+    "bilirubin_direct",
+    "bilirubin_indirect",
+    "bilirubin_total",
+    "ggt",
+    "total_protein"
+  ],
+  "publication_date": null,
+  "last_reviewed_date": "2023-12-05",
+  "language": "en",
+  "retrieved_at": "2026-11-28T06:22:18.901028+00:00",
+  "raw_metadata": {
+    "discovered_via": "medlineplus_connect",
+    "loinc_codes": [
+      "1742-6",
+      "1751-7",
+      "1920-8",
+      "1968-7",
+      "1971-1",
+      "1975-2",
+      "2324-2",
+      "2885-2",
+      "6768-6"
+    ]
+  }
+}
