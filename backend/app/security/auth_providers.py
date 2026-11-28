@@ -335,6 +335,19 @@ class LocalAuthProvider:
 # ---------------------------------------------------------------------------------------
 # Supabase provider
 # ---------------------------------------------------------------------------------------
+def _is_jwt(key: str) -> bool:
+    # Legacy anon/service_role keys are JWTs ("eyJ..."); new sb_publishable_/sb_secret_ keys are
+    # not, and Supabase rejects them in the Authorization header (they belong in `apikey` only).
+    return key.startswith("eyJ")
+
+
+def supabase_key_headers(key: str) -> dict[str, str]:
+    headers = {"apikey": key}
+    if _is_jwt(key):
+        headers["Authorization"] = f"Bearer {key}"
+    return headers
+
+
 class SupabaseAuthProvider:
     name = "supabase"
 
@@ -351,7 +364,9 @@ class SupabaseAuthProvider:
 
     def _headers(self, bearer: str | None = None) -> dict[str, str]:
         headers = {"apikey": self.anon, "Content-Type": "application/json"}
-        headers["Authorization"] = f"Bearer {bearer or self.anon}"
+        auth = bearer or (self.anon if _is_jwt(self.anon) else None)
+        if auth:
+            headers["Authorization"] = f"Bearer {auth}"
         return headers
 
     def _request(self, method: str, path: str, *, bearer: str | None = None, **kwargs: Any) -> httpx.Response:
@@ -476,7 +491,7 @@ class SupabaseAuthProvider:
         try:
             resp = self._client.delete(
                 f"{self.base}/admin/users/{user_id}",
-                headers={"apikey": key, "Authorization": f"Bearer {key}"},
+                headers=supabase_key_headers(key),
             )
         except httpx.HTTPError as exc:
             raise ServiceUnavailable("Authentication service is unreachable.") from exc

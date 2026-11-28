@@ -4,7 +4,7 @@ BACKEND := backend
 FRONTEND := frontend
 UV := uv --directory $(BACKEND)
 
-.PHONY: help install migrate seed ingest dev-api dev-worker dev-web test test-backend test-frontend e2e lint typecheck build eval n8n-build n8n-import docker-up docker-down openapi
+.PHONY: help install supabase-setup migrate seed ingest dev-api dev-worker dev-web test test-backend test-frontend e2e lint typecheck build eval n8n-build n8n-import docker-up docker-down openapi
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -12,6 +12,9 @@ help:
 install: ## Install backend (incl. ML + OCR extras) and frontend dependencies
 	$(UV) sync --extra ml --extra ocr-paddle
 	cd $(FRONTEND) && npm ci
+
+supabase-setup: ## Interactively connect a Supabase project (writes .env)
+	$(UV) run python ../scripts/setup_supabase.py
 
 migrate: ## Apply database migrations and RLS policies
 	$(UV) run python -m app.core.migrate

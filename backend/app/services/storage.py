@@ -24,6 +24,7 @@ from cryptography.fernet import Fernet, InvalidToken
 from app.core.config import get_settings
 from app.core.errors import ConfigurationMissing, NotFoundError, ServiceUnavailable, UnauthorizedError
 from app.core.logging import get_logger
+from app.security.auth_providers import supabase_key_headers
 
 log = get_logger(__name__)
 
@@ -121,7 +122,7 @@ class SupabaseStorage:
         self.base = settings.supabase_url.rstrip("/") + "/storage/v1"
         self.bucket = settings.storage_bucket
         key = settings.supabase_service_role_key.get_secret_value()
-        self.client = httpx.Client(timeout=60.0, headers={"apikey": key, "Authorization": f"Bearer {key}"})
+        self.client = httpx.Client(timeout=60.0, headers=supabase_key_headers(key))
 
     def _url(self, path: str) -> str:
         return f"{self.base}/object/{self.bucket}/{quote(_safe_path(path))}"

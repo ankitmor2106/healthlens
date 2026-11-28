@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     app_name: str = "HealthLens AI"
     app_url: str = "http://localhost:3000"
     api_url: str = "http://localhost:8000"
-    demo_mode: bool = True
+    demo_mode: bool = False
     log_level: str = "INFO"
     cors_origins: str = "http://localhost:3000"
 
