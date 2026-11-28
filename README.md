@@ -68,7 +68,7 @@ Configure the Supabase Auth redirect URL to `${APP_URL}/auth/callback`.
 
 | Feature | Variables | Without them |
 |---|---|---|
-| Claude explanations | `AI_PROVIDER=anthropic`, `AI_API_KEY`, `AI_MODEL` (default `claude-opus-5-5`) | Evidence-extractive composer (no LLM), clearly labelled as demo |
+| AI explanations | `AI_PROVIDER=gemini` + `AI_API_KEY` + `AI_MODEL` (a Gemini model id), or `AI_PROVIDER=anthropic` (default model `claude-opus-5-5`) | Evidence-extractive composer (no LLM), clearly labelled as demo |
 | Facility search | `GOOGLE_MAPS_API_KEY` (Places API (New) + Routes API) | Explicit "not configured" notice, 112 and a Google Maps search link — never fake facilities |
 | Email | `SMTP_*` | Dev mailbox (development only) |
 | n8n | `ORCHESTRATOR=n8n`, `N8N_WEBHOOK_URL`, `INTERNAL_WEBHOOK_SECRET` | Built-in database-backed worker |

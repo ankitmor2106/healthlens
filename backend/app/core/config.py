@@ -7,6 +7,7 @@ which must never be returned to clients or logged.
 
 from __future__ import annotations
 
+import os
 from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
@@ -34,6 +35,7 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,
+        env_ignore_empty=True,  # `KEY=` in .env means "not configured", not an empty secret
     )
 
     # ---- Runtime ---------------------------------------------------------------------------
@@ -102,9 +104,11 @@ class Settings(BaseSettings):
     ocr_render_dpi: int = 200
 
     # ---- AI --------------------------------------------------------------------------------
-    ai_provider: Literal["anthropic", "extractive"] = "extractive"
+    ai_provider: Literal["anthropic", "gemini", "extractive"] = "extractive"
     ai_api_key: SecretStr | None = None
     ai_model: str = "claude-opus-5-5"
+    # Comma-separated models tried in order when the primary model is overloaded or rate-limited (Gemini).
+    ai_fallback_models: str = ""
     ai_effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
     ai_max_retries: int = 2
     ai_timeout_seconds: float = 120.0
@@ -163,8 +167,10 @@ class Settings(BaseSettings):
         if self.orchestrator == "n8n":
             if not self.n8n_webhook_url or not self.internal_webhook_secret:
                 problems.append("ORCHESTRATOR=n8n requires N8N_WEBHOOK_URL and INTERNAL_WEBHOOK_SECRET")
-        if self.ai_provider == "anthropic" and not self.ai_api_key:
-            problems.append("AI_PROVIDER=anthropic requires AI_API_KEY")
+        if self.ai_provider in ("anthropic", "gemini") and not self.ai_api_key:
+            problems.append(f"AI_PROVIDER={self.ai_provider} requires AI_API_KEY")
+        if self.ai_provider == "gemini" and not self.ai_model.startswith("gemini"):
+            problems.append("AI_PROVIDER=gemini requires AI_MODEL to be a Gemini model (e.g. gemini-2.5-flash)")
         if self.app_env == AppEnv.production:
             if self.demo_mode:
                 problems.append("DEMO_MODE must be false in production")
@@ -223,6 +229,9 @@ class Settings(BaseSettings):
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
+    # The test suite must never pick up a developer's .env (real keys, demo-mode switches).
+    if os.environ.get("APP_ENV") == "test":
+        return Settings(_env_file=None)
     return Settings()
 
 

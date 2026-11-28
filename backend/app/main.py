@@ -164,7 +164,7 @@ def create_app() -> FastAPI:
             checks["knowledge_base"] = "unavailable"
         checks["models"] = "warm" if _state["models_warm"] else "loading"
         checks["ai_provider"] = settings.ai_provider + (
-            " (configured)" if settings.ai_provider != "anthropic" or settings.ai_api_key else " (missing key)"
+            " (configured)" if settings.ai_provider == "extractive" or settings.ai_api_key else " (missing key)"
         )
         checks["facility_search"] = "configured" if settings.google_maps_api_key else "not_configured"
         checks["orchestrator"] = settings.orchestrator

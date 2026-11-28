@@ -18,6 +18,10 @@ class ExtractiveProvider:
 
 def get_provider() -> Any:
     settings = get_settings()
+    if settings.ai_provider == "gemini":
+        from app.ai.providers.gemini_provider import GeminiProvider
+
+        return GeminiProvider()
     if settings.ai_provider == "anthropic":
         from app.ai.providers.anthropic_provider import AnthropicProvider
 

@@ -34,3 +34,6 @@ next-env.d.ts
 
 # Evaluation run logs
 evaluation/**/*run.log
+
+# Local test credentials (never commit)
+*.local.md
