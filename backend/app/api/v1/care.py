@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import UTC, date
+from datetime import UTC, date, datetime
 
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy import select
@@ -144,10 +144,13 @@ def create_care_request(body: CareRequestCreate, user: CurrentUser = Depends(get
                 raise ValidationFailed("Choose a clinician type, visit format and preferred time.")
             if body.preferred_at.tzinfo is None or body.preferred_at.utcoffset() is None:
                 raise ValidationFailed("Choose a preferred time with a timezone.")
-            if body.preferred_at.astimezone(UTC) <= datetime_now_utc():
+            if body.preferred_at.astimezone(UTC) <= datetime.now(UTC):
                 raise ValidationFailed("Choose a time in the future.")
-        elif tier != "personal":
-            raise ConflictError("Choose a Personal Care preview to request an assigned-care intake.", code="membership_required")
+        else:
+            if tier != "personal":
+                raise ConflictError("Choose a Personal Care preview to request an assigned-care intake.", code="membership_required")
+            if body.provider_type is not None or body.visit_mode is not None or body.preferred_at is not None:
+                raise ValidationFailed("An assigned-care intake does not include a clinician or appointment time.")
         member = _owned_family_member(s, user.id, body.family_member_id)
         row = CareRequest(
             user_id=user.id,
@@ -266,9 +269,3 @@ def save_wellness_log(body: WellnessLogInput, user: CurrentUser = Depends(get_cu
         s.flush()
         audit.record(s, "wellness.log_saved", user_id=user.id, resource_type="wellness_log", resource_id=row.id)
         return _wellness_out(row, member.display_name if member else None)
-
-
-def datetime_now_utc():
-    from datetime import datetime
-
-    return datetime.now(UTC)

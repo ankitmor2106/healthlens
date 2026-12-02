@@ -216,6 +216,8 @@ class ConsentUpdate(BaseModel):
 
 
 class MembershipUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     tier: Literal["free", "premium", "personal"]
 
 
@@ -225,6 +227,8 @@ class MembershipOut(BaseModel):
 
 
 class CareRequestCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     request_type: Literal["consultation", "personal_care"] = "consultation"
     provider_type: Literal["physician", "dietitian"] | None = None
     visit_mode: Literal["video", "in_person"] | None = None
@@ -247,10 +251,12 @@ class CareRequestOut(BaseModel):
 
 
 class CarePlanInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     family_member_id: UUID | None = None
     title: str = Field(min_length=1, max_length=100)
     focus: str = Field(min_length=1, max_length=300)
-    daily_calorie_target: int | None = Field(default=None, ge=800, le=6000)
+    daily_calorie_target: int | None = Field(default=None, ge=1, le=10000)
     note: str | None = Field(default=None, max_length=2000)
 
     @field_validator("title", "focus")
@@ -274,6 +280,8 @@ class CarePlanOut(BaseModel):
 
 
 class WellnessLogInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     family_member_id: UUID | None = None
     log_date: date
     steps: int | None = Field(default=None, ge=0, le=100000)

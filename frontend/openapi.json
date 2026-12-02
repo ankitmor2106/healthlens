@@ -2991,6 +2991,7 @@
             "title": "Note"
           }
         },
+        "additionalProperties": false,
         "type": "object",
         "required": [
           "title",
@@ -3152,6 +3153,7 @@
             "title": "Note"
           }
         },
+        "additionalProperties": false,
         "type": "object",
         "title": "CareRequestCreate"
       },
@@ -4070,6 +4072,7 @@
             "title": "Tier"
           }
         },
+        "additionalProperties": false,
         "type": "object",
         "required": [
           "tier"
@@ -4885,6 +4888,7 @@
             "title": "Note"
           }
         },
+        "additionalProperties": false,
         "type": "object",
         "required": [
           "log_date"

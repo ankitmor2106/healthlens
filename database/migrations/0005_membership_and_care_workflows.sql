@@ -36,7 +36,7 @@ create table if not exists public.care_plans (
   family_member_id uuid,
   title text not null check (char_length(title) between 1 and 100),
   focus text not null check (char_length(focus) between 1 and 300),
-  daily_calorie_target integer check (daily_calorie_target is null or daily_calorie_target between 800 and 6000),
+  daily_calorie_target integer check (daily_calorie_target is null or daily_calorie_target between 1 and 10000),
   note text check (note is null or char_length(note) <= 2000),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
