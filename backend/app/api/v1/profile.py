@@ -7,6 +7,7 @@ import uuid
 from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy import func, select
 
+from app.core.consent_versions import AI_PROCESSING_CONSENT_VERSION
 from app.core.db import user_session
 from app.core.errors import NotFoundError, ValidationFailed
 from app.models.tables import Consent, FamilyMember, Profile, UserPreferences
@@ -63,10 +64,14 @@ def _ensure_family_capacity(s, user_id: uuid.UUID) -> None:  # type: ignore[no-u
 
 def _latest_consents(s, user_id) -> dict[str, bool]:  # type: ignore[no-untyped-def]
     rows = s.execute(
-        select(Consent.consent_type, Consent.granted).where(Consent.user_id == user_id).order_by(Consent.created_at.asc())
+        select(Consent.consent_type, Consent.granted, Consent.version)
+        .where(Consent.user_id == user_id)
+        .order_by(Consent.created_at.asc())
     ).all()
     out: dict[str, bool] = {}
-    for ctype, granted in rows:
+    for ctype, granted, version in rows:
+        if ctype == "ai_processing" and version != AI_PROCESSING_CONSENT_VERSION:
+            granted = False
         out[ctype] = granted
     return out
 

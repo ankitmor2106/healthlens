@@ -23,10 +23,28 @@ const TONE_ICON: Record<string, string> = {
 };
 
 /** Calm summary of the urgency state, headline and the reasons behind it. */
-export function UrgencySummary({ safety, className }: { safety: SafetyAssessment; className?: string }) {
+export function UrgencySummary({
+  safety,
+  reportType,
+  className,
+}: {
+  safety: SafetyAssessment;
+  reportType?: string | null;
+  className?: string;
+}) {
   const t = useTranslations("urgency");
   const meta = urgencyMeta(safety.urgency);
   const tone = meta?.tone ?? "neutral";
+  const unsupported =
+    (safety.reasons?.some((r) => r.rule_id === "coverage.unsupported") ?? false) ||
+    reportType === "unsupported" ||
+    reportType === "unknown";
+  const headline =
+    safety.urgency === "unable_to_assess"
+      ? unsupported
+        ? t("unsupportedHeadline")
+        : t("unavailableHeadline")
+      : safety.headline;
   return (
     <Card className={cn("border-l-4 p-5 sm:p-6", TONE_RING[tone], className)} data-testid="urgency-summary">
       <div className="flex items-start gap-4">
@@ -35,7 +53,7 @@ export function UrgencySummary({ safety, className }: { safety: SafetyAssessment
         </span>
         <div className="min-w-0 flex-1 space-y-2">
           <UrgencyBadge urgency={safety.urgency} showState size="lg" />
-          <p className="text-lg font-semibold leading-snug">{safety.headline}</p>
+          <p className="text-lg font-semibold leading-snug">{headline}</p>
           {safety.reasons?.length ? (
             <div>
               <h3 className="text-sm font-medium text-muted-foreground">{t("whyTitle")}</h3>
@@ -44,7 +62,7 @@ export function UrgencySummary({ safety, className }: { safety: SafetyAssessment
                   <li key={i} className="flex gap-2">
                     <span className="mt-2 size-1.5 shrink-0 rounded-full bg-muted-foreground/60" aria-hidden />
                     <span>
-                      {r.message}
+                      {r.rule_id === "coverage.unsupported" ? t("unsupportedReason") : r.message}
                       {r.value_display ? <span className="ml-1 font-semibold">({r.value_display})</span> : null}
                     </span>
                   </li>

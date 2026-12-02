@@ -498,12 +498,16 @@ def assess(
     )
     limitations.append(t("demo_rules_limitation", lang))
 
+    recommended_action = action_text(urgency, lang)
+    if urgency == Urgency.unable_to_assess and (report_type in ("unsupported", "unknown") or not supported):
+        recommended_action = t("unsupported_report_action", lang)
+
     return SafetyAssessment(
         urgency=urgency,
         state_number=URGENCY_STATE_NUMBER[urgency],
         reasons=reasons,
         evaluations=evaluations,
-        recommended_action=action_text(urgency, lang),
+        recommended_action=recommended_action,
         headline=headline_text(urgency, lang),
         emergency_instructions=emergency_instructions(lang) if urgency == Urgency.potential_emergency else [],
         offer_facility_search=urgency in (Urgency.potential_emergency, Urgency.urgent_review),

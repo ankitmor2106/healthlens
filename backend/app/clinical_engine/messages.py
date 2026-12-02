@@ -37,6 +37,10 @@ _MESSAGES: dict[str, dict[str, str]] = {
         "en": "No supported laboratory results were recognized for the automated urgency check. The report text may still be summarized below, but this check covers only selected CBC, lipid, glucose/HbA1c, liver, kidney and thyroid results and does not assess incident reports or vital signs alone.",
         "hi": "स्वचालित तात्कालिकता जाँच के लिए समर्थित प्रयोगशाला परिणाम पहचाने नहीं गए। नीचे रिपोर्ट के पाठ का सारांश फिर भी दिया जा सकता है, लेकिन यह जाँच केवल चुनिंदा CBC, लिपिड, ग्लूकोज़/HbA1c, लिवर, किडनी और थायरॉइड परिणामों को कवर करती है; घटना रिपोर्ट या केवल vital signs का आकलन नहीं करती।",
     },
+    "unsupported_report_action": {
+        "en": "This status refers to the automated urgency check, not whether the report could be opened. Read any summary below and discuss the original report with a healthcare professional.",
+        "hi": "यह स्थिति केवल स्वचालित तात्कालिकता जाँच के बारे में है, रिपोर्ट खुलने के बारे में नहीं। नीचे दिया गया सारांश पढ़ें और मूल रिपोर्ट पर किसी स्वास्थ्य विशेषज्ञ से चर्चा करें।",
+    },
     "low_verification": {
         "en": "Too many values could not be verified for a reliable assessment. A clearer copy of the report would help.",
         "hi": "विश्वसनीय आकलन के लिए बहुत से मानों की पुष्टि नहीं हो सकी। रिपोर्ट की एक साफ़ प्रति मददगार होगी।",
@@ -101,8 +105,8 @@ _HEADLINES: dict[Urgency, dict[str, str]] = {
         "hi": "संभावित आपात स्थिति — अभी आपातकालीन देखभाल लें",
     },
     Urgency.unable_to_assess: {
-        "en": "We could not reliably assess this report",
-        "hi": "हम इस रिपोर्ट का विश्वसनीय आकलन नहीं कर सके",
+        "en": "Automated urgency assessment unavailable",
+        "hi": "स्वचालित तात्कालिकता आकलन उपलब्ध नहीं है",
     },
 }
 
@@ -124,8 +128,8 @@ _ACTIONS: dict[Urgency, dict[str, str]] = {
         "hi": "अभी {emergency_number} पर कॉल करें या नज़दीकी आपातकालीन विभाग जाएँ। अपॉइंटमेंट का इंतज़ार न करें।",
     },
     Urgency.unable_to_assess: {
-        "en": "Please upload a clearer copy of the report, confirm the highlighted values, or ask a doctor to review the original report. If you feel unwell, seek medical care.",
-        "hi": "कृपया रिपोर्ट की साफ़ प्रति अपलोड करें, चिह्नित मानों की पुष्टि करें, या मूल रिपोर्ट डॉक्टर को दिखाएँ। यदि आप अस्वस्थ महसूस करें, तो चिकित्सा सहायता लें।",
+        "en": "No automated urgency result is available. This does not mean the report is normal. Review it with a healthcare professional, especially if you feel unwell.",
+        "hi": "स्वचालित तात्कालिकता परिणाम उपलब्ध नहीं है। इसका अर्थ यह नहीं कि रिपोर्ट सामान्य है। खासकर अस्वस्थ महसूस होने पर, किसी स्वास्थ्य विशेषज्ञ से रिपोर्ट की समीक्षा कराएँ।",
     },
 }
 

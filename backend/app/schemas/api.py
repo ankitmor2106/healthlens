@@ -8,6 +8,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
+from app.core.consent_versions import AI_PROCESSING_CONSENT_VERSION
+
 T = TypeVar("T")
 
 
@@ -212,7 +214,7 @@ class ConsentUpdate(BaseModel):
         "terms_of_use", "privacy_policy", "medical_data_processing", "ai_processing", "location_use", "research_prototype_acknowledgement"
     ]
     granted: bool
-    version: str = Field(default="2026-11", max_length=20)
+    version: str = Field(default=AI_PROCESSING_CONSENT_VERSION, max_length=20)
 
 
 class MembershipUpdate(BaseModel):

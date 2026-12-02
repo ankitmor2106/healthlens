@@ -204,8 +204,21 @@ export function AnalysisView({ reportId }: { reportId: string }) {
   const refreshing = Boolean(refreshJobId) || usingCachedView;
   const viewLanguage = view?.language;
   const languageMismatch = viewLanguage && isLocale(viewLanguage) && viewLanguage !== locale;
-  const summaryText = [view?.summary.overall, view?.summary.plain_language].filter((s) => s && s.trim()).join("\n\n");
-  const nextAction = safety?.recommended_action || view?.next_action;
+  const savedSummaryText = [view?.summary.overall, view?.summary.plain_language].filter((s) => s && s.trim()).join("\n\n");
+  const reportType = view?.report?.report_type ?? reportQuery.data?.report.report_type;
+  const unsupportedAssessment =
+    (safety?.reasons.some((reason) => reason.rule_id === "coverage.unsupported") ?? false) ||
+    reportType === "unsupported" ||
+    reportType === "unknown";
+  const staleUnsupportedSummary =
+    unsupportedAssessment &&
+    /could not reliably assess this report|cannot provide an explanation/i.test(savedSummaryText);
+  const summaryText = staleUnsupportedSummary ? t("staleUnsupportedSummary") : savedSummaryText;
+  const nextAction = staleUnsupportedSummary
+    ? t("staleUnsupportedNextAction")
+    : unsupportedAssessment
+      ? t("unsupportedNextAction")
+      : safety?.recommended_action || view?.next_action;
 
   return (
     <CitationProvider citations={view?.citations ?? []}>
@@ -271,7 +284,7 @@ export function AnalysisView({ reportId }: { reportId: string }) {
         {/* 2. Simple overall explanation */}
         <Section id="summary" title={t("sections.summary")} icon={Sparkles}>
           <div className="space-y-4">
-            {safety ? <UrgencySummary safety={safety} /> : null}
+            {safety ? <UrgencySummary safety={safety} reportType={reportType} /> : null}
             {view ? (
               <Card className="p-5 sm:p-6">
                 <p className="whitespace-pre-line text-[15px] leading-relaxed" data-testid="summary-text">
@@ -290,6 +303,13 @@ export function AnalysisView({ reportId }: { reportId: string }) {
 
         {/* 3. Recommended next action */}
         {nextAction ? <NextActionCard text={nextAction} /> : null}
+        {unsupportedAssessment && analysis.status === "completed" ? (
+          <div className="flex justify-end">
+            <Button size="sm" variant="outline" onClick={() => rerun.mutate()} disabled={rerun.isPending}>
+              {rerun.isPending ? t("rerunning") : t("rerun")}
+            </Button>
+          </div>
+        ) : null}
 
         {/* Emergency symptom check (deterministic, updates urgency immediately) */}
         {safety ? (

@@ -173,16 +173,17 @@ def ingest_source(
 
 def ingest_all(from_snapshot: bool = False, write_snapshot: bool = False, trigger: str = "cli") -> list[IngestionReport]:
     reports = []
+    local_sources = {"indian_official_guidelines", "local_reviewed_documents"}
     for spec in load_registry().enabled():
         if spec.id not in CONNECTORS:
             continue
-        if from_snapshot and not load_snapshots(spec.id) and spec.id != "local_reviewed_documents":
+        if from_snapshot and not load_snapshots(spec.id) and spec.id not in local_sources:
             log.warning("no snapshots for source", fields={"source": spec.id})
             continue
         reports.append(
             ingest_source(
                 spec.id,
-                from_snapshot=from_snapshot and spec.id != "local_reviewed_documents",
+                from_snapshot=from_snapshot and spec.id not in local_sources,
                 write_snapshot=write_snapshot,
                 trigger=trigger,
             )

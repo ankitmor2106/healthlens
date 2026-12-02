@@ -122,24 +122,24 @@
         "body": "Text is extracted from your PDF or photo. Each value is checked against its position on the page; anything unclear is shown to you to confirm."
       },
       "safety": {
-        "title": "Check safety first",
-        "body": "Before any explanation is written, deterministic safety rules look for values that may need urgent attention — no AI is involved in this step."
+        "title": "Check supported lab results first",
+        "body": "Before any explanation, deterministic rules check selected lab results for values that may need urgent attention. Other report types do not receive an automated urgency assessment."
       },
       "evidence": {
-        "title": "Find approved evidence",
-        "body": "Relevant passages are retrieved only from a curated library of public-health and patient-education sources."
+        "title": "Find listed evidence",
+        "body": "Relevant passages are retrieved from the configured medical sources, including WHO and Indian official guidance."
       },
       "explain": {
         "title": "Explain and verify",
-        "body": "Plain-language explanations are written from that evidence, and every statement is checked against its citation before you see it."
+        "body": "The report text is summarized separately from medical context. Medical claims are checked against retrieved source passages before you see them."
       }
     },
     "evidenceTitle": "Evidence-grounded, not guesswork",
-    "evidenceBody": "Explanations are built only from approved sources, and every statement carries a citation you can open. Statements that cannot be supported by a source are removed instead of shown.",
+    "evidenceBody": "Medical context comes from listed sources, and cited statements link to the passage that supports them. Report facts are summarized from the text that could be read.",
     "evidencePoints": {
       "citations": "Every explanation links to the passage it came from",
       "review": "Sources are clearly labelled as source-verified or clinician-approved",
-      "fallback": "If an AI model is unavailable, explanations are assembled directly from approved passages — and labelled as such"
+      "fallback": "If an AI model is unavailable or AI processing is not allowed, summaries use readable report text and retrieved source passages"
     },
     "privacyTitle": "Privacy and safety by design",
     "privacyPoints": {
@@ -149,7 +149,7 @@
       },
       "noTraining": {
         "title": "We don't train on your reports",
-        "body": "HealthLens AI does not use your reports to train AI models. Names, contact details and the report file are never sent to AI services — only de-identified test results."
+        "body": "HealthLens AI does not train on your reports. With current AI-processing consent, extracted report text and verified results may be sent to the configured AI provider after common identifier fields are redacted. The original file is not sent; OCR may miss identifying details."
       },
       "safety": {
         "title": "Safety comes first",
@@ -198,13 +198,13 @@
   },
   "about": {
     "title": "About HealthLens AI",
-    "intro": "HealthLens AI is a research prototype that helps people in India understand their laboratory reports in plain language, in English or Hindi.",
+    "intro": "HealthLens AI is a research prototype that summarizes readable health and medical reports in plain language, in English or Hindi.",
     "missionTitle": "Why it exists",
     "missionBody": "Medical reports are full of abbreviations, findings and reference ranges that can be hard to understand. HealthLens aims to summarize readable reports in plain language and add sourced context, while directing people to qualified care for clinical review.",
     "principlesTitle": "Our principles",
     "principles": {
       "safety": "Safety first: possible emergencies are checked by deterministic rules before any AI step, and shown immediately.",
-      "evidence": "Evidence over opinion: explanations come only from approved sources, with citations you can open.",
+      "evidence": "Evidence over opinion: medical context comes from listed sources, with citations you can open.",
       "honesty": "Honesty about uncertainty: unreadable or unverified values are labelled, never silently guessed.",
       "privacy": "Privacy: your reports are yours, encrypted, not used by HealthLens AI for model training, and deletable at any time."
     },
@@ -247,12 +247,12 @@
       "review": "Some results are outside the reference interval. Book an appointment to review them.",
       "urgent": "Some results need prompt medical review, ideally within a day.",
       "emergency": "A value or symptom may need emergency care. Call 112 or go to the nearest emergency department.",
-      "unable": "The report could not be assessed reliably. Please review it with a doctor."
+      "unable": "The automated urgency check is unavailable. This does not mean the report could not be opened or that it is normal."
     }
   },
   "privacyPage": {
     "title": "Privacy policy",
-    "updated": "Last updated: November 2026",
+    "updated": "Last updated: December 2026",
     "intro": "This policy explains what HealthLens AI (a research prototype) collects, why, and the choices you have.",
     "sections": {
       "collect": {
@@ -261,11 +261,11 @@
       },
       "use": {
         "title": "How we use it",
-        "body": "Only to provide the explanation service to you: reading your report, running safety checks, retrieving evidence and writing explanations. HealthLens AI does not use your reports to train AI models and never sells them. If an external AI service is enabled, it receives only de-identified test results and public evidence passages, under that provider's terms for API use."
+        "body": "Only to provide the explanation service to you: reading your report, running safety checks, retrieving evidence and writing explanations. HealthLens AI does not train on your reports and does not sell them. If an external AI service is enabled and you have current AI-processing consent, extracted report text and verified results may be sent after common identifier fields are redacted. The original file is not sent; OCR may miss identifying details. The provider processes requests under its API terms."
       },
       "ai": {
         "title": "AI processing",
-        "body": "When an AI model is configured, de-identified result data (no names or identifiers) may be sent to the AI provider to write explanations. You can revoke AI processing consent in Privacy & data settings."
+        "body": "When an AI model is configured and you grant the current AI-processing consent, extracted report text and verified results may be sent to the AI provider after common identifier fields are redacted. The original file is not sent, and OCR may miss identifying details. You can revoke consent in Privacy & data settings."
       },
       "location": {
         "title": "Location",
@@ -582,10 +582,13 @@
       "review": "Medical review recommended",
       "urgent": "Urgent medical review",
       "emergency": "Possible emergency",
-      "unable": "Unable to assess"
+      "unable": "Urgency not assessed"
     },
     "state": "State {state} of 5",
     "unknown": "Not yet assessed",
+    "unavailableHeadline": "No automated urgency result is available for this report.",
+    "unsupportedHeadline": "This report was read, but its type is outside the automated urgency check.",
+    "unsupportedReason": "This status is about urgency rules, not whether the report file could be opened. A text summary may still appear below.",
     "whyTitle": "Why this level",
     "rulesNote": "Prototype rules (version {version}) are synthetic demonstration rules and have not been clinically validated."
   },
@@ -680,6 +683,9 @@
     },
     "summaryFallback": "Here is an overview of your results. Expand each section for more detail.",
     "resultsCount": "{count, plural, one {# result} other {# results}}",
+    "unsupportedNextAction": "Read the report summary below. Automated urgency checks do not cover this report type; discuss the original report with a healthcare professional.",
+    "staleUnsupportedSummary": "The uploaded report is available, but this saved analysis does not include a summary of its contents. It was created before document summaries were enabled for this report type.",
+    "staleUnsupportedNextAction": "Choose Re-run analysis below to create a new summary from the uploaded report. The automated urgency check will still be limited to supported laboratory results.",
     "outsideCount": "{count, plural, =0 {All verified results are within the reference interval} one {# result is outside the reference interval} other {# results are outside the reference interval}}",
     "noFindings": "No values stood out as needing attention.",
     "findingType": {
@@ -801,7 +807,7 @@
       "kft": "Kidney function",
       "thyroid": "Thyroid",
       "mixed": "Multiple panels",
-      "unsupported": "Not supported",
+      "unsupported": "Other report type",
       "unknown": "Unknown"
     },
     "statuses": {
@@ -1146,7 +1152,7 @@
       },
       "ai_processing": {
         "title": "AI processing",
-        "body": "Allows de-identified results to be sent to an AI model to write explanations. Without it, explanations are assembled from approved sources only."
+        "body": "Allows de-identified report text and verified results to be sent to the configured AI provider to write explanations. Without it, report summaries are assembled locally from readable text and retrieved source passages."
       },
       "location_use": {
         "title": "Location for care search",

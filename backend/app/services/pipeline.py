@@ -31,6 +31,7 @@ from app.clinical_engine.catalog import get_catalog
 from app.clinical_engine.normalization import normalize_results
 from app.clinical_engine.safety import assess, get_rules
 from app.core.config import get_settings
+from app.core.consent_versions import AI_PROCESSING_CONSENT_VERSION
 from app.core.db import service_session
 from app.core.errors import PermanentProcessingError, TransientProcessingError
 from app.core.logging import get_logger
@@ -63,7 +64,7 @@ from app.verification.engine import ClaimVerifier, verify_draft
 log = get_logger(__name__)
 
 STAGES = ["validate", "extract", "verify_extraction", "normalize", "safety", "retrieve", "interpret", "verify_claims", "finalize"]
-WORKFLOW_VERSION = "pipeline-2026.11-1"
+WORKFLOW_VERSION = "pipeline-2026.12-1"
 MAX_EVIDENCE = 16
 
 
@@ -121,7 +122,11 @@ def _has_ai_processing_consent(s: Session, user_id: uuid.UUID) -> bool:
     return bool(
         s.execute(
             select(Consent.granted)
-            .where(Consent.user_id == user_id, Consent.consent_type == "ai_processing")
+            .where(
+                Consent.user_id == user_id,
+                Consent.consent_type == "ai_processing",
+                Consent.version == AI_PROCESSING_CONSENT_VERSION,
+            )
             .order_by(Consent.created_at.desc())
             .limit(1)
         ).scalar_one_or_none()
@@ -169,7 +174,7 @@ def stage_extract(s: Session, job: ReportAnalysisJob, report: Report) -> None:
                 mean_confidence=p.mean_confidence,
                 char_count=p.char_count,
                 quality_flags=p.quality_flags,
-                text_content=p.text[:100_000],
+                text_content=redact_identifiers(p.text[:100_000]),
             )
         )
     md = result.metadata

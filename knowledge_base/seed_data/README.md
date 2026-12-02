@@ -1,11 +1,11 @@
 # Seed knowledge base — provenance
 
-The seed knowledge base is a set of **verbatim snapshots** of public-domain / openly licensed patient-education content, fetched through the approved connectors on the retrieval date shown and stored here so the index can be rebuilt offline (`make seed`).
+The seed knowledge base is a set of **verbatim snapshots** of public-domain or openly licensed medical guidance, fetched through the configured connectors on the retrieval date shown and stored here so the retrieval index can be rebuilt offline (`make seed`). The text is indexed for retrieval; model weights are not fine-tuned on these documents or on user reports.
 
 * **Review status:** every document is `source_verified` — it passed the automated provenance check (approved registry source, licence recorded, URL inside the approved prefix). **No document has been clinically reviewed.** The UI labels them "Source-verified (not clinician-reviewed)".
-* **Licences:** MedlinePlus medical-test pages and health-topic summaries are NLM-authored and in the public domain (acknowledge MedlinePlus as the source; copyrighted A.D.A.M./ASHP content is never ingested). WHO fact sheets are CC BY-NC-SA 3.0 IGO (non-commercial research use with attribution).
+* **Licences:** MedlinePlus medical-test pages and health-topic summaries are NLM-authored and in the public domain (acknowledge MedlinePlus as the source; copyrighted A.D.A.M./ASHP content is never ingested). WHO fact sheets are CC BY-NC-SA 3.0 IGO (non-commercial research use with attribution). ICMR Standard Treatment Workflows are reproduced with prominent attribution under the ICMR website policy; that policy excludes third-party material and does not grant clinical approval.
 * **Refresh:** `make ingest` re-fetches live content (robots.txt-aware, rate-limited) and rewrites the snapshots; changed documents become new versions and superseded versions are archived.
-* Indian sources (ICMR STWs, ICMR-NIN dietary guidelines) are registered but **disabled** until reuse permission is confirmed — see `knowledge_base/source_registry/sources.yaml`.
+* **Indian sources:** ICMR Standard Treatment Workflows and per-document Indian government guidance are enabled for provenance-checked ingestion. ICMR-NIN dietary guidelines remain disabled pending reuse permission. Each snapshot is labelled `source_verified`; that records provenance and reuse metadata, not clinician review or validation of patient-specific advice. Commercial reuse requires a separate licence review.
 
 ## medlineplus_health_topics (20 documents)
 
@@ -72,9 +72,23 @@ The seed knowledge base is a set of **verbatim snapshots** of public-domain / op
 | Chloride Blood Test | https://medlineplus.gov/lab-tests/chloride-blood-test/ | 2024-11-05 | 2026-11-28 |
 | Gamma-glutamyl Transferase (GGT) Test | https://medlineplus.gov/lab-tests/gamma-glutamyl-transferase-ggt-test/ | 2024-07-29 | 2026-11-28 |
 
-## who_fact_sheets (2 documents)
+## who_fact_sheets (4 documents)
 
 | Title | URL | Last reviewed (source) | Retrieved |
 |---|---|---|---|
-| Anaemia | https://www.who.int/news-room/fact-sheets/detail/anaemia |  | 2026-11-28 |
-| Diabetes | https://www.who.int/news-room/fact-sheets/detail/diabetes |  | 2026-11-28 |
+| Falls | https://www.who.int/news-room/fact-sheets/detail/falls |  | 2026-12-02 |
+| Patient safety | https://www.who.int/news-room/fact-sheets/detail/patient-safety |  | 2026-12-02 |
+| Anaemia | https://www.who.int/news-room/fact-sheets/detail/anaemia |  | 2026-12-02 |
+| Diabetes | https://www.who.int/news-room/fact-sheets/detail/diabetes |  | 2026-12-02 |
+
+## icmr_standard_treatment_workflows (7 documents)
+
+| Title | URL | Retrieved |
+|---|---|---|
+| Standard Treatment Workflow: Type 2 Diabetes | https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567245_diabetes_mellitus_type_2.pdf | 2026-12-02 |
+| Standard Treatment Workflow: Severe Pneumonia | https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952336_paediatrics_severe_pneumonia.pdf | 2026-12-02 |
+| Standard Treatment Workflow: Asthma | https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952329_pulmonology_asthma.pdf | 2026-12-02 |
+| Standard Treatment Workflow: Chronic Kidney Disease | https://www.icmr.gov.in/icmrobject/uploads/STWs/1784807344_chronickidneydisease-updated.pdf | 2026-12-02 |
+| Standard Treatment Workflow: Head Injury | https://www.icmr.gov.in/icmrobject/uploads/STWs/1726645069_2_head_injury.pdf | 2026-12-02 |
+| Standard Treatment Workflow: Fracture Neck of Femur | https://www.icmr.gov.in/icmrobject/uploads/STWs/1726645315_4_fracture_neck_of_femur.pdf | 2026-12-02 |
+| Standard Treatment Workflow: Stroke | https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952342_neurology_stroke.pdf | 2026-12-02 |
