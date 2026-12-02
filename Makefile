@@ -26,6 +26,7 @@ ingest: ## Live re-ingestion from approved sources (writes fresh snapshots)
 	$(UV) run python -m app.medical_rag.cli ingest --source medlineplus_lab_tests --write-snapshot
 	$(UV) run python -m app.medical_rag.cli ingest --source medlineplus_health_topics --write-snapshot
 	$(UV) run python -m app.medical_rag.cli ingest --source who_fact_sheets --write-snapshot
+	$(UV) run python -m app.medical_rag.cli ingest --source icmr_standard_treatment_workflows --write-snapshot
 
 dev-api: ## Run the API with the embedded worker (http://localhost:8000/docs)
 	$(UV) run uvicorn app.main:app --reload --port 8000 --timeout-keep-alive 75

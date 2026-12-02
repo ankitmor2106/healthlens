@@ -34,6 +34,7 @@ function ReportRow({ r }: { r: Report }) {
           <span className="min-w-0">
             <span className="block truncate font-medium">{r.display_name}</span>
             <span className="block text-xs text-muted-foreground">{t("uploaded", { date: formatDate(r.created_at, locale) })}</span>
+              {r.family_member_name ? <span className="mt-0.5 block text-xs font-medium text-primary">{t("forMember", { name: r.family_member_name })}</span> : null}
           </span>
         </span>
         <span className="flex flex-wrap gap-2 pl-8 sm:pl-0">
@@ -47,6 +48,7 @@ function ReportRow({ r }: { r: Report }) {
 
 export function DashboardView() {
   const t = useTranslations("dashboard");
+  const th = useTranslations("history");
   const tu = useTranslations("urgency");
   const { data: profile } = useProfile();
   const reportsQuery = useQuery({
@@ -140,6 +142,7 @@ export function DashboardView() {
                       )}
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-medium">{r.display_name}</span>
+                        {r.family_member_name ? <span className="block truncate text-xs text-primary">{th("forMember", { name: r.family_member_name })}</span> : null}
                         <span className="block text-xs text-muted-foreground">
                           {r.status === "requires_clarification" ? t("needsAttention") : <ReportStatusBadge status={r.status} />}
                         </span>
@@ -175,6 +178,7 @@ export function DashboardView() {
                         <span className="mt-1.5 block truncate text-sm" title={r.display_name}>
                           {r.display_name}
                         </span>
+                        {r.family_member_name ? <span className="mt-0.5 block truncate text-xs text-primary">{th("forMember", { name: r.family_member_name })}</span> : null}
                         <span className="sr-only">{meta ? tu(`labels.${meta.labelKey}`) : ""}</span>
                       </Link>
                     </li>

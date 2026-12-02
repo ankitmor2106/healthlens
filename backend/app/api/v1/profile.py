@@ -2,17 +2,63 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Response
-from sqlalchemy import select
+import uuid
+
+from fastapi import APIRouter, Depends, Query, Response
+from sqlalchemy import func, select
 
 from app.core.db import user_session
-from app.core.errors import NotFoundError
-from app.models.tables import Consent, Profile, UserPreferences
-from app.schemas.api import ConsentUpdate, DeleteConfirmation, ProfileOut, ProfileUpdate
+from app.core.errors import NotFoundError, ValidationFailed
+from app.models.tables import Consent, FamilyMember, Profile, UserPreferences
+from app.schemas.api import (
+    ConsentUpdate,
+    DeleteConfirmation,
+    FamilyMemberCreate,
+    FamilyMemberOut,
+    FamilyMemberUpdate,
+    ProfileOut,
+    ProfileUpdate,
+)
 from app.security.auth import CurrentUser, clear_session_cookies, get_current_user
 from app.services import account, audit
 
 router = APIRouter(prefix="/api/v1", tags=["profile"])
+
+MAX_ACTIVE_FAMILY_MEMBERS = 10
+
+
+def _family_member_out(member: FamilyMember) -> FamilyMemberOut:
+    return FamilyMemberOut(
+        id=str(member.id),
+        display_name=member.display_name,
+        relationship=member.relationship,
+        date_of_birth=member.date_of_birth,
+        sex=member.sex,
+        pregnancy_status=member.pregnancy_status,
+        known_conditions=list(member.known_conditions or []),
+        is_archived=member.is_archived,
+        created_at=member.created_at,
+        updated_at=member.updated_at,
+    )
+
+
+def _owned_family_member(s, user_id: uuid.UUID, member_id: uuid.UUID) -> FamilyMember:  # type: ignore[no-untyped-def]
+    member = s.execute(
+        select(FamilyMember).where(FamilyMember.id == member_id, FamilyMember.user_id == user_id)
+    ).scalar_one_or_none()
+    if member is None:
+        raise NotFoundError("Family member not found.")
+    return member
+
+
+def _ensure_family_capacity(s, user_id: uuid.UUID) -> None:  # type: ignore[no-untyped-def]
+    active_count = s.execute(
+        select(func.count()).select_from(FamilyMember).where(
+            FamilyMember.user_id == user_id, FamilyMember.is_archived.is_(False)
+        )
+    ).scalar_one()
+    if active_count >= MAX_ACTIVE_FAMILY_MEMBERS:
+        raise ValidationFailed("You can add up to 10 active family members.", code="family_member_limit")
 
 
 def _latest_consents(s, user_id) -> dict[str, bool]:  # type: ignore[no-untyped-def]
@@ -71,6 +117,67 @@ def update_profile(body: ProfileUpdate, user: CurrentUser = Depends(get_current_
                 setattr(prefs, key, data[key])
         s.flush()
         return _profile_out(s, user)
+
+
+@router.get("/family-members", response_model=list[FamilyMemberOut])
+def list_family_members(
+    include_archived: bool = Query(False), user: CurrentUser = Depends(get_current_user)
+) -> list[FamilyMemberOut]:
+    with user_session(user.id) as s:
+        stmt = select(FamilyMember).where(FamilyMember.user_id == user.id)
+        if not include_archived:
+            stmt = stmt.where(FamilyMember.is_archived.is_(False))
+        rows = s.execute(stmt.order_by(FamilyMember.is_archived.asc(), FamilyMember.display_name.asc())).scalars().all()
+        return [_family_member_out(member) for member in rows]
+
+
+@router.post("/family-members", response_model=FamilyMemberOut, status_code=201)
+def create_family_member(body: FamilyMemberCreate, user: CurrentUser = Depends(get_current_user)) -> FamilyMemberOut:
+    with user_session(user.id) as s:
+        _ensure_family_capacity(s, user.id)
+        member = FamilyMember(user_id=user.id, **body.model_dump())
+        s.add(member)
+        s.flush()
+        audit.record(s, "family_member.created", user_id=user.id, resource_type="family_member", resource_id=member.id)
+        return _family_member_out(member)
+
+
+@router.patch("/family-members/{member_id}", response_model=FamilyMemberOut)
+def update_family_member(
+    member_id: uuid.UUID, body: FamilyMemberUpdate, user: CurrentUser = Depends(get_current_user)
+) -> FamilyMemberOut:
+    with user_session(user.id) as s:
+        member = _owned_family_member(s, user.id, member_id)
+        data = body.model_dump(exclude_unset=True)
+        for key, value in data.items():
+            if value is not None or key in ("date_of_birth", "sex"):
+                setattr(member, key, value)
+        s.flush()
+        audit.record(s, "family_member.updated", user_id=user.id, resource_type="family_member", resource_id=member.id)
+        return _family_member_out(member)
+
+
+@router.delete("/family-members/{member_id}", response_model=FamilyMemberOut)
+def archive_family_member(member_id: uuid.UUID, user: CurrentUser = Depends(get_current_user)) -> FamilyMemberOut:
+    """Hide a family profile from new uploads while preserving its existing report history."""
+    with user_session(user.id) as s:
+        member = _owned_family_member(s, user.id, member_id)
+        member.is_archived = True
+        s.flush()
+        audit.record(s, "family_member.archived", user_id=user.id, resource_type="family_member", resource_id=member.id)
+        return _family_member_out(member)
+
+
+@router.post("/family-members/{member_id}/restore", response_model=FamilyMemberOut)
+def restore_family_member(member_id: uuid.UUID, user: CurrentUser = Depends(get_current_user)) -> FamilyMemberOut:
+    with user_session(user.id) as s:
+        member = _owned_family_member(s, user.id, member_id)
+        if member.is_archived:
+            _ensure_family_capacity(s, user.id)
+            member.is_archived = False
+            s.flush()
+        audit.record(s, "family_member.restored", user_id=user.id, resource_type="family_member", resource_id=member.id)
+        return _family_member_out(member)
 
 
 @router.get("/consents")

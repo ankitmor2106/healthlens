@@ -70,6 +70,7 @@ export interface RegisterRequest {
 export type Sex = "female" | "male" | "intersex" | "prefer_not_to_say";
 export type PregnancyStatus = "pregnant" | "not_pregnant" | "unknown" | "not_applicable";
 export type ThemePreference = "system" | "light" | "dark";
+export type FamilyRelationship = "parent" | "partner" | "child" | "sibling" | "grandparent" | "other";
 
 export type ConsentType =
   | "terms_of_use"
@@ -104,6 +105,67 @@ export type ProfileUpdate = Partial<{
   theme: ThemePreference;
   reduced_motion: boolean;
 }>;
+
+export interface FamilyMember {
+  id: string;
+  display_name: string;
+  relationship: FamilyRelationship;
+  date_of_birth: string | null;
+  sex: Sex | null;
+  pregnancy_status: PregnancyStatus;
+  known_conditions: string[];
+  is_archived: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export type FamilyMemberInput = Pick<FamilyMember, "display_name" | "relationship"> &
+  Partial<Pick<FamilyMember, "date_of_birth" | "sex" | "pregnancy_status" | "known_conditions">>;
+
+// ---- memberships and care -------------------------------------------------------------
+export type MembershipTier = "free" | "premium" | "personal";
+
+export interface Membership {
+  tier: MembershipTier;
+  preview: boolean;
+}
+
+export interface CareRequest {
+  id: string;
+  request_type: "consultation" | "personal_care" | string;
+  provider_type: "physician" | "dietitian" | null;
+  visit_mode: "video" | "in_person" | null;
+  preferred_at: string | null;
+  family_member_id: string | null;
+  family_member_name: string | null;
+  note: string | null;
+  status: "requested" | "cancelled" | string;
+  created_at: string;
+}
+
+export interface CarePlan {
+  id: string;
+  family_member_id: string | null;
+  family_member_name: string | null;
+  title: string;
+  focus: string;
+  daily_calorie_target: number | null;
+  note: string | null;
+  updated_at: string;
+}
+
+export interface WellnessLog {
+  id: string;
+  family_member_id: string | null;
+  family_member_name: string | null;
+  log_date: string;
+  steps: number | null;
+  sleep_minutes: number | null;
+  water_ml: number | null;
+  mood: number | null;
+  note: string | null;
+  updated_at: string;
+}
 
 // ---- jobs ------------------------------------------------------------------------------
 export type JobStatus = "queued" | "processing" | "requires_clarification" | "completed" | "failed" | "cancelled";
@@ -179,6 +241,8 @@ export interface Report {
   status: ReportStatus;
   is_demo: boolean;
   created_at: string;
+  family_member_id?: string | null;
+  family_member_name?: string | null;
   urgency_level: Urgency | null;
   latest_job: Job | null;
 }
@@ -222,6 +286,8 @@ export interface ReportListParams {
   date_from?: string;
   date_to?: string;
   sort?: ReportSort;
+  family_member_id?: string;
+  subject_is_account_holder?: boolean;
 }
 
 // ---- safety ----------------------------------------------------------------------------
@@ -376,6 +442,7 @@ export type AnalysisStatus = "preliminary" | "completed" | "failed_safe";
 export interface Analysis {
   id: string;
   report_id: string;
+  family_member_name?: string | null;
   version: number;
   status: AnalysisStatus;
   urgency_level: Urgency;

@@ -75,7 +75,11 @@ Browser ──HTTPS──▶ Next.js (frontend/)  ── rewrites /api/v1/* ─�
 
 See `database/migrations/*.sql`. User-owned tables (`reports`, `report_pages`,
 `extracted_test_results`, `report_analysis_jobs`, `report_analyses`, `analysis_findings`,
-`analysis_citations`, `clinical_rule_evaluations`, `consents`, `user_preferences`, `user_feedback`,
-`profiles`) have owner RLS policies; knowledge-base, rule and system tables are not readable by
-users at all. Deleting a report cascades to all derived rows and its stored file; deleting an
-account removes the auth user (cascading to everything) while `audit_events.user_id` is nulled.
+`analysis_citations`, `clinical_rule_evaluations`, `consents`, `family_members`, `user_preferences`,
+`user_feedback`, `profiles`) have owner RLS policies. A family member profile belongs to the
+signed-in account; report rows keep that account as owner and may also point to one of its family
+profiles. A composite foreign key prevents linking a report to a family profile owned by another
+account. Knowledge-base, rule and system tables are not readable by users at all. Deleting a report
+cascades to all derived rows and its stored file; deleting all medical data also removes family
+profiles, while archiving a family profile preserves its reports. Deleting an account removes the
+auth user (cascading to everything) while `audit_events.user_id` is nulled.

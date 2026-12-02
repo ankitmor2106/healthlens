@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date, datetime
 from typing import Any, Generic, Literal, TypeVar
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
@@ -124,12 +125,175 @@ class ProfileUpdate(BaseModel):
         return v
 
 
+FamilyRelationship = Literal["parent", "partner", "child", "sibling", "grandparent", "other"]
+ProfileSex = Literal["female", "male", "intersex", "prefer_not_to_say"]
+ProfilePregnancyStatus = Literal["pregnant", "not_pregnant", "unknown", "not_applicable"]
+
+
+class FamilyMemberOut(BaseModel):
+    id: str
+    display_name: str
+    relationship: FamilyRelationship
+    date_of_birth: date | None
+    sex: ProfileSex | None
+    pregnancy_status: ProfilePregnancyStatus
+    known_conditions: list[str]
+    is_archived: bool
+    created_at: datetime
+    updated_at: datetime
+
+
+class FamilyMemberCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    display_name: str = Field(min_length=1, max_length=120)
+    relationship: FamilyRelationship
+    date_of_birth: date | None = None
+    sex: ProfileSex | None = None
+    pregnancy_status: ProfilePregnancyStatus = "unknown"
+    known_conditions: list[str] = Field(default_factory=list, max_length=20)
+
+    @field_validator("display_name")
+    @classmethod
+    def _display_name(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("name is required")
+        return v
+
+    @field_validator("date_of_birth")
+    @classmethod
+    def _family_dob(cls, v: date | None) -> date | None:
+        if v and (v > date.today() or v.year < 1900):
+            raise ValueError("invalid date of birth")
+        return v
+
+    @field_validator("known_conditions")
+    @classmethod
+    def _family_conditions(cls, v: list[str]) -> list[str]:
+        return [c.strip()[:60] for c in v if c.strip()]
+
+
+class FamilyMemberUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    display_name: str | None = Field(default=None, max_length=120)
+    relationship: FamilyRelationship | None = None
+    date_of_birth: date | None = None
+    sex: ProfileSex | None = None
+    pregnancy_status: ProfilePregnancyStatus | None = None
+    known_conditions: list[str] | None = Field(default=None, max_length=20)
+
+    @field_validator("display_name")
+    @classmethod
+    def _update_display_name(cls, v: str | None) -> str | None:
+        if v is None:
+            return v
+        v = v.strip()
+        if not v:
+            raise ValueError("name is required")
+        return v
+
+    @field_validator("date_of_birth")
+    @classmethod
+    def _update_family_dob(cls, v: date | None) -> date | None:
+        if v and (v > date.today() or v.year < 1900):
+            raise ValueError("invalid date of birth")
+        return v
+
+    @field_validator("known_conditions")
+    @classmethod
+    def _update_family_conditions(cls, v: list[str] | None) -> list[str] | None:
+        if v is None:
+            return v
+        return [c.strip()[:60] for c in v if c.strip()]
+
+
 class ConsentUpdate(BaseModel):
     consent_type: Literal[
         "terms_of_use", "privacy_policy", "medical_data_processing", "ai_processing", "location_use", "research_prototype_acknowledgement"
     ]
     granted: bool
     version: str = Field(default="2026-11", max_length=20)
+
+
+class MembershipUpdate(BaseModel):
+    tier: Literal["free", "premium", "personal"]
+
+
+class MembershipOut(BaseModel):
+    tier: Literal["free", "premium", "personal"] = "free"
+    preview: bool = True
+
+
+class CareRequestCreate(BaseModel):
+    request_type: Literal["consultation", "personal_care"] = "consultation"
+    provider_type: Literal["physician", "dietitian"] | None = None
+    visit_mode: Literal["video", "in_person"] | None = None
+    preferred_at: datetime | None = None
+    family_member_id: UUID | None = None
+    note: str | None = Field(default=None, max_length=1000)
+
+
+class CareRequestOut(BaseModel):
+    id: str
+    request_type: str
+    provider_type: str | None
+    visit_mode: str | None
+    preferred_at: datetime | None
+    family_member_id: str | None
+    family_member_name: str | None = None
+    note: str | None
+    status: str
+    created_at: datetime
+
+
+class CarePlanInput(BaseModel):
+    family_member_id: UUID | None = None
+    title: str = Field(min_length=1, max_length=100)
+    focus: str = Field(min_length=1, max_length=300)
+    daily_calorie_target: int | None = Field(default=None, ge=800, le=6000)
+    note: str | None = Field(default=None, max_length=2000)
+
+    @field_validator("title", "focus")
+    @classmethod
+    def _trim_plan_text(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("this field is required")
+        return value
+
+
+class CarePlanOut(BaseModel):
+    id: str
+    family_member_id: str | None
+    family_member_name: str | None = None
+    title: str
+    focus: str
+    daily_calorie_target: int | None
+    note: str | None
+    updated_at: datetime
+
+
+class WellnessLogInput(BaseModel):
+    family_member_id: UUID | None = None
+    log_date: date
+    steps: int | None = Field(default=None, ge=0, le=100000)
+    sleep_minutes: int | None = Field(default=None, ge=0, le=1440)
+    water_ml: int | None = Field(default=None, ge=0, le=10000)
+    mood: int | None = Field(default=None, ge=1, le=5)
+    note: str | None = Field(default=None, max_length=500)
+
+
+class WellnessLogOut(BaseModel):
+    id: str
+    family_member_id: str | None
+    family_member_name: str | None = None
+    log_date: date
+    steps: int | None
+    sleep_minutes: int | None
+    water_ml: int | None
+    mood: int | None
+    note: str | None
+    updated_at: datetime
 
 
 class DeleteConfirmation(BaseModel):
@@ -167,6 +331,8 @@ class ReportOut(BaseModel):
     status: str
     is_demo: bool
     created_at: datetime
+    family_member_id: str | None = None
+    family_member_name: str | None = None
     urgency_level: str | None = None
     latest_job: JobOut | None = None
 

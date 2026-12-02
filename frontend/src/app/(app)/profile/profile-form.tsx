@@ -19,6 +19,7 @@ import { api } from "@/lib/api/endpoints";
 import { isApiError } from "@/lib/api/client";
 import type { PregnancyStatus, Profile, Sex } from "@/lib/api/types";
 import { useProfile } from "@/lib/hooks/use-session";
+import { FamilyMembersSection } from "./family-members-section";
 
 const SEXES = ["female", "male", "intersex", "prefer_not_to_say"] as const;
 const PREGNANCY = ["unknown", "pregnant", "not_pregnant", "not_applicable"] as const;
@@ -89,14 +90,14 @@ export function ProfileForm() {
   const serverError = (name: string) => fieldErrors.find((f) => f.field === name)?.message;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6">
       <PageHeader title={t("title")} description={t("subtitle")} />
       <Alert variant="brand">
         <Info aria-hidden />
         <AlertTitle>{t("whyTitle")}</AlertTitle>
         <AlertDescription>{t("whyBody")}</AlertDescription>
       </Alert>
-      <Card className="p-5 sm:p-6">
+      <Card className="max-w-2xl p-5 sm:p-6">
         <form
           onSubmit={handleSubmit((v) => {
             setSaved(false);
@@ -161,6 +162,7 @@ export function ProfileForm() {
           </div>
         </form>
       </Card>
+      <FamilyMembersSection />
     </div>
   );
 }

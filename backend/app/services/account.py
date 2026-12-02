@@ -9,7 +9,7 @@ from sqlalchemy import delete, select
 
 from app.core.db import service_session
 from app.core.logging import get_logger
-from app.models.tables import Report, UserFeedback
+from app.models.tables import CarePlan, CareRequest, FamilyMember, Report, UserFeedback, UserMembership, WellnessLog
 from app.security.auth_providers import get_auth_provider
 from app.services import audit
 from app.services.storage import get_storage
@@ -36,6 +36,11 @@ def delete_all_medical_data(user_id: uuid.UUID) -> int:
     with service_session() as s:
         reports = list(s.execute(select(Report.id, Report.storage_path).where(Report.user_id == user_id)).all())
         s.execute(delete(Report).where(Report.user_id == user_id))
+        s.execute(delete(CareRequest).where(CareRequest.user_id == user_id))
+        s.execute(delete(CarePlan).where(CarePlan.user_id == user_id))
+        s.execute(delete(WellnessLog).where(WellnessLog.user_id == user_id))
+        s.execute(delete(UserMembership).where(UserMembership.user_id == user_id))
+        s.execute(delete(FamilyMember).where(FamilyMember.user_id == user_id))
         s.execute(delete(UserFeedback).where(UserFeedback.user_id == user_id))
         audit.record(
             s, "medical_data.deleted", user_id=user_id, resource_type="user", resource_id=user_id, metadata={"count": len(reports)}

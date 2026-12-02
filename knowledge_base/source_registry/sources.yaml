@@ -9,8 +9,8 @@
 #   3 systematic reviews / meta-analyses      4 established clinical reference information
 #   5 individual studies                      6 reviewed patient education material
 
-registry_version: "2026.11-1"
-reviewed_on: "2026-11-28"
+registry_version: "2026.12-1"
+reviewed_on: "2026-12-02"
 
 sources:
   - id: medlineplus_lab_tests
@@ -95,21 +95,37 @@ sources:
       urls:
         - {url: "https://www.who.int/news-room/fact-sheets/detail/anaemia", tests: [hemoglobin, hematocrit]}
         - {url: "https://www.who.int/news-room/fact-sheets/detail/diabetes", tests: [glucose_fasting, hba1c]}
+        - {url: "https://www.who.int/news-room/fact-sheets/detail/falls", tests: []}
+        - {url: "https://www.who.int/news-room/fact-sheets/detail/patient-safety", tests: []}
       requests_per_minute: 6
 
   - id: icmr_standard_treatment_workflows
     name: ICMR Standard Treatment Workflows
     organization: Indian Council of Medical Research
-    base_url: https://www.icmr.gov.in/standard-treatment-workflows
-    source_type: manual_document
-    license: Unknown — reuse terms not published with the documents
-    reuse_terms: Permission from ICMR required before ingestion and redistribution of excerpts.
+    base_url: https://www.icmr.gov.in/standard-treatment-workflows-stws
+    source_type: pdf_documents
+    license: ICMR website material reuse policy; verify any third-party material per document
+    reuse_terms: >-
+      ICMR's copyright policy allows accurate reproduction of material featured on its website
+      with prominent source acknowledgement. This does not cover material identified as third-party
+      copyright. Each ingested workflow must keep its original citation and be checked for third-party
+      material. Source policy: https://www.icmr.gov.in/copyright-policy
     authority_tier: 1
     evidence_category: guideline
     jurisdiction: IN
     population: general_adult
-    enabled: false
-    blocked_reason: Licence/permission not confirmed. Place approved PDFs in knowledge_base/guidelines/ with a metadata sidecar once permission is granted.
+    enabled: true
+    config:
+      allowed_url_prefixes: ["https://www.icmr.gov.in/icmrobject/uploads/STWs/"]
+      max_bytes: 25000000
+      urls:
+        - {url: "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726645069_2_head_injury.pdf", title: "Standard Treatment Workflow: Head Injury"}
+        - {url: "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726645315_4_fracture_neck_of_femur.pdf", title: "Standard Treatment Workflow: Fracture Neck of Femur"}
+        - {url: "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567245_diabetes_mellitus_type_2.pdf", title: "Standard Treatment Workflow: Type 2 Diabetes"}
+        - {url: "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952342_neurology_stroke.pdf", title: "Standard Treatment Workflow: Stroke"}
+        - {url: "https://www.icmr.gov.in/icmrobject/uploads/STWs/1784807344_chronickidneydisease-updated.pdf", title: "Standard Treatment Workflow: Chronic Kidney Disease"}
+        - {url: "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952329_pulmonology_asthma.pdf", title: "Standard Treatment Workflow: Asthma"}
+        - {url: "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952336_paediatrics_severe_pneumonia.pdf", title: "Standard Treatment Workflow: Severe Pneumonia"}
 
   - id: icmr_nin_dietary_guidelines
     name: Dietary Guidelines for Indians (ICMR-NIN, 2024)
@@ -124,6 +140,30 @@ sources:
     population: general_adult
     enabled: false
     blocked_reason: Copyrighted; awaiting permission.
+
+  - id: indian_official_guidelines
+    name: Indian official clinical guidance (curated local documents)
+    organization: Government of India (per-document attribution)
+    base_url: null
+    source_type: manual_document
+    license: Per-document; exact reuse terms required in metadata sidecar
+    reuse_terms: >-
+      Ingest only official Indian government or statutory-body guidance whose specific publication
+      policy permits this use. Record the exact document-specific terms and source URL. ICMR website
+      material may be reproduced accurately with prominent acknowledgement, except identified
+      third-party material. This source does not itself confer clinical approval.
+    authority_tier: 1
+    evidence_category: guideline
+    jurisdiction: IN
+    population: general_adult
+    enabled: true
+    config:
+      directories: ["indian_guidelines"]
+      allowed_url_prefixes:
+        - "https://www.icmr.gov.in/"
+        - "https://www.mohfw.gov.in/"
+        - "https://www.ncdc.mohfw.gov.in/"
+        - "https://www.dghs.mohfw.gov.in/"
 
   - id: local_reviewed_documents
     name: Locally provided reviewed documents

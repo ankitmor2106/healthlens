@@ -7,11 +7,12 @@ import uuid
 
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import StreamingResponse
+from sqlalchemy import select
 
 from app.core.config import get_settings
 from app.core.db import user_session
 from app.core.errors import NotFoundError, ValidationFailed
-from app.models.tables import Consent, UserFeedback, UserPreferences
+from app.models.tables import Consent, FamilyMember, UserFeedback, UserPreferences
 from app.schemas.api import FacilitySearchRequest, FeedbackRequest
 from app.security.auth import CurrentUser, get_current_user
 from app.services import audit
@@ -28,10 +29,20 @@ def public_config() -> dict[str, object]:
 
 
 @router.get("/trends")
-def trends(analyte: str | None = Query(None, max_length=40), user: CurrentUser = Depends(get_current_user)) -> dict[str, object]:
+def trends(
+    analyte: str | None = Query(None, max_length=40),
+    family_member_id: uuid.UUID | None = None,
+    user: CurrentUser = Depends(get_current_user),
+) -> dict[str, object]:
     with user_session(user.id) as s:
+        if family_member_id is not None:
+            member = s.execute(
+                select(FamilyMember.id).where(FamilyMember.id == family_member_id, FamilyMember.user_id == user.id)
+            ).scalar_one_or_none()
+            if member is None:
+                raise NotFoundError("Family member not found.")
         prefs = s.get(UserPreferences, user.id)
-        return trend_series(s, user.id, analyte, prefs.language if prefs else "en")
+        return trend_series(s, user.id, analyte, prefs.language if prefs else "en", family_member_id)
 
 
 @router.post("/medical-care/search")

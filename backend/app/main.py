@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.api.v1 import admin, auth, internal, jobs, misc, profile, reports
+from app.api.v1 import admin, auth, care, internal, jobs, misc, profile, reports
 from app.core.config import AppEnv, get_settings
 from app.core.db import check_database
 from app.core.errors import AppError, error_body
@@ -129,7 +129,7 @@ def create_app() -> FastAPI:
         log.error("unhandled error", exc_info=exc)
         return JSONResponse(error_body("internal_error", "Something went wrong. Please try again.", cid), status_code=500)
 
-    for module in (auth, profile, reports, jobs, misc, internal, admin):
+    for module in (auth, profile, reports, jobs, misc, care, internal, admin):
         app.include_router(module.router)
 
     if settings.app_env in (AppEnv.development, AppEnv.test):

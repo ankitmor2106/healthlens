@@ -77,6 +77,7 @@ function hasSafety(s: Analysis["safety"] | undefined): s is SafetyAssessment {
 
 export function AnalysisView({ reportId }: { reportId: string }) {
   const t = useTranslations("results");
+  const th = useTranslations("history");
   const te = useTranslations("errors");
   const tl = useTranslations("language");
   const locale = useLocale();
@@ -193,7 +194,11 @@ export function AnalysisView({ reportId }: { reportId: string }) {
   const safety = hasSafety(analysis.safety) ? analysis.safety : null;
   const reportMeta = view?.report;
   const title = reportMeta?.display_name ?? reportQuery.data?.report.display_name ?? t("reportFallbackName");
-  const subtitleParts = [reportMeta?.lab_name, reportMeta?.report_date ? formatDate(reportMeta.report_date, locale) : null].filter(Boolean);
+  const subtitleParts = [
+    analysis.family_member_name ? th("forMember", { name: analysis.family_member_name }) : null,
+    reportMeta?.lab_name,
+    reportMeta?.report_date ? formatDate(reportMeta.report_date, locale) : null,
+  ].filter(Boolean);
   const isPreliminary = analysis.status === "preliminary" && !usingCachedView;
   const isFailedSafe = analysis.status === "failed_safe";
   const refreshing = Boolean(refreshJobId) || usingCachedView;

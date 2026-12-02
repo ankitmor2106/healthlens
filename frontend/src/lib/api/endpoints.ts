@@ -10,10 +10,16 @@ import type {
   AuthResponse,
   CareSearchRequest,
   CareSearchResponse,
+  CarePlan,
+  CareRequest,
   ClarifyAction,
   ConsentType,
   ContextUpdateResponse,
+  FamilyMember,
+  FamilyMemberInput,
   Job,
+  Membership,
+  MembershipTier,
   Page,
   Profile,
   ProfileUpdate,
@@ -24,6 +30,7 @@ import type {
   ReportListParams,
   ReviewRequest,
   TrendsResponse,
+  WellnessLog,
 } from "./types";
 
 export const api = {
@@ -56,6 +63,16 @@ export const api = {
     apiRequest<Profile>("/profile", { redirectOnAuthFailure: opts?.redirectOnAuthFailure ?? true }),
   updateProfile: (body: ProfileUpdate, opts?: { redirectOnAuthFailure?: boolean }) =>
     apiRequest<Profile>("/profile", { method: "PATCH", json: body, redirectOnAuthFailure: opts?.redirectOnAuthFailure ?? true }),
+  familyMembers: (includeArchived = false) =>
+    apiRequest<FamilyMember[]>("/family-members", { query: { include_archived: includeArchived } }),
+  createFamilyMember: (body: FamilyMemberInput) =>
+    apiRequest<FamilyMember>("/family-members", { method: "POST", json: body }),
+  updateFamilyMember: (id: string, body: FamilyMemberInput) =>
+    apiRequest<FamilyMember>(`/family-members/${encodeURIComponent(id)}`, { method: "PATCH", json: body }),
+  archiveFamilyMember: (id: string) =>
+    apiRequest<FamilyMember>(`/family-members/${encodeURIComponent(id)}`, { method: "DELETE" }),
+  restoreFamilyMember: (id: string) =>
+    apiRequest<FamilyMember>(`/family-members/${encodeURIComponent(id)}/restore`, { method: "POST" }),
   consents: () => apiRequest<Partial<Record<ConsentType, boolean>>>("/consents"),
   setConsent: (consent_type: ConsentType, granted: boolean) =>
     apiRequest<Partial<Record<ConsentType, boolean>>>("/consents", { method: "POST", json: { consent_type, granted } }),
@@ -88,9 +105,44 @@ export const api = {
     apiRequest<Job>(`/jobs/${encodeURIComponent(id)}/clarify`, { method: "POST", json: { items, skip_remaining } }),
 
   // ---- trends & care ----
-  trends: (analyte?: string) => apiRequest<TrendsResponse>("/trends", { query: { analyte } }),
+  trends: (analyte?: string, familyMemberId?: string | null) =>
+    apiRequest<TrendsResponse>("/trends", { query: { analyte, family_member_id: familyMemberId } }),
   searchCare: (body: CareSearchRequest) =>
     apiRequest<CareSearchResponse>("/medical-care/search", { method: "POST", json: body }),
+
+  // ---- membership and premium care preview ----
+  membership: () => apiRequest<Membership>("/membership"),
+  updateMembership: (tier: MembershipTier) => apiRequest<Membership>("/membership", { method: "PUT", json: { tier } }),
+  careRequests: () => apiRequest<CareRequest[]>("/care/requests"),
+  createCareRequest: (body: {
+    request_type: "consultation" | "personal_care";
+    provider_type?: "physician" | "dietitian";
+    visit_mode?: "video" | "in_person";
+    preferred_at?: string;
+    family_member_id?: string | null;
+    note?: string | null;
+  }) => apiRequest<CareRequest>("/care/requests", { method: "POST", json: body }),
+  cancelCareRequest: (id: string) =>
+    apiRequest<CareRequest>(`/care/requests/${encodeURIComponent(id)}/cancel`, { method: "POST" }),
+  carePlans: () => apiRequest<CarePlan[]>("/care/plans"),
+  saveCarePlan: (body: {
+    family_member_id?: string | null;
+    title: string;
+    focus: string;
+    daily_calorie_target?: number | null;
+    note?: string | null;
+  }) => apiRequest<CarePlan>("/care/plans", { method: "PUT", json: body }),
+  wellnessLogs: (familyMemberId?: string | null) =>
+    apiRequest<WellnessLog[]>("/wellness/logs", { query: { family_member_id: familyMemberId } }),
+  saveWellnessLog: (body: {
+    family_member_id?: string | null;
+    log_date: string;
+    steps?: number | null;
+    sleep_minutes?: number | null;
+    water_ml?: number | null;
+    mood?: number | null;
+    note?: string | null;
+  }) => apiRequest<WellnessLog>("/wellness/logs", { method: "PUT", json: body }),
 
   // ---- admin (aggregated, never patient data) ----
   admin: {

@@ -6,6 +6,7 @@ they are safe to cache and could be sent to an external search service without p
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from app.clinical_engine.catalog import Catalog
@@ -141,6 +142,94 @@ PATTERNS: tuple[Pattern, ...] = (
         ("wbc_count",),
     ),
 )
+
+_DOCUMENT_QUERY_STOP = {
+    "about", "after", "again", "also", "among", "been", "being", "below", "between", "during", "found",
+    "from", "have", "into", "more", "other", "over", "patient", "report", "reported", "shows", "some",
+    "that", "their", "there", "these", "this", "those", "through", "under", "used", "with", "within",
+}
+_PRIVATE_FIELD = re.compile(
+    r"^\s*(?:patient\s+name|name|mrn|medical\s+record(?:\s+number)?|report\s+id|"
+    r"reported\s+by|supervisor|attending|address|phone|mobile|email|date\s+of\s+(?:birth|incident|report)|"
+    r"incident\s+date|report\s+date|time|location|ward|room|shift|age|sex|gender|dob)\b",
+    re.I,
+)
+
+
+def build_document_queries(page_texts: list[str], max_queries: int = 3) -> list[RetrievalQuery]:
+    """Build local, topic-level RAG queries when a document has no recognised lab findings.
+
+    The query is embedded by the local retriever; identifiers, dates and numeric values are
+    dropped before it reaches the knowledge search. It is never sent to the text-generation
+    provider or persisted in the job output.
+    """
+    lines: list[str] = []
+    for page in page_texts:
+        for raw_line in page.splitlines():
+            line = raw_line.strip()
+            if not line or _PRIVATE_FIELD.search(line):
+                continue
+            line = re.sub(r"\b(?:MRN|UHID|Aadhaar|ABHA|patient\s+ID)\b\s*[:#-]?\s*[A-Z0-9/-]+", " ", line, flags=re.I)
+            line = re.sub(r"\b\d+(?:[.,:/-]\d+)*\b", " ", line)
+            line = re.sub(r"[^A-Za-z%+/' -]", " ", line)
+            line = re.sub(r"\s+", " ", line).strip(" -:/")
+            if len(line) >= 3:
+                lines.append(line)
+    text = " ".join(lines)
+    if not text:
+        return []
+
+    queries: list[RetrievalQuery] = []
+    folded = text.lower()
+    if re.search(r"\b(fall|falls|fell|morse|patient safety|incident report)\b", folded):
+        queries.append(
+            RetrievalQuery(
+                id="document:patient_safety_falls",
+                text="Hospital patient fall incident, post-fall assessment, injury management and patient safety guidance",
+                terms=["patient falls", "post-fall assessment", "injury management", "patient safety"],
+                target_tests=[],
+                purpose="document_context",
+            )
+        )
+    if re.search(r"\b(discharge summary|discharge advice|discharge plan)\b", folded):
+        queries.append(
+            RetrievalQuery(
+                id="document:discharge",
+                text="How to understand a hospital discharge summary, follow-up instructions and warning signs",
+                terms=["discharge summary", "follow-up", "warning signs"],
+                target_tests=[],
+                purpose="document_context",
+            )
+        )
+    if re.search(r"\b(radiology|x ray|x-ray|ct scan|mri|ultrasound|impression|imaging)\b", folded):
+        queries.append(
+            RetrievalQuery(
+                id="document:imaging",
+                text="How to understand a radiology report, imaging findings and impression",
+                terms=["radiology report", "imaging findings", "impression"],
+                target_tests=[],
+                purpose="document_context",
+            )
+        )
+
+    if not queries:
+        terms: list[str] = []
+        for word in re.findall(r"[a-zA-Z][a-zA-Z'-]{2,}", text.lower()):
+            if word not in _DOCUMENT_QUERY_STOP and word not in terms:
+                terms.append(word)
+            if len(terms) >= 16:
+                break
+        if terms:
+            queries.append(
+                RetrievalQuery(
+                    id="document:context",
+                    text="Medical report context: " + " ".join(terms),
+                    terms=terms[:10],
+                    target_tests=[],
+                    purpose="document_context",
+                )
+            )
+    return queries[:max_queries]
 
 EDUCATION: dict[str, tuple[str, tuple[str, ...]]] = {
     "low_hb": ("foods rich in iron and diet for anemia", ("iron", "diet", "anemia")),

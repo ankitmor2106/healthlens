@@ -138,9 +138,12 @@ function SeriesCard({ series }: { series: TrendSeries }) {
 export function TrendsView() {
   const t = useTranslations("trends");
   const tc = useTranslations("common");
+  const tf = useTranslations("profile.family");
   const ids = useId();
   const [selected, setSelected] = useState("");
-  const query = useQuery({ queryKey: ["trends"], queryFn: () => api.trends() });
+  const [familyMemberId, setFamilyMemberId] = useState("");
+  const familyMembersQuery = useQuery({ queryKey: ["familyMembers", true], queryFn: () => api.familyMembers(true) });
+  const query = useQuery({ queryKey: ["trends", familyMemberId], queryFn: () => api.trends(undefined, familyMemberId || null) });
   const data = query.data;
   const series = data?.series ?? [];
   const shown = selected ? series.filter((s) => seriesKey(s) === selected) : series;
@@ -153,6 +156,18 @@ export function TrendsView() {
         <Info aria-hidden />
         <AlertDescription className="text-foreground">{t("note")}</AlertDescription>
       </Alert>
+
+      {familyMembersQuery.data?.length ? (
+        <div className="max-w-sm space-y-1.5">
+          <Label htmlFor={`${ids}-person`}>{t("familyFilterLabel")}</Label>
+          <NativeSelect id={`${ids}-person`} value={familyMemberId} onChange={(e) => { setFamilyMemberId(e.target.value); setSelected(""); }}>
+            <option value="">{t("selfOption")}</option>
+            {familyMembersQuery.data.map((member) => (
+              <option key={member.id} value={member.id}>{member.display_name}{member.is_archived ? ` · ${tf("archivedBadge")}` : ""}</option>
+            ))}
+          </NativeSelect>
+        </div>
+      ) : null}
 
       {query.isLoading ? (
         <div className="grid gap-4 lg:grid-cols-2">

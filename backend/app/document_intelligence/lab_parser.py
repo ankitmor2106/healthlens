@@ -33,9 +33,11 @@ RANGE_HINT = re.compile(
 FLAG_TOKEN = re.compile(r"^\(?(H|L|HH|LL|HIGH|LOW|\*)\)?$", re.I)
 
 IDENTIFIER_LABELS = re.compile(
-    r"\b(patient\s*name|name\s*[:\-]|mr\.|mrs\.|ms\.|mobile|phone|contact\s*no|address|e-?mail|"
-    r"uhid|patient\s*id|reg(istration)?\.?\s*no|lab\s*no|sample\s*id|barcode|aadhaar|abha|"
-    r"ref(erred)?\.?\s*by|referring|consultant|doctor\s*[:\-]|dr\.\s)",
+    r"^\s*(?:patient\s*name|name\s*(?:[:\-]|\s+\S|$)|mr\.|mrs\.|ms\.|mobile|phone|contact\s*no|address|e-?mail|"
+    r"mrn|medical\s+record\s*(?:no|number)|uhid|patient\s*id|report\s*id|date\s+of\s+birth|date\s+of\s+incident|"
+    r"date\s+of\s+report|incident\s+date|report\s+date|time|location|ward|room|shift|age|sex|gender|dob|"
+    r"reg(istration)?\.?\s*no|lab\s*no|sample\s*id|barcode|aadhaar|abha|"
+    r"ref(erred)?\.?\s*by|referring|reported\s+by|supervisor\s+(?:on\s+duty)?|attending|consultant|doctor\s*[:\-]|dr\.\s)",
     re.I,
 )
 SKIP_LINE = re.compile(
@@ -367,11 +369,25 @@ def _make(
 def redact_identifiers(text: str) -> str:
     """Redact obvious personal identifiers from stored page text."""
     out_lines = []
+    redact_next_value = False
     for ln in text.splitlines() or [text]:
-        if IDENTIFIER_LABELS.search(ln):
+        stripped = ln.strip()
+        if redact_next_value and stripped:
+            out_lines.append(ln[: len(ln) - len(ln.lstrip())] + "[REDACTED]")
+            redact_next_value = False
+        elif IDENTIFIER_LABELS.search(ln):
             label = IDENTIFIER_LABELS.search(ln)
             assert label is not None
-            out_lines.append(ln[: label.end()] + " [REDACTED]")
+            out_lines.append(ln[: label.start()] + "[REDACTED]")
+            redact_next_value = bool(
+                re.fullmatch(
+                    r"\s*(?:patient\s+)?(?:name|mrn|medical\s+record(?:\s+number)?|uhid|patient\s*id|report\s*id|"
+                    r"date\s+of\s+(?:birth|incident|report)|incident\s+date|report\s+date|time|location|ward|room|shift|"
+                    r"age|sex|gender|dob|reported\s+by|supervisor(?:\s+on\s+duty)?|attending|consultant)\s*",
+                    ln,
+                    re.I,
+                )
+            )
         else:
             out_lines.append(re.sub(r"(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{9}(?!\d)", "[REDACTED_PHONE]", ln))
     return "\n".join(out_lines)

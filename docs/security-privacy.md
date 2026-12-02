@@ -9,7 +9,7 @@
 |---|---|
 | Authentication | Supabase Auth (GoTrue) proxied server-side, or the local provider (Argon2id hashes, email verification, single-use reset tokens, rotating refresh tokens with reuse detection, 5-attempt lockout). Tokens live in httpOnly cookies (`SameSite=Lax/Strict`, `Secure` in production). |
 | CSRF | Double-submit token (`hl_csrf` cookie + `X-CSRF-Token` header) required for every cookie-authenticated mutating request. |
-| Authorisation | Every protected endpoint verifies the JWT and ownership; DB sessions run as the `authenticated` role with `request.jwt.claims`, so **Row Level Security** enforces ownership in PostgreSQL as a second layer. Admins never get patient-record access (admin APIs return aggregates only). |
+| Authorisation | Every protected endpoint verifies the JWT and ownership; DB sessions run as the `authenticated` role with `request.jwt.claims`, so **Row Level Security** enforces ownership in PostgreSQL as a second layer. Family profiles and their reports remain private to the owning account; a family profile is not a separate login. Admins never get patient-record access (admin APIs return aggregates only). |
 | Storage | Private Supabase bucket (owner-folder storage policies) or local Fernet-encrypted files; downloads only via short-lived (5 min) signed links bound to the owner. |
 | Uploads | Magic-byte type detection (extension/MIME not trusted), size and page limits, password-protected/corrupt PDF rejection, decompression-bomb guard, sanitised display names. |
 | Internal APIs | n8n ↔ backend calls require HMAC-SHA256 signatures (timestamped, 5-min skew) or the shared bearer secret; only opaque job/source IDs are exchanged. n8n is bound to localhost and stores no successful execution data. |
@@ -20,13 +20,15 @@
 | Data minimisation | Identifier lines (name, phone, address, IDs, referring doctor) are never extracted as data and are redacted from stored page text; intermediate pipeline data is dropped after completion; precise location is coarsened to ~100 m, used once and never stored; maps queries never include medical data. |
 | External AI | Only de-identified structured findings and public evidence passages are sent (never the file, OCR text, names or contacts). Review the provider's terms before enabling `AI_PROVIDER=gemini` or `anthropic`. **Gemini API free tier: Google may use prompts to improve its products — use a billing-enabled (paid tier) project for anything other than synthetic data.** |
 | Secrets | Server-only env vars; browser config is limited to `NEXT_PUBLIC_*` and `/api/v1/config/public`. Startup validation refuses unsafe production configurations (demo mode, default JWT secret, insecure cookies, missing storage key, hashing embedder). |
-| Deletion | Report deletion and "delete all medical data" hard-delete DB rows and files immediately; account deletion also deletes the auth user. |
+| Deletion | Report deletion and "delete all medical data" hard-delete DB rows and files immediately; deleting all medical data also deletes family profiles, care requests, nutrition goals, wellness logs and the membership preview tier. Archiving a family profile preserves its linked report history; account deletion also deletes the auth user. |
 
 ## Retention policy (prototype)
 
 | Data | Retention |
 |---|---|
 | Uploaded reports, extracted results, analyses | Until the user deletes them or their account |
+| Family profiles | Until the user deletes all medical data or deletes their account; archiving hides a profile from new uploads but retains its details and report links |
+| Care requests, nutrition goals and wellness logs | Until the user deletes all medical data or deletes their account |
 | Raw extracted rows on completed jobs | Kept with the job (needed to re-run analysis after a context update); deleted with the report |
 | Location | Not stored |
 | Audit events | Retained; contain no medical content; user id nulled on account deletion |

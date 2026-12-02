@@ -165,6 +165,44 @@ def web_pages(spec: SourceSpec, catalog: Catalog, fetcher: PoliteFetcher) -> Ite
         )
 
 
+def pdf_documents(spec: SourceSpec, catalog: Catalog, fetcher: PoliteFetcher) -> Iterator[FetchedDocument]:
+    """Fetch a curated list of official PDFs and preserve their page boundaries for chunking."""
+    max_bytes = int(spec.config.get("max_bytes", 25_000_000))
+    for item in spec.config.get("urls", []):
+        url = item["url"]
+        prefixes = tuple(spec.config.get("allowed_url_prefixes", []))
+        if prefixes and not url.startswith(prefixes):
+            raise ValueError(f"PDF URL outside approved prefixes: {url}")
+        resp = fetcher.get(url)
+        if len(resp.content) > max_bytes:
+            log.warning("official guideline PDF exceeds configured size limit", fields={"url": url, "bytes": len(resp.content)})
+            continue
+        try:
+            doc = pymupdf.open(stream=resp.content, filetype="pdf")
+            try:
+                sections = [
+                    Section(f"Page {index}", page.get_text("text", sort=True).strip())
+                    for index, page in enumerate(doc, start=1)
+                    if page.get_text("text", sort=True).strip()
+                ]
+            finally:
+                doc.close()
+        except Exception as exc:
+            log.warning("official guideline PDF could not be extracted", fields={"url": url, "error": type(exc).__name__})
+            continue
+        if not sections:
+            log.warning("official guideline PDF had no extractable text", fields={"url": url})
+            continue
+        yield FetchedDocument(
+            source_id=spec.id,
+            external_id=url,
+            title=item["title"],
+            url=url,
+            sections=sections,
+            raw_metadata={"document_type": "ICMR Standard Treatment Workflow", "reproduction_policy": "ICMR copyright policy"},
+        )
+
+
 def local_documents(spec: SourceSpec, catalog: Catalog, fetcher: PoliteFetcher | None = None) -> Iterator[FetchedDocument]:
     """Documents placed in the knowledge base with a ``.meta.yaml`` sidecar declaring provenance."""
     base = get_settings().knowledge_base_dir
@@ -218,5 +256,7 @@ CONNECTORS = {
     "medlineplus_lab_tests": medlineplus_lab_tests,
     "medlineplus_health_topics": medlineplus_health_topics,
     "who_fact_sheets": web_pages,
+    "icmr_standard_treatment_workflows": pdf_documents,
+    "indian_official_guidelines": local_documents,
     "local_reviewed_documents": local_documents,
 }

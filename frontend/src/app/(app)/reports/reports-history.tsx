@@ -43,6 +43,7 @@ function typeKey(t: string | null): KnownType {
 
 export function ReportsHistory() {
   const t = useTranslations("history");
+  const tf = useTranslations("profile.family");
   const tc = useTranslations("common");
   const locale = useLocale();
   const router = useRouter();
@@ -57,12 +58,18 @@ export function ReportsHistory() {
   const status = params.get("status") ?? "";
   const dateFrom = params.get("from") ?? "";
   const dateTo = params.get("to") ?? "";
+  const memberId = params.get("member") ?? "";
+  const isSelfFilter = memberId === "self";
   const sortParam = params.get("sort") as ReportSort | null;
   const sort: ReportSort = sortParam && SORTS.includes(sortParam) ? sortParam : "created_desc";
   const page = Math.max(1, Number(params.get("page") ?? "1") || 1);
   const [showFilters, setShowFilters] = useState(Boolean(reportType || status || dateFrom || dateTo));
   const [toDelete, setToDelete] = useState<Report | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  const familyMembersQuery = useQuery({
+    queryKey: ["familyMembers", true],
+    queryFn: () => api.familyMembers(true),
+  });
 
   function updateParams(patch: Record<string, string | null>, resetPage = true) {
     const next = new URLSearchParams(params.toString());
@@ -78,7 +85,7 @@ export function ReportsHistory() {
 
   const effectiveQ = debouncedQ;
   const query = useQuery({
-    queryKey: ["reports", { q: effectiveQ, reportType, status, dateFrom, dateTo, sort, page }],
+    queryKey: ["reports", { q: effectiveQ, reportType, status, dateFrom, dateTo, memberId, sort, page }],
     queryFn: () =>
       api.reports({
         q: effectiveQ || undefined,
@@ -86,6 +93,8 @@ export function ReportsHistory() {
         status: status || undefined,
         date_from: dateFrom || undefined,
         date_to: dateTo || undefined,
+        family_member_id: memberId && !isSelfFilter ? memberId : undefined,
+        subject_is_account_holder: isSelfFilter ? true : undefined,
         sort,
         page,
         page_size: PAGE_SIZE,
@@ -115,7 +124,7 @@ export function ReportsHistory() {
 
   const data = query.data;
   const pages = data ? Math.max(1, Math.ceil(data.total / PAGE_SIZE)) : 1;
-  const hasFilters = Boolean(effectiveQ || reportType || status || dateFrom || dateTo);
+  const hasFilters = Boolean(effectiveQ || reportType || status || dateFrom || dateTo || memberId);
 
   return (
     <div className="space-y-6">
@@ -134,6 +143,27 @@ export function ReportsHistory() {
       <p className="sr-only" aria-live="polite">
         {announcement}
       </p>
+
+      {familyMembersQuery.data?.length ? (
+        <div className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-4 shadow-soft sm:flex-row sm:items-center sm:justify-between">
+          <Label htmlFor="family-report-filter" className="text-sm font-medium">{t("familyFilterLabel")}</Label>
+          <NativeSelect
+            id="family-report-filter"
+            value={memberId}
+            onChange={(e) => updateParams({ member: e.target.value || null })}
+            className="w-full sm:max-w-sm"
+            data-testid="family-report-filter"
+          >
+            <option value="">{t("allFamilyReports")}</option>
+            <option value="self">{t("myReports")}</option>
+            {familyMembersQuery.data.map((member) => (
+              <option key={member.id} value={member.id}>
+                {member.display_name}{member.is_archived ? ` · ${tf("archivedBadge")}` : ""}
+              </option>
+            ))}
+          </NativeSelect>
+        </div>
+      ) : null}
 
       <search className="block space-y-3 rounded-2xl border border-border bg-card p-4 shadow-soft">
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -277,6 +307,7 @@ export function ReportsHistory() {
                         .filter(Boolean)
                         .join(" · ")}
                     </p>
+                    {r.family_member_name ? <p className="text-sm font-medium text-primary">{t("forMember", { name: r.family_member_name })}</p> : null}
                     <div className="flex flex-wrap gap-2">
                       <ReportStatusBadge status={r.status} />
                       {r.urgency_level ? <UrgencyBadge urgency={r.urgency_level} /> : null}

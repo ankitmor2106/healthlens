@@ -18,7 +18,7 @@ from app.core.config import get_settings
 from app.core.db import user_session
 from app.core.errors import AppError, NotFoundError, ValidationFailed
 from app.document_intelligence.validation import safe_display_name, validate_upload
-from app.models.tables import Consent, Report, ReportAnalysis, ReportAnalysisJob
+from app.models.tables import Consent, FamilyMember, Report, ReportAnalysis, ReportAnalysisJob
 from app.schemas.api import JobOut, Page, ReportContextUpdate, ReportOut, UploadResponse
 from app.security.auth import CurrentUser, get_current_user
 from app.services import audit
@@ -93,6 +93,7 @@ def _latest_analysis(s: Session, report_id: uuid.UUID) -> ReportAnalysis | None:
 def report_out(s: Session, r: Report, include_job: bool = True) -> ReportOut:
     analysis = _latest_analysis(s, r.id)
     job = _latest_job(s, r.id) if include_job else None
+    family_member = s.get(FamilyMember, r.family_member_id) if r.family_member_id else None
     return ReportOut(
         id=str(r.id),
         display_name=r.display_name,
@@ -107,6 +108,8 @@ def report_out(s: Session, r: Report, include_job: bool = True) -> ReportOut:
         status=r.status,
         is_demo=r.is_demo,
         created_at=r.created_at,
+        family_member_id=str(r.family_member_id) if r.family_member_id else None,
+        family_member_name=family_member.display_name if family_member else None,
         urgency_level=analysis.urgency_level if analysis else (job.preliminary_urgency if job else None),
         latest_job=job_out(job) if job else None,
     )
@@ -127,6 +130,7 @@ async def upload_report(
     upload_source: Literal["file", "camera"] = Form("file"),
     consent_medical_processing: bool = Form(...),
     subject_is_account_holder: bool = Form(True),
+    family_member_id: uuid.UUID | None = Form(None),
     user: CurrentUser = Depends(get_current_user),
 ) -> UploadResponse:
     settings = get_settings()
@@ -136,8 +140,25 @@ async def upload_report(
     validated = validate_upload(data, file.content_type)
     display = safe_display_name(file.filename, f"report-{datetime.now(UTC):%Y%m%d}.{validated.extension}")
     with user_session(user.id) as s:
+        family_member = None
+        if family_member_id is not None:
+            family_member = s.execute(
+                select(FamilyMember).where(
+                    FamilyMember.id == family_member_id,
+                    FamilyMember.user_id == user.id,
+                    FamilyMember.is_archived.is_(False),
+                )
+            ).scalar_one_or_none()
+            if family_member is None:
+                raise NotFoundError("Family member not found.")
         s.add(Consent(user_id=user.id, consent_type="medical_data_processing", version="2026-11", granted=True))
-        existing = s.execute(select(Report).where(Report.user_id == user.id, Report.sha256 == validated.sha256)).scalar_one_or_none()
+        duplicate_stmt = select(Report).where(Report.user_id == user.id, Report.sha256 == validated.sha256)
+        duplicate_stmt = duplicate_stmt.where(
+            Report.family_member_id == family_member_id
+            if family_member_id is not None
+            else Report.family_member_id.is_(None)
+        )
+        existing = s.execute(duplicate_stmt).scalar_one_or_none()
         if existing is not None:
             job = _latest_job(s, existing.id)
             audit.record(
@@ -156,11 +177,15 @@ async def upload_report(
             mime_type=validated.mime_type,
             file_size_bytes=validated.size_bytes,
             sha256=validated.sha256,
+            family_member_id=family_member_id,
             page_count=validated.page_count,
             upload_source=upload_source,
             status="uploaded",
             is_demo=settings.demo_mode,
-            context={"subject_is_account_holder": subject_is_account_holder, "upload_warnings": validated.warnings},
+            context={
+                "subject_is_account_holder": subject_is_account_holder and family_member is None,
+                "upload_warnings": validated.warnings,
+            },
         )
         s.add(report)
         s.flush()
@@ -191,9 +216,28 @@ def list_reports(
     date_from: date | None = None,
     date_to: date | None = None,
     sort: Literal["created_desc", "created_asc", "report_date_desc"] = "created_desc",
+    family_member_id: uuid.UUID | None = None,
+    subject_is_account_holder: bool | None = Query(None),
 ) -> Page[ReportOut]:
     with user_session(user.id) as s:
         stmt = select(Report).where(Report.user_id == user.id)
+        if family_member_id is not None and subject_is_account_holder is not None:
+            raise ValidationFailed("Choose either a family member or the account holder.")
+        if family_member_id is not None:
+            stmt = stmt.where(Report.family_member_id == family_member_id)
+        elif subject_is_account_holder is True:
+            stmt = stmt.where(
+                Report.family_member_id.is_(None),
+                or_(
+                    Report.context["subject_is_account_holder"].astext.is_(None),
+                    Report.context["subject_is_account_holder"].astext == "true",
+                ),
+            )
+        elif subject_is_account_holder is False:
+            stmt = stmt.where(
+                Report.family_member_id.is_(None),
+                Report.context["subject_is_account_holder"].astext == "false",
+            )
         if q:
             like = f"%{q.replace('%', '').replace('_', '')}%"
             stmt = stmt.where(or_(Report.display_name.ilike(like), Report.lab_name.ilike(like)))
@@ -271,6 +315,7 @@ def reanalyze(report_id: uuid.UUID, user: CurrentUser = Depends(get_current_user
 def get_analysis(report_id: uuid.UUID, user: CurrentUser = Depends(get_current_user)) -> dict[str, Any]:
     with user_session(user.id) as s:
         report = get_owned_report(s, user, report_id)
+        family_member = s.get(FamilyMember, report.family_member_id) if report.family_member_id else None
         analysis = _latest_analysis(s, report.id)
         job = _latest_job(s, report.id)
         if analysis is None:
@@ -294,6 +339,7 @@ def get_analysis(report_id: uuid.UUID, user: CurrentUser = Depends(get_current_u
         return {
             "id": str(analysis.id),
             "report_id": str(report.id),
+            "family_member_name": family_member.display_name if family_member else None,
             "version": analysis.version,
             "status": analysis.status,
             "urgency_level": analysis.urgency_level,

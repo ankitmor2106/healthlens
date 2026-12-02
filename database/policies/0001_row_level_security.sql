@@ -12,9 +12,9 @@ do $$
 declare
   t text;
   owned_tables text[] := array[
-    'user_preferences', 'consents', 'reports', 'report_pages', 'extracted_test_results',
+    'user_preferences', 'consents', 'family_members', 'reports', 'report_pages', 'extracted_test_results',
     'report_analysis_jobs', 'report_analyses', 'analysis_findings', 'analysis_citations',
-    'clinical_rule_evaluations', 'user_feedback'
+    'clinical_rule_evaluations', 'user_feedback', 'user_memberships', 'care_requests', 'care_plans', 'wellness_logs'
   ];
 begin
   foreach t in array owned_tables loop

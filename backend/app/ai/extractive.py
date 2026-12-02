@@ -21,7 +21,7 @@ from app.ai.schemas import (
     TestExplanation,
 )
 
-_SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9“\"(])")
+_SENT_SPLIT = re.compile(r"(?<=[.!?।॥])\s+(?=\S)")
 _STOP = set(
     [
         "a",
@@ -106,8 +106,13 @@ TEMPLATES = {
         "q_meds": "Could any of my current medicines affect these results?",
         "high": "high",
         "low": "low",
-        "limit_extractive": "These explanations were assembled from approved source passages without an AI language model (demonstration mode). They are general information, not a personal medical interpretation.",
+        "limit_extractive": "These explanations were assembled from listed source passages without an AI language model (demonstration mode). They are general information, not a personal medical interpretation.",
         "limit_no_evidence": "No supporting source passage was found for: {names}.",
+        "document_summary": "This document contains no recognized results from the laboratory panels this prototype assesses. The report text records: {text}",
+        "document_plain": "The statements above summarize text read from the uploaded report. General medical context and follow-up information are included only when a retrieved source supports them.",
+        "document_limit": "The report is stored and its readable text is summarized, but this prototype has not assessed its clinical urgency or made a diagnosis for this document type.",
+        "document_question": "Which parts of this report need follow-up with my healthcare professional?",
+        "document_no_text": "No readable report text could be summarized from the extracted pages.",
     },
     "hi": {
         "summary_counts": "इस रिपोर्ट में {n} सत्यापित परिणाम हैं: {cats}।",
@@ -129,8 +134,13 @@ TEMPLATES = {
         "q_meds": "क्या मेरी वर्तमान दवाएँ इन परिणामों को प्रभावित कर सकती हैं?",
         "high": "अधिक",
         "low": "कम",
-        "limit_extractive": "ये व्याख्याएँ स्वीकृत स्रोतों के अंशों से बिना AI भाषा मॉडल के तैयार की गई हैं (प्रदर्शन मोड)। यह सामान्य जानकारी है, व्यक्तिगत चिकित्सा व्याख्या नहीं। स्रोत उद्धरण अंग्रेज़ी में हैं।",
+        "limit_extractive": "ये व्याख्याएँ सूचीबद्ध स्रोतों के अंशों से बिना AI भाषा मॉडल के तैयार की गई हैं (प्रदर्शन मोड)। यह सामान्य जानकारी है, व्यक्तिगत चिकित्सा व्याख्या नहीं। स्रोत उद्धरण अंग्रेज़ी में हैं।",
         "limit_no_evidence": "इनके लिए कोई सहायक स्रोत अंश नहीं मिला: {names}।",
+        "document_summary": "इस दस्तावेज़ में इस प्रोटोटाइप द्वारा आकलित प्रयोगशाला जाँचों के पहचाने गए परिणाम नहीं हैं। रिपोर्ट के पाठ में यह दर्ज है: {text}",
+        "document_plain": "ऊपर के कथन अपलोड की गई रिपोर्ट के पढ़े गए पाठ का सार हैं। सामान्य चिकित्सा संदर्भ और आगे की जानकारी तभी दी गई है जब कोई प्राप्त स्रोत उसका समर्थन करता है।",
+        "document_limit": "रिपोर्ट सहेजी गई है और उसके पढ़े जा सकने वाले पाठ का सार दिया गया है, लेकिन इस दस्तावेज़ प्रकार की चिकित्सकीय तात्कालिकता का आकलन या निदान नहीं किया गया है।",
+        "document_question": "इस रिपोर्ट के किन हिस्सों पर मुझे अपने स्वास्थ्य विशेषज्ञ से आगे चर्चा करनी चाहिए?",
+        "document_no_text": "निकाले गए पृष्ठों से पढ़ा जा सकने वाला रिपोर्ट पाठ सारांशित नहीं किया जा सका।",
     },
 }
 
@@ -153,7 +163,7 @@ def sentences(text: str) -> list[str]:
         for s in _SENT_SPLIT.split(para):
             s = s.strip()
             # Skip questions, list introductions ("...may mean you have:") and fragments.
-            if 30 <= len(s) <= 320 and not s.endswith(("?", ":")) and s[0].isupper():
+            if 30 <= len(s) <= 320 and not s.endswith(("?", ":")) and any(ch.isalpha() for ch in s[:5]):
                 out.append(s)
     return out
 
@@ -207,6 +217,7 @@ def compose(
     excluded_count: int,
     missing_information: list[str],
     language: str,
+    document_text: str | None = None,
 ) -> InterpretationDraft:
     t = TEMPLATES.get(language, TEMPLATES["en"])
     used: set[str] = set()
@@ -223,15 +234,23 @@ def compose(
         return t["source_says"].format(org=item.organization, sentence=sentence)
 
     abnormal = [f for f in findings if f["comparison"] in ("above_range", "below_range")]
-    cats = ", ".join(report_categories) or "-"
-    summary = t["summary_counts"].format(n=len(findings), cats=cats) + " "
-    summary += (
-        t["summary_abnormal"].format(k=len(abnormal), names=", ".join(f["test"] for f in abnormal)) if abnormal else t["summary_normal"]
-    )
-    if excluded_count:
-        summary += " " + t["summary_excluded"].format(x=excluded_count)
-
-    plain = t["plain_intro"]
+    document_only = not findings
+    if document_only:
+        snippets = sentences(document_text or "")
+        snippet_text = " ".join(snippets[:3])[:680]
+        if not snippet_text:
+            snippet_text = t["document_no_text"]
+        summary = t["document_summary"].format(text=snippet_text)
+        plain = t["document_plain"]
+    else:
+        cats = ", ".join(report_categories) or "-"
+        summary = t["summary_counts"].format(n=len(findings), cats=cats) + " "
+        summary += (
+            t["summary_abnormal"].format(k=len(abnormal), names=", ".join(f["test"] for f in abnormal)) if abnormal else t["summary_normal"]
+        )
+        if excluded_count:
+            summary += " " + t["summary_excluded"].format(x=excluded_count)
+        plain = t["plain_intro"]
     cat_items = ev_for("category:")
     intro = best_sentence(cat_items, [c for c in report_categories], ["used to", "measures", "checks", "help"], used)
     if intro:
@@ -325,6 +344,21 @@ def compose(
             break
         follow_up.append(Guidance(text=cite(pick[1], pick[0]), evidence_ids=[pick[1].key]))
 
+    if document_only:
+        context_items = ev_for("document:")
+        context_terms = sorted(_words(document_text or ""))[:24]
+        for _ in range(2):
+            pick = best_sentence(
+                context_items,
+                context_terms,
+                ["follow", "assessment", "after", "care", "review", "management", "risk"],
+                used,
+                allow_no_term=True,
+            )
+            if not pick:
+                break
+            follow_up.append(Guidance(text=cite(pick[1], pick[0]), evidence_ids=[pick[1].key]))
+
     education: list[EducationItem] = []
     edu_items = [e for e in evidence if any(q.startswith("education:") for q in e.query_ids)]
     edu_cues = {
@@ -352,9 +386,14 @@ def compose(
     for f in abnormal[:3]:
         direction = t["high"] if f["comparison"] == "above_range" else t["low"]
         questions.append(t["q_cause"].format(name=f["test"], direction=direction))
-    questions += [t["q_repeat"], t["q_lifestyle"], t["q_meds"]]
+    if document_only:
+        questions = [t["document_question"]]
+    else:
+        questions += [t["q_repeat"], t["q_lifestyle"], t["q_meds"]]
 
     limitations = [t["limit_extractive"]]
+    if document_only:
+        limitations.append(t["document_limit"])
     if no_evidence:
         limitations.append(t["limit_no_evidence"].format(names=", ".join(no_evidence)))
 

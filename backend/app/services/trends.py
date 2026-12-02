@@ -10,7 +10,7 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.orm import Session
 
 from app.clinical_engine.catalog import get_catalog
@@ -18,15 +18,34 @@ from app.clinical_engine.units import display_unit
 from app.models.tables import ExtractedTestResult, Report
 
 
-def trend_series(session: Session, user_id: uuid.UUID, analyte: str | None = None, language: str = "en") -> dict[str, Any]:
+def trend_series(
+    session: Session,
+    user_id: uuid.UUID,
+    analyte: str | None = None,
+    language: str = "en",
+    family_member_id: uuid.UUID | None = None,
+) -> dict[str, Any]:
     catalog = get_catalog()
+    subject_filter = (
+        Report.family_member_id == family_member_id
+        if family_member_id is not None
+        else and_(
+            Report.family_member_id.is_(None),
+            or_(
+                Report.context["subject_is_account_holder"].astext.is_(None),
+                Report.context["subject_is_account_holder"].astext == "true",
+            ),
+        )
+    )
     q = (
         select(ExtractedTestResult, Report.report_date, Report.created_at, Report.display_name)
         .join(Report, Report.id == ExtractedTestResult.report_id)
         .where(
+            Report.user_id == user_id,
             ExtractedTestResult.user_id == user_id,
             ExtractedTestResult.analyte_code.is_not(None),
             ExtractedTestResult.is_calculated.is_(False),
+            subject_filter,
         )
     )
     if analyte:

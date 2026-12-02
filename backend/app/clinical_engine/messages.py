@@ -34,8 +34,8 @@ _MESSAGES: dict[str, dict[str, str]] = {
         "hi": "{count} महत्वपूर्ण मान की पुष्टि नहीं हो सकी। कृपया इन्हें अपनी छपी हुई रिपोर्ट से मिलाएँ।",
     },
     "unsupported_report": {
-        "en": "This report does not contain test results that this prototype supports (CBC, lipid profile, glucose/HbA1c, liver, kidney or thyroid tests).",
-        "hi": "इस रिपोर्ट में ऐसे परीक्षण परिणाम नहीं हैं जिनका यह प्रोटोटाइप समर्थन करता है (CBC, लिपिड प्रोफ़ाइल, ग्लूकोज़/HbA1c, लिवर, किडनी या थायरॉइड टेस्ट)।",
+        "en": "No supported laboratory results were recognized for the automated urgency check. The report text may still be summarized below, but this check covers only selected CBC, lipid, glucose/HbA1c, liver, kidney and thyroid results and does not assess incident reports or vital signs alone.",
+        "hi": "स्वचालित तात्कालिकता जाँच के लिए समर्थित प्रयोगशाला परिणाम पहचाने नहीं गए। नीचे रिपोर्ट के पाठ का सारांश फिर भी दिया जा सकता है, लेकिन यह जाँच केवल चुनिंदा CBC, लिपिड, ग्लूकोज़/HbA1c, लिवर, किडनी और थायरॉइड परिणामों को कवर करती है; घटना रिपोर्ट या केवल vital signs का आकलन नहीं करती।",
     },
     "low_verification": {
         "en": "Too many values could not be verified for a reliable assessment. A clearer copy of the report would help.",
@@ -78,8 +78,8 @@ _MESSAGES: dict[str, dict[str, str]] = {
         "hi": "वर्तमान लक्षणों का आकलन नहीं किया गया है। यदि आप अस्वस्थ महसूस करते हैं तो सामान्य दिखने वाली रिपोर्ट आपात स्थिति को खारिज नहीं करती।",
     },
     "demo_rules_limitation": {
-        "en": "Urgency is assessed with synthetic demonstration rules that have not been clinically validated. This is a research prototype, not a medical device.",
-        "hi": "तात्कालिकता का आकलन ऐसे कृत्रिम प्रदर्शन नियमों से किया गया है जिनका नैदानिक सत्यापन नहीं हुआ है। यह एक शोध प्रोटोटाइप है, चिकित्सा उपकरण नहीं।",
+        "en": "This prototype uses synthetic demonstration rules that have not been clinically validated. It is a research prototype, not a medical device.",
+        "hi": "यह प्रोटोटाइप ऐसे कृत्रिम प्रदर्शन नियमों का उपयोग करता है जिनका नैदानिक सत्यापन नहीं हुआ है। यह शोध प्रोटोटाइप है, चिकित्सा उपकरण नहीं।",
     },
 }
 

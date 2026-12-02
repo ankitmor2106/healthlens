@@ -17,6 +17,7 @@ from pydantic import ValidationError
 from app.ai import extractive
 from app.ai.prompts import (
     PROMPT_VERSION,
+    DOCUMENT_SYSTEM_PROMPT,
     SYSTEM_PROMPT,
     TRANSLATION_PROMPT_VERSION,
     TRANSLATION_SYSTEM_PROMPT,
@@ -29,6 +30,7 @@ from app.core.config import get_settings
 from app.core.errors import PermanentProcessingError, TransientProcessingError
 from app.core.logging import get_logger
 from app.schemas.domain import NormalizedResult, PatientContext, SafetyAssessment
+from app.medical_rag.text import detect_tests
 from app.verification.engine import ClaimVerifier, VerificationReport, verify_draft
 
 log = get_logger(__name__)
@@ -122,6 +124,7 @@ def interpret(
     language: str,
     catalog: Catalog,
     provider: Any,
+    document_text: str | None = None,
 ) -> InterpretationOutcome:
     settings = get_settings()
     findings, fmap = findings_payload(results, catalog)
@@ -129,6 +132,13 @@ def interpret(
     excluded = sum(1 for r in results if r.analyte_code and not r.is_trusted and not r.is_calculated)
     findings_by_sid = {f["result_id"]: f for f in findings}
     evidence_by_key = {e["key"]: {"content": e["content"], "title": e["title"], "organization": e.get("organization", ""), "tests": e.get("associated_tests", [])} for e in evidence}
+    if document_text:
+        evidence_by_key["D1"] = {
+            "content": document_text,
+            "title": "Uploaded report text",
+            "organization": "Uploaded report",
+            "tests": sorted(detect_tests(document_text, catalog)),
+        }
 
     def make_verifier() -> ClaimVerifier:
         extra = {settings.emergency_number, str(excluded)}
@@ -158,6 +168,7 @@ def interpret(
             excluded_count=excluded,
             missing_information=safety.missing_information,
             language=language,
+            document_text=document_text,
         )
         cleaned, report = verify_draft(draft, make_verifier())
         return InterpretationOutcome(
@@ -194,13 +205,15 @@ def interpret(
             safety=safety_payload,
             evidence=evidence_payload(evidence),
             excluded_count=excluded,
+            document_text=document_text,
             feedback=feedback,
         )
         draft: InterpretationDraft | None = None
         last_error = ""
         for _ in range(settings.ai_max_retries + 1):
             attempts += 1
-            result = provider.generate_json(system=SYSTEM_PROMPT, user=user, schema=INTERPRETATION_JSON_SCHEMA)
+            system_prompt = DOCUMENT_SYSTEM_PROMPT if document_text else SYSTEM_PROMPT
+            result = provider.generate_json(system=system_prompt, user=user, schema=INTERPRETATION_JSON_SCHEMA)
             usage.append(result.usage)
             model_used = result.model
             try:

@@ -10,7 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
-from app.models.tables import ExtractedTestResult, Profile, Report
+from app.models.tables import ExtractedTestResult, FamilyMember, Profile, Report
 from app.schemas.domain import NormalizedResult, PatientContext
 
 
@@ -23,23 +23,36 @@ def _age(dob: date | None, on: date | None = None) -> int | None:
 
 def build_context(session: Session, report: Report) -> PatientContext:
     profile = session.get(Profile, report.user_id)
+    family_member = (
+        session.execute(
+            select(FamilyMember).where(
+                FamilyMember.id == report.family_member_id,
+                FamilyMember.user_id == report.user_id,
+            )
+        ).scalar_one_or_none()
+        if report.family_member_id
+        else None
+    )
     ctx_data: dict[str, Any] = report.context or {}
     demographics = ctx_data.get("report_demographics") or {}
-    # The report's own printed demographics describe the person tested (who may not be the
-    # account holder); fall back to the profile when the report does not show them.
+    # The report's own printed demographics describe the person tested; otherwise use the
+    # assigned family profile, or the account profile only for the account holder.
+    subject_profile = family_member or (profile if ctx_data.get("subject_is_account_holder") is not False else None)
     age = demographics.get("age_years")
-    if age is None and profile is not None:
-        age = _age(profile.date_of_birth, report.report_date)
-    sex = demographics.get("sex") or (profile.sex if profile and profile.sex in ("male", "female") else None)
-    pregnancy = ctx_data.get("pregnancy_status") or (profile.pregnancy_status if profile else "unknown")
-    if ctx_data.get("subject_is_account_holder") is False:
-        pregnancy = ctx_data.get("pregnancy_status", "unknown")
+    if age is None and subject_profile is not None:
+        age = _age(subject_profile.date_of_birth, report.report_date)
+    sex = demographics.get("sex") or (
+        subject_profile.sex if subject_profile and subject_profile.sex in ("male", "female") else None
+    )
+    pregnancy = ctx_data.get("pregnancy_status") or (
+        subject_profile.pregnancy_status if subject_profile else "unknown"
+    )
     report_age = (date.today() - report.report_date).days if report.report_date else None
     return PatientContext(
         age_years=age,
         sex=sex,
         pregnancy_status=pregnancy or "unknown",
-        known_conditions=list(profile.known_conditions or []) if profile else [],
+        known_conditions=list(subject_profile.known_conditions or []) if subject_profile else [],
         symptoms=list(ctx_data.get("symptoms") or []),
         symptom_check_completed=bool(ctx_data.get("symptom_check_completed")),
         report_date=report.report_date,

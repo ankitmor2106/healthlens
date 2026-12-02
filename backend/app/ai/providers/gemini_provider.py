@@ -22,6 +22,15 @@ from app.core.logging import get_logger
 log = get_logger(__name__)
 
 
+THINKING_LEVELS = {
+    "low": types.ThinkingLevel.LOW,
+    "medium": types.ThinkingLevel.MEDIUM,
+    "high": types.ThinkingLevel.HIGH,
+    "xhigh": types.ThinkingLevel.XHIGH,
+    "max": types.ThinkingLevel.XHIGH,
+}
+
+
 class GeminiProvider:
     name = "gemini"
     generation_mode = "llm"
@@ -37,18 +46,24 @@ class GeminiProvider:
             http_options=types.HttpOptions(timeout=timeout_ms),
         )
         self._schema_supported = True
+        self._thinking_supported = True
+
+    def _thinking(self) -> types.ThinkingConfig | None:
+        # AI_EFFORT controls how long the model "thinks" before answering; Gemini's default is slow.
+        level = THINKING_LEVELS.get(get_settings().ai_effort)
+        return types.ThinkingConfig(thinking_level=level) if self._thinking_supported and level else None
 
     def _config(self, system: str, schema: dict[str, Any]) -> types.GenerateContentConfig:
         if self._schema_supported:
             return types.GenerateContentConfig(
                 system_instruction=system, response_mime_type="application/json", response_json_schema=schema,
-                temperature=0.2,
+                temperature=0.2, thinking_config=self._thinking(),
             )
         # Fallback when the API rejects the schema: JSON mode with the schema spelled out in the prompt;
         # the output is still validated against the Pydantic model by the interpreter.
         return types.GenerateContentConfig(
             system_instruction=f"{system}\n\nThe JSON object must conform to this JSON Schema:\n{json.dumps(schema)}",
-            response_mime_type="application/json", temperature=0.2,
+            response_mime_type="application/json", temperature=0.2, thinking_config=self._thinking(),
         )
 
     def _call(self, model: str, system: str, user: str, schema: dict[str, Any]) -> Any:
@@ -58,6 +73,10 @@ class GeminiProvider:
             except errors.ClientError as exc:
                 code = getattr(exc, "code", None)
                 message = str(getattr(exc, "message", "") or exc).lower()
+                if code == 400 and self._thinking_supported and "thinking" in message:
+                    log.warning("gemini model does not accept a thinking level; retrying without it")
+                    self._thinking_supported = False
+                    continue
                 if code == 400 and self._schema_supported and "schema" in message:
                     log.warning("gemini rejected response schema; retrying in JSON mode")
                     self._schema_supported = False

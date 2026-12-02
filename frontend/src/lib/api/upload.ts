@@ -5,6 +5,7 @@ export interface UploadOptions {
   file: File;
   uploadSource: "file" | "camera";
   subjectIsAccountHolder: boolean;
+  familyMemberId?: string | null;
   consentMedicalProcessing: boolean;
   onProgress?: (fraction: number) => void;
   signal?: AbortSignal;
@@ -68,6 +69,7 @@ function sendOnce(opts: UploadOptions): Promise<UploadResult> {
     form.append("upload_source", opts.uploadSource);
     form.append("consent_medical_processing", String(opts.consentMedicalProcessing));
     form.append("subject_is_account_holder", String(opts.subjectIsAccountHolder));
+    if (opts.familyMemberId) form.append("family_member_id", opts.familyMemberId);
     xhr.send(form);
   });
 }

@@ -2,8 +2,10 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { useQuery } from "@tanstack/react-query";
 import { Camera, CheckCircle2, FileText, FileUp, Info, Lock, UploadCloud, X } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -11,9 +13,10 @@ import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { NativeSelect } from "@/components/ui/native-select";
 import { FieldMessage } from "@/components/common/form-error";
 import { ApiError, isApiError } from "@/lib/api/client";
+import { api } from "@/lib/api/endpoints";
 import type { PublicConfig } from "@/lib/api/types";
 import { uploadReport } from "@/lib/api/upload";
 import { formatBytes } from "@/lib/format";
@@ -41,6 +44,7 @@ function isKnownUploadError(code: string): code is KnownUploadError {
 
 export function UploadForm({ config }: { config: PublicConfig | undefined }) {
   const t = useTranslations("upload");
+  const tf = useTranslations("profile.family");
   const locale = useLocale();
   const router = useRouter();
   const ids = useId();
@@ -51,7 +55,7 @@ export function UploadForm({ config }: { config: PublicConfig | undefined }) {
   const [file, setFile] = useState<File | null>(null);
   const [source, setSource] = useState<Source>("file");
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [subject, setSubject] = useState<"me" | "other">("me");
+  const [subject, setSubject] = useState("me");
   const [consent, setConsent] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [fileError, setFileError] = useState<string | null>(null);
@@ -59,6 +63,10 @@ export function UploadForm({ config }: { config: PublicConfig | undefined }) {
   const [submitError, setSubmitError] = useState<unknown>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [duplicate, setDuplicate] = useState(false);
+  const familyMembers = useQuery({
+    queryKey: ["familyMembers"],
+    queryFn: () => api.familyMembers(),
+  });
 
   const maxBytes = config?.max_upload_bytes ?? 10 * 1024 * 1024;
   const maxPages = config?.max_pdf_pages ?? 20;
@@ -140,6 +148,7 @@ export function UploadForm({ config }: { config: PublicConfig | undefined }) {
         file,
         uploadSource: source,
         subjectIsAccountHolder: subject === "me",
+        familyMemberId: subject !== "me" && subject !== "other" ? subject : null,
         consentMedicalProcessing: true,
         onProgress: (f) => setProgress(Math.round(f * 100)),
         signal: controller.signal,
@@ -276,30 +285,34 @@ export function UploadForm({ config }: { config: PublicConfig | undefined }) {
       </Card>
 
       <Card className="space-y-6 p-5 sm:p-6">
-        <fieldset>
-          <legend className="text-base font-semibold">{t("subjectLegend")}</legend>
-          <RadioGroup value={subject} onValueChange={(v) => setSubject(v as "me" | "other")} className="mt-3 gap-2">
-            {(
-              [
-                ["me", t("subjectMe")],
-                ["other", t("subjectOther")],
-              ] as const
-            ).map(([value, label]) => (
-              <div key={value} className="flex min-h-11 items-center gap-3 rounded-xl border border-border px-3.5 py-2.5 has-[button[data-state=checked]]:border-brand has-[button[data-state=checked]]:bg-primary-soft">
-                <RadioGroupItem value={value} id={`${ids}-subject-${value}`} data-testid={`subject-${value}`} />
-                <Label htmlFor={`${ids}-subject-${value}`} className="flex-1 cursor-pointer font-normal">
-                  {label}
-                </Label>
-              </div>
+        <div className="space-y-2">
+          <Label htmlFor={`${ids}-subject`}>{t("subjectLegend")}</Label>
+          <NativeSelect id={`${ids}-subject`} value={subject} onChange={(e) => setSubject(e.target.value)} data-testid="report-subject">
+            <option value="me">{t("subjectMe")}</option>
+            {(familyMembers.data ?? []).map((member) => (
+              <option key={member.id} value={member.id}>
+                {member.display_name} · {tf(`relationships.${member.relationship}`)}
+              </option>
             ))}
-          </RadioGroup>
+            <option value="other">{t("subjectOther")}</option>
+          </NativeSelect>
+          {familyMembers.data?.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              {t("noFamilyProfiles")} <Link href="/profile" className="font-medium text-primary underline-offset-4 hover:underline">{t("addFamilyProfile")}</Link>
+            </p>
+          ) : null}
           {subject === "other" ? (
-            <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
+            <p className="flex items-start gap-2 text-sm text-muted-foreground">
               <Info className="mt-0.5 size-4 shrink-0 text-info" aria-hidden />
               {t("subjectOtherNote")}
             </p>
+          ) : subject !== "me" ? (
+            <p className="flex items-start gap-2 text-sm text-muted-foreground">
+              <Info className="mt-0.5 size-4 shrink-0 text-info" aria-hidden />
+              {t("subjectFamilyNote")}
+            </p>
           ) : null}
-        </fieldset>
+        </div>
 
         <div className="space-y-1.5">
           <div className="flex items-start gap-3">

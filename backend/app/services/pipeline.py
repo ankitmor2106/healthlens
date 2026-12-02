@@ -24,6 +24,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.orm.attributes import flag_modified
 
 from app.ai.interpreter import interpret
+from app.ai.providers import ExtractiveProvider
 from app.ai.providers import get_provider
 from app.ai.schemas import InterpretationDraft
 from app.clinical_engine.catalog import get_catalog
@@ -34,8 +35,9 @@ from app.core.db import service_session
 from app.core.errors import PermanentProcessingError, TransientProcessingError
 from app.core.logging import get_logger
 from app.document_intelligence.pipeline import extract_document, verify_extraction
+from app.document_intelligence.lab_parser import redact_identifiers
 from app.education.engine import build_education
-from app.medical_rag.query_builder import build_queries
+from app.medical_rag.query_builder import build_document_queries, build_queries
 from app.medical_rag.retrieval import retrieve
 from app.medical_rag.store import knowledge_version
 from app.models.tables import (
@@ -104,6 +106,26 @@ def _set_output(job: ReportAnalysisJob, key: str, value: Any) -> None:
 def _language(s: Session, user_id: uuid.UUID) -> str:
     pref = s.get(UserPreferences, user_id)
     return pref.language if pref else "en"
+
+
+def _report_text(s: Session, report_id: uuid.UUID) -> str:
+    pages = s.execute(
+        select(ReportPage.text_content)
+        .where(ReportPage.report_id == report_id)
+        .order_by(ReportPage.page_number)
+    ).scalars().all()
+    return redact_identifiers("\n\n".join(p or "" for p in pages))
+
+
+def _has_ai_processing_consent(s: Session, user_id: uuid.UUID) -> bool:
+    return bool(
+        s.execute(
+            select(Consent.granted)
+            .where(Consent.user_id == user_id, Consent.consent_type == "ai_processing")
+            .order_by(Consent.created_at.desc())
+            .limit(1)
+        ).scalar_one_or_none()
+    )
 
 
 # ---------------------------------------------------------------------------------------
@@ -320,9 +342,19 @@ def stage_retrieve(s: Session, job: ReportAnalysisJob, report: Report) -> None:
     results = load_results(s, report.id)
     catalog = get_catalog()
     if report.report_type in ("unsupported", "unknown") or not any(r.is_trusted and r.analyte_code for r in results):
-        _set_output(job, "retrieval", {"evidence": [], "queries": [], "status": "skipped_no_supported_results"})
-        return
-    queries = build_queries(results, catalog)
+        page_texts = list(
+            s.execute(
+                select(ReportPage.text_content)
+                .where(ReportPage.report_id == report.id)
+                .order_by(ReportPage.page_number)
+            ).scalars().all()
+        )
+        queries = build_document_queries([p or "" for p in page_texts])
+        if not queries:
+            _set_output(job, "retrieval", {"evidence": [], "queries": [], "status": "skipped_no_safe_document_context"})
+            return
+    else:
+        queries = build_queries(results, catalog)
     pool: dict[str, dict[str, Any]] = {}
     stats = []
     kb_version = knowledge_version(s)
@@ -375,6 +407,9 @@ def stage_interpret(s: Session, job: ReportAnalysisJob, report: Report) -> None:
     normalize_out = (job.stage_outputs or {}).get("normalize", {})
     lang = _language(s, report.user_id)
     provider = get_provider()
+    document_text = _report_text(s, report.id)
+    if provider.generation_mode != "extractive" and not _has_ai_processing_consent(s, report.user_id):
+        provider = ExtractiveProvider()
     outcome = interpret(
         results=results,
         context=ctx,
@@ -387,6 +422,7 @@ def stage_interpret(s: Session, job: ReportAnalysisJob, report: Report) -> None:
         language=lang,
         catalog=get_catalog(),
         provider=provider,
+        document_text=document_text,
     )
     _set_output(
         job,
@@ -442,6 +478,16 @@ def stage_verify_claims(s: Session, job: ReportAnalysisJob, report: Report) -> N
         catalog=get_catalog(),
         extra_numbers={settings.emergency_number, str(sum(1 for r in results if r.analyte_code and not r.is_trusted and not r.is_calculated))},
     )
+    document_text = _report_text(s, report.id)
+    if document_text:
+        from app.medical_rag.text import detect_tests
+
+        verifier.evidence["D1"] = {
+            "content": document_text,
+            "title": "Uploaded report text",
+            "organization": "Uploaded report",
+            "tests": sorted(detect_tests(document_text, get_catalog())),
+        }
     draft = InterpretationDraft.model_validate(out["draft"])
     cleaned, report_v = verify_draft(draft, verifier)
     first = out.get("verification", {})

@@ -25,6 +25,7 @@ export const POLL_INTERVAL_MS = 2000;
 
 export function ProcessingView({ reportId }: { reportId: string }) {
   const t = useTranslations("processing");
+  const th = useTranslations("history");
   const ts = useTranslations("stages");
   const te = useTranslations("errors");
   const router = useRouter();
@@ -127,7 +128,7 @@ export function ProcessingView({ reportId }: { reportId: string }) {
     <div className="mx-auto max-w-2xl space-y-6">
       <PageHeader
         title={t("title")}
-        description={t("subtitle")}
+        description={report.family_member_name ? `${th("forMember", { name: report.family_member_name })} · ${t("subtitle")}` : t("subtitle")}
         eyebrow={
           <span className="inline-flex items-center gap-1.5 text-muted-foreground">
             <FileText className="size-4" aria-hidden />

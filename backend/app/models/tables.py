@@ -21,9 +21,11 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    ForeignKeyConstraint,
     Integer,
     Numeric,
     Text,
+    UniqueConstraint,
     func,
 )
 from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR, UUID
@@ -104,6 +106,102 @@ class UserPreferences(Base):
     updated_at: Mapped[datetime] = _created()
 
 
+class FamilyMember(Base):
+    __tablename__ = "family_members"
+    __table_args__ = (UniqueConstraint("id", "user_id", name="family_members_id_user_id_key"),)
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("auth.users.id", ondelete="CASCADE"))
+    display_name: Mapped[str] = mapped_column(Text)
+    relationship: Mapped[str] = mapped_column(Text)
+    date_of_birth: Mapped[date | None] = mapped_column(Date)
+    sex: Mapped[str | None] = mapped_column(Text)
+    pregnancy_status: Mapped[str] = mapped_column(Text, server_default="unknown")
+    known_conditions: Mapped[list[str]] = mapped_column(ARRAY(Text), server_default="{}")
+    is_archived: Mapped[bool] = mapped_column(Boolean, server_default="false")
+    created_at: Mapped[datetime] = _created()
+    updated_at: Mapped[datetime] = _created()
+
+
+class UserMembership(Base):
+    __tablename__ = "user_memberships"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("auth.users.id", ondelete="CASCADE"), primary_key=True)
+    tier: Mapped[str] = mapped_column(Text, server_default="free")
+    created_at: Mapped[datetime] = _created()
+    updated_at: Mapped[datetime] = _created()
+
+
+class CareRequest(Base):
+    __tablename__ = "care_requests"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["family_member_id", "user_id"],
+            ["family_members.id", "family_members.user_id"],
+            name="care_requests_family_owner_fk",
+            ondelete="RESTRICT",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("auth.users.id", ondelete="CASCADE"))
+    family_member_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
+    request_type: Mapped[str] = mapped_column(Text)
+    provider_type: Mapped[str | None] = mapped_column(Text)
+    visit_mode: Mapped[str | None] = mapped_column(Text)
+    preferred_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    note: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(Text, server_default="requested")
+    created_at: Mapped[datetime] = _created()
+    updated_at: Mapped[datetime] = _created()
+
+
+class CarePlan(Base):
+    __tablename__ = "care_plans"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["family_member_id", "user_id"],
+            ["family_members.id", "family_members.user_id"],
+            name="care_plans_family_owner_fk",
+            ondelete="RESTRICT",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("auth.users.id", ondelete="CASCADE"))
+    family_member_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
+    title: Mapped[str] = mapped_column(Text)
+    focus: Mapped[str] = mapped_column(Text)
+    daily_calorie_target: Mapped[int | None] = mapped_column(Integer)
+    note: Mapped[str | None] = mapped_column(Text)
+    updated_at: Mapped[datetime] = _created()
+    created_at: Mapped[datetime] = _created()
+
+
+class WellnessLog(Base):
+    __tablename__ = "wellness_logs"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["family_member_id", "user_id"],
+            ["family_members.id", "family_members.user_id"],
+            name="wellness_logs_family_owner_fk",
+            ondelete="RESTRICT",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("auth.users.id", ondelete="CASCADE"))
+    family_member_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
+    log_date: Mapped[date] = mapped_column(Date)
+    steps: Mapped[int | None] = mapped_column(Integer)
+    sleep_minutes: Mapped[int | None] = mapped_column(Integer)
+    water_ml: Mapped[int | None] = mapped_column(Integer)
+    mood: Mapped[int | None] = mapped_column(Integer)
+    note: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = _created()
+    updated_at: Mapped[datetime] = _created()
+
+
 class Consent(Base):
     __tablename__ = "consents"
 
@@ -120,9 +218,18 @@ class Consent(Base):
 # ---------------------------------------------------------------------------------------
 class Report(Base):
     __tablename__ = "reports"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["family_member_id", "user_id"],
+            ["family_members.id", "family_members.user_id"],
+            name="reports_family_member_owner_fk",
+            ondelete="RESTRICT",
+        ),
+    )
 
     id: Mapped[uuid.UUID] = _uuid_pk()
     user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True))
+    family_member_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
     display_name: Mapped[str] = mapped_column(Text)
     storage_path: Mapped[str] = mapped_column(Text)
     mime_type: Mapped[str] = mapped_column(Text)
