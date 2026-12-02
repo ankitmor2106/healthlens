@@ -2,7 +2,7 @@
   "meta": {
     "title": "HealthLens AI",
     "titleTemplate": "{page} · HealthLens AI",
-    "description": "Understand your lab report in plain language, with evidence-backed explanations and clear next steps. Research prototype — not a medical device."
+    "description": "Understand medical reports in plain language, with evidence-backed context and questions to discuss with a doctor. Research prototype — not a medical device."
   },
   "common": {
     "appName": "HealthLens AI",
@@ -92,28 +92,28 @@
     "dark": "Dark"
   },
   "footer": {
-    "tagline": "Plain-language explanations of lab reports, grounded in approved medical sources.",
+    "tagline": "Plain-language summaries of medical reports, grounded in listed sources.",
     "product": "Product",
     "legal": "Safety & legal",
     "disclaimer": "HealthLens AI is a research prototype and not a medical device. It does not provide a diagnosis or treatment. In an emergency in India, call 112.",
     "copyright": "© {year} HealthLens AI research prototype"
   },
   "landing": {
-    "heroEyebrow": "For lab reports from India · English & हिन्दी",
+    "heroEyebrow": "For health and medical reports from India · English & हिन्दी",
     "heroTitle": "Understand your health. Know your next step.",
-    "heroSubtitle": "Upload a blood test report and get a calm, plain-language explanation of each result, how urgent it looks, and what to discuss with your doctor — with every statement linked to its source.",
+    "heroSubtitle": "Upload a medical report for a plain-language summary of its recorded findings and source-backed context. Automated urgency checks cover selected lab results only; discuss other findings with your doctor.",
     "heroPrimary": "Upload a report",
     "heroSecondary": "See how it works",
     "heroNote": "Free research prototype. Not a medical device. HealthLens AI does not use your reports to train AI models.",
     "previewTitle": "What you get",
     "previewItems": {
-      "urgency": "A clear urgency level with the reason behind it",
-      "results": "Each value compared with your lab's own reference interval",
-      "sources": "Explanations linked to approved medical sources",
-      "next": "A recommended next step and questions for your doctor"
+      "urgency": "An automated urgency check for selected lab results",
+      "results": "Supported lab values compared with the report's reference intervals",
+      "sources": "Medical context linked to listed sources",
+      "next": "Source-backed discussion points and questions for your doctor"
     },
-    "supportedTitle": "Supported tests",
-    "supportedBody": "Complete blood count, lipid profile, blood glucose and HbA1c, liver function, kidney function and thyroid tests. Other reports are flagged as not supported rather than guessed at.",
+    "supportedTitle": "Coverage and limits",
+    "supportedBody": "Readable medical reports can be summarized. Automated result checks cover selected CBC, lipid, glucose/HbA1c, liver, kidney and thyroid tests; other report types do not receive a full clinical or urgency assessment.",
     "howTitle": "How the analysis works",
     "howSubtitle": "Every report goes through the same careful, auditable steps.",
     "howSteps": {
@@ -200,7 +200,7 @@
     "title": "About HealthLens AI",
     "intro": "HealthLens AI is a research prototype that helps people in India understand their laboratory reports in plain language, in English or Hindi.",
     "missionTitle": "Why it exists",
-    "missionBody": "Lab reports are full of abbreviations, numbers and reference ranges that are hard to interpret. Many people wait days to discuss them with a doctor, or search online and find alarming or unreliable information. HealthLens aims to give a calm, accurate, sourced explanation and a clear next step — while always pointing people to qualified care.",
+    "missionBody": "Medical reports are full of abbreviations, findings and reference ranges that can be hard to understand. HealthLens aims to summarize readable reports in plain language and add sourced context, while directing people to qualified care for clinical review.",
     "principlesTitle": "Our principles",
     "principles": {
       "safety": "Safety first: possible emergencies are checked by deterministic rules before any AI step, and shown immediately.",
@@ -324,10 +324,10 @@
       "rules": "Urgency is assessed using synthetic demonstration rules that have not been clinically validated.",
       "extraction": "Values can be misread, especially from photos or low-quality scans. Check every value against your printed report.",
       "reference": "Results are compared with the reference interval printed on your report. Laboratories use different methods and intervals.",
-      "context": "A lab report alone is not a full picture. Symptoms, history, medicines and examination all matter.",
+      "context": "A report alone is not a full picture. Symptoms, history, medicines and examination all matter.",
       "normal": "A normal-looking report does not rule out an emergency. If you feel unwell, seek care regardless of the report.",
       "children": "Reports for children, adolescents and pregnancy-specific interpretation are not fully supported.",
-      "tests": "Only common blood tests are supported (CBC, lipids, glucose/HbA1c, liver, kidney and thyroid).",
+      "tests": "Readable medical reports can be summarized, but automated result checks cover only selected CBC, lipid, glucose/HbA1c, liver, kidney and thyroid tests. Other report types do not receive a full clinical or urgency assessment.",
       "translation": "Hindi safety text was written for this prototype and is pending professional translation review."
     },
     "emergencyTitle": "In an emergency",
@@ -438,9 +438,9 @@
     "title": "Dashboard",
     "welcome": "Welcome back, {name}",
     "welcomeNoName": "Welcome back",
-    "subtitle": "Upload a lab report to get a plain-language explanation and your next step.",
+    "subtitle": "Upload a medical report for a plain-language summary and source-backed context.",
     "uploadCardTitle": "Upload a new report",
-    "uploadCardBody": "PDF or photo of a blood test report. Results are usually ready in under a minute.",
+    "uploadCardBody": "PDF or photo of a medical report. Readable text is summarized; automated urgency checks cover selected lab tests only.",
     "uploadCta": "Upload a report",
     "cameraCta": "Take a photo",
     "recentTitle": "Recent reports",
@@ -645,7 +645,7 @@
   "results": {
     "title": "Report analysis",
     "loadingTitle": "Loading analysis…",
-    "reportFallbackName": "Lab report",
+    "reportFallbackName": "Medical report",
     "labLine": "{lab} · Report date {date}",
     "uploadedOn": "Uploaded {date}",
     "notReadyTitle": "The analysis is not ready yet",
@@ -813,7 +813,7 @@
     },
     "count": "{count, plural, =0 {No reports} one {# report} other {# reports}}",
     "emptyTitle": "No reports yet",
-    "emptyBody": "Upload your first lab report to get a plain-language explanation.",
+    "emptyBody": "Upload your first medical report to get a plain-language summary.",
     "noMatchTitle": "No reports match your filters",
     "noMatchBody": "Try a different search or clear the filters.",
     "uploaded": "Uploaded {date}",

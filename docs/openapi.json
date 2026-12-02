@@ -2969,8 +2969,8 @@
             "anyOf": [
               {
                 "type": "integer",
-                "maximum": 6000.0,
-                "minimum": 800.0
+                "maximum": 10000.0,
+                "minimum": 1.0
               },
               {
                 "type": "null"
